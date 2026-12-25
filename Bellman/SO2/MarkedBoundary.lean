@@ -28,7 +28,7 @@ theorem exists_strict_direction_in_cut {S : Set ℂ} (hS : S.Finite)
 
 /-- Sort the full vertex list using representatives of the strict normal
 intervals cut at the chosen supporting edge. -/
-private theorem sort_vertices_at_cut {xs : List ℂ} (hn : xs.Nodup)
+theorem sort_vertices_at_cut {xs : List ℂ} (hn : xs.Nodup)
     (he : ∀ x ∈ xs, x ∈ (convexHull ℝ {x | x ∈ xs}).extremePoints ℝ)
     {cut : ℝ} (hcut : ∀ x ∈ xs, ¬ StrictSupportOn {x | x ∈ xs} (cis cut) x) :
     ∃ (boundary : List ℂ) (angle : ℂ → ℝ),
@@ -91,26 +91,22 @@ private theorem sort_vertices_at_cut {xs : List ℂ} (hn : xs.Nodup)
     · simp [hwx]
     · exact ((ha x (hb x hx)).2 w hw hwx).le
 
-/-- Given strictly exposing representatives in the prescribed angular
-order, the label list can be realized in actual chronological order.
-Labels choosing the same vertex are grouped in one visit. -/
-theorem cyclic_marked_traversal {α : Type*} {xs : List ℂ} {marks : List α}
-    (hn : xs.Nodup) (he : ∀ x ∈ xs, x ∈ (convexHull ℝ {x | x ∈ xs}).extremePoints ℝ)
-    (hmin : ∀ ys, ys.Perm xs → chainLength xs ≤ chainLength ys)
-    {cut : ℝ} (hcut : ∀ x ∈ xs, ¬ StrictSupportOn {x | x ∈ xs} (cis cut) x)
+/-- A single boundary, chosen independently of the marks, partitions every
+strictly exposing sorted list into vertex blocks. -/
+theorem flatten_at_cut {α : Type*} {xs boundary : List ℂ} {marks : List α}
+    (hn : xs.Nodup) {cut : ℝ}
+    (hcut : ∀ x ∈ xs, ¬ StrictSupportOn {x | x ∈ xs} (cis cut) x)
+    {angle : ℂ → ℝ} (hp : boundary.Perm xs)
+    (hangle : boundary.Pairwise (fun x y => angle x < angle y))
+    (ha : ∀ x ∈ xs, angle x ∈ Ioo cut (cut+2*Real.pi) ∧
+      StrictSupportOn {x | x ∈ xs} (cis (angle x)) x)
     (point : α → ℂ) (arg : α → ℝ)
     (hmark : ∀ i ∈ marks, point i ∈ xs ∧ arg i ∈ Ioo cut (cut+2*Real.pi) ∧
       StrictSupportOn {x | x ∈ xs} (cis (arg i)) (point i))
-    (hsorted : marks.Pairwise (fun i j => arg i < arg j)) (hne : marks ≠ []) :
-    ∃ order : List α, CyclicEndRemoval marks order ∧
-      ∃ bs : List (List α), order = bs.flatten ∧
-        List.Forall₂ (fun ms x => ms.Perm (marks.filter (fun i => decide (point i = x))))
-          bs (xs.filter (fun x => decide (∃ i ∈ marks, point i = x))) := by
+    (hsorted : marks.Pairwise (fun i j => arg i < arg j)) :
+    boundary.flatMap (fun x => marks.filter (fun i => decide (point i = x))) = marks := by
   classical
-  let S : Set ℂ := {x | x ∈ xs}
   let block (x : ℂ) := marks.filter (fun i => decide (point i = x))
-  let keep (x : ℂ) : Bool := decide (∃ i ∈ marks, point i = x)
-  obtain ⟨boundary,angle,hp,hccw,hangle,ha⟩ := sort_vertices_at_cut hn he hcut
   have hb (x : ℂ) (hx : x ∈ boundary) := hp.mem_iff.mp hx
   have hblock (x : ℂ) (i : α) : i ∈ block x ↔ i ∈ marks ∧ point i = x := by simp [block]
   have hflat : (boundary.flatMap block).Pairwise (fun i j => arg i < arg j) := by
@@ -146,6 +142,31 @@ theorem cyclic_marked_traversal {α : Type*} {xs : List ℂ} {marks : List α}
         · exact h'.symm
       · exact h⟩
     exact List.eq_of_perm_of_sorted (r := R) hpflat (hflat.imp Or.inl) (hsorted.imp Or.inl)
+  exact hEq
+
+/-- Given strictly exposing representatives in the prescribed angular
+order, the label list can be realized in actual chronological order.
+Labels choosing the same vertex are grouped in one visit. -/
+theorem cyclic_marked_traversal {α : Type*} {xs : List ℂ} {marks : List α}
+    (hn : xs.Nodup) (he : ∀ x ∈ xs, x ∈ (convexHull ℝ {x | x ∈ xs}).extremePoints ℝ)
+    (hmin : ∀ ys, ys.Perm xs → chainLength xs ≤ chainLength ys)
+    {cut : ℝ} (hcut : ∀ x ∈ xs, ¬ StrictSupportOn {x | x ∈ xs} (cis cut) x)
+    (point : α → ℂ) (arg : α → ℝ)
+    (hmark : ∀ i ∈ marks, point i ∈ xs ∧ arg i ∈ Ioo cut (cut+2*Real.pi) ∧
+      StrictSupportOn {x | x ∈ xs} (cis (arg i)) (point i))
+    (hsorted : marks.Pairwise (fun i j => arg i < arg j)) (hne : marks ≠ []) :
+    ∃ order : List α, CyclicEndRemoval marks order ∧
+      ∃ bs : List (List α), order = bs.flatten ∧
+        List.Forall₂ (fun ms x => ms.Perm (marks.filter (fun i => decide (point i = x))))
+          bs (xs.filter (fun x => decide (∃ i ∈ marks, point i = x))) := by
+  classical
+  let S : Set ℂ := {x | x ∈ xs}
+  let block (x : ℂ) := marks.filter (fun i => decide (point i = x))
+  let keep (x : ℂ) : Bool := decide (∃ i ∈ marks, point i = x)
+  obtain ⟨boundary,angle,hp,hccw,hangle,ha⟩ := sort_vertices_at_cut hn he hcut
+  have hblock (x : ℂ) (i : α) : i ∈ block x ↔ i ∈ marks ∧ point i = x := by simp [block]
+  have hEq : boundary.flatMap block = marks :=
+    flatten_at_cut hn hcut hp hangle ha point arg hmark hsorted
   obtain ⟨i,is,his⟩ := List.exists_cons_of_ne_nil hne
   have hi : i ∈ marks := by simp [his]
   have hv : point i ∈ xs := (hmark i hi).1

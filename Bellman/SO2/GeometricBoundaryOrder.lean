@@ -281,4 +281,59 @@ theorem CyclicEndRemoval.expand_blocks {α β : Type*} {boundary visit : List α
   · simp only [List.flatten_cons, ha, List.cons_append]
   · simpa only [List.flatMap_append, List.append_assoc] using hremove.front_block bt
 
+/-- Fix the deletion sides before receiving any blocks.  Filtering any
+subset of labels commutes with the resulting scan, including empty blocks. -/
+theorem EndRemoval.uniform_scan {α β : Type*} {boundary visit : List α}
+    (h : EndRemoval boundary visit) :
+    ∃ scan : (α → List β) → List (List β),
+      (∀ b, List.Forall₂ (fun ms v => ms.Perm (b v)) (scan b) visit ∧
+        EndRemoval (boundary.flatMap b) (scan b).flatten) ∧
+      ∀ b p, (scan b).flatten.filter p = (scan (fun v => (b v).filter p)).flatten := by
+  induction h with
+  | nil => exact ⟨fun _ => [], fun _ => ⟨.nil,.nil⟩, fun _ _ => rfl⟩
+  | front a _ ih =>
+    obtain ⟨s,hs,hf⟩ := ih
+    refine ⟨fun b => b a :: s b, fun b => ⟨.cons (.refl _) (hs b).1,
+      (hs b).2.front_block _⟩, ?_⟩
+    intro b p
+    simp only [List.flatten_cons, List.filter_append, hf]
+  | back a _ ih =>
+    obtain ⟨s,hs,hf⟩ := ih
+    refine ⟨fun b => (b a).reverse :: s b, fun b => ⟨.cons (List.reverse_perm _) (hs b).1,
+      ?_⟩, ?_⟩
+    · simpa only [List.flatMap_append, List.flatMap_cons, List.flatMap_nil,
+        List.append_nil, List.flatten_cons] using (hs b).2.back_block (b a)
+    · intro b p
+      simp only [List.flatten_cons, List.filter_append, List.filter_reverse, hf]
+
+/-- The first vertex fixes a cut even if it is unmarked. A single choice
+works for *all* refinements and all projections of the block data. -/
+theorem CyclicEndRemoval.uniform_scan {α β : Type*} {boundary visit : List α}
+    (h : CyclicEndRemoval boundary visit) :
+    ∃ scan : (α → List β) → List (List β),
+      (∀ b, List.Forall₂ (fun ms v => ms.Perm (b v)) (scan b) visit ∧
+        (boundary.flatMap b ≠ [] → CyclicEndRemoval (boundary.flatMap b) (scan b).flatten)) ∧
+      ∀ b p, (scan b).flatten.filter p = (scan (fun v => (b v).filter p)).flatten := by
+  obtain ⟨l,r,a,rest,rfl,rfl,hr⟩ := h
+  obtain ⟨s,hs,hf⟩ := hr.uniform_scan (β := β)
+  refine ⟨fun b => b a :: s b, fun b => ⟨.cons (.refl _) (hs b).1, ?_⟩, ?_⟩
+  · intro hn
+    have hc := (hs b).2.front_block (b a)
+    rw [List.flatMap_append, ← List.append_assoc] at hc
+    have he : b a ++ (s b).flatten ≠ [] := by
+      intro hnil
+      have hnlen : ∀ {as bs : List β}, EndRemoval as bs → as.length = bs.length := by
+        intro as bs h
+        induction h <;> simp_all only [List.length_nil, List.length_cons, List.length_append,
+          Nat.add_zero, Nat.zero_add]
+      have hem : (b a ++ r.flatMap b) ++ l.flatMap b = [] :=
+        List.length_eq_zero_iff.mp ((hnlen hc).trans (by rw [hnil]; rfl))
+      apply hn
+      simp only [List.flatMap_append, List.flatMap_cons, List.append_eq_nil_iff] at hem ⊢
+      exact ⟨hem.2,hem.1⟩
+    simpa only [List.flatMap_append, List.flatMap_cons, List.flatten_cons] using
+      CyclicEndRemoval.rotate_append (b a ++ r.flatMap b) (hc.cyclic he)
+  · intro b p
+    simp only [List.flatten_cons, List.filter_append, hf]
+
 end Bellman.SO2

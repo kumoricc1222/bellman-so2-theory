@@ -1,5 +1,5 @@
 import Bellman.Common
-import Bellman.Specialization.Limit
+import Bellman.Specialization.ClosedAngle
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -13,6 +13,27 @@ open Lean Elab Command
 #print axioms Bellman.Specialization.compatible
 #print axioms Bellman.Specialization.limit
 #print axioms Bellman.Specialization.asymptotic
+
+#print axioms Bellman.General.coherent_marks
+#print axioms Bellman.Geometry.interleave
+#print axioms Bellman.Geometry.compact_face_force_split
+#print axioms Bellman.Calibration.feasible_merge
+#print axioms Bellman.Calibration.circular_force_complement
+#print axioms Bellman.General.first_contact
+#print axioms Bellman.General.tail_endpoints
+#print axioms Bellman.Specialization.angleScore_lipschitz
+
+#print axioms Bellman.General.Forest.joint_equality
+#print axioms Bellman.General.source_law
+#print axioms Bellman.General.Forest.normalized_mesh_prefix
+#print axioms Bellman.General.placed_two_arc_bound
+#print axioms Bellman.Analysis.inscribed_score_tendsto
+#print axioms Bellman.Certification.finite_sinusoid_ties
+
+#print axioms Bellman.General.Forest.similar_E
+#print axioms Bellman.General.Forest.similar_m_image
+#print axioms Bellman.General.Forest.mesh_grid_certificate
+#print axioms Bellman.Certification.mixed_escape
 
 set_option maxHeartbeats 0 in
 run_cmd do

@@ -26,9 +26,14 @@ walk('Bellman.Common',general)
 check(not any(m.startswith('Bellman.Specialization.') for m in general),'reverse dependency')
 allmods=set()
 walk('Bellman.Verify',allmods)
+expected={source(m).as_posix() for m in allmods} | {'lakefile.toml','lake-manifest.json','lean-toolchain','verify_common.sh','verify_common.py'}
+seen=set()
 for line in Path('SOURCE_SHA256SUMS').read_text(encoding='utf8').splitlines():
     digest,f=line.split('  ',1)
+    check(f in expected and f not in seen, f'unexpected or duplicate source: {f}')
+    seen.add(f)
     check(hashlib.sha256(Path(f).read_bytes()).hexdigest()==digest,f'bad source digest: {f}')
+check(seen == expected, f'missing sources: {expected-seen}')
 check(Path('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.19.0','toolchain mismatch')
 lock=json.loads(Path('lake-manifest.json').read_text())
 check(any(p['name']=='mathlib' and p['rev']=='c44e0c8ee63ca166450922a373c7409c5d26b00b' for p in lock['packages']),'mathlib mismatch')
@@ -44,7 +49,7 @@ for p in lock['packages']:
 if not Path('.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Complex/Basic.olean').exists():
     run(['lake','exe','cache','get'],'cache.log')
 run(['lake','build','Bellman.Common'],'common-build.log')
-run(['lake','build','Bellman.Specialization.Limit'],'specialization-build.log')
+run(['lake','build','Bellman.Specialization.ClosedAngle'],'specialization-build.log')
 s=run(['lake','env','lean','-j2','Bellman/Verify.lean'],'axioms.log')
 names=set(re.findall(r"^PASS\|[^|]+\|([^|]+)\|",s,re.M))
 imports=set(re.findall(r"^IMPORT\|(\S+)",s,re.M))

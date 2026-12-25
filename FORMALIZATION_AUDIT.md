@@ -1,4 +1,16 @@
-# Bellman SO(2) 共用形式化稽核
+# SO(2) 共用理論核驗紀錄
+
+本次檢查 **98 個模組、871 項定理宣告**。宣告數包括自動生成和私有項目，不能換算為章節完成率。C1～C8 尚有[未閉義務](OPEN.md)。數學增量見[本輪補證](PROGRESS.md)。
+
+- Lean 4.19.0，mathlib 鎖定版本及九個外部套件 Git HEAD 均經核對。本機沿用外部依賴快取。
+- 以 `python -X utf8 verify_common.py --full` 依序執行來源檢查、共用入口、直角特化及 Lean 環境公理遍歷。核心檢查通過後，完整規格因仍有未閉義務回傳 2。
+- 一般入口為 `Bellman.Common`，特化入口為 `Bellman.Specialization.ClosedAngle`。實際載入的專案模組與來源匯入閉包一致。公理僅允許 `propext`、`Classical.choice`、`Quot.sound`。逐列集合是累積上界。
+- [核驗輸入清單](SOURCE_SHA256SUMS) 的 SHA-256 為 `d3a0af9e42d7e3c28c72d3c45b1e2ae31162c3cf71a5a6ff3af9297d94823f0d`。
+- [Lean 回執](receipts/axioms.log) 的 SHA-256 為 `2cf654fdb672832881da8651da7ea32bc7e282e6863b6603094001220a417db5`。
+
+以下保留接手版本的歷史紀錄，指向舊版檔案的摘要只適用於該版本。
+
+<!-- baseline --># Bellman SO(2) 共用形式化稽核
 
 2026-12-18 臺北。**已交付的 Lean 證明通過檢查，C1～C8 完整驗收未通過。** [逐章對照](C1_C8_THEOREM_MAP.md) 與 [未閉義務](OPEN.md) 合併界定本版範圍。
 

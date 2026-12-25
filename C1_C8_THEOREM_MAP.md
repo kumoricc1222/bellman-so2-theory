@@ -27,10 +27,34 @@
 |C8 (3.11) L371 內接逼近與全域下界|interpolant_length_le、interpolant_mem_hull、inflate、all_curves、from_escaping_chains。固定 M ≥ 0，先推廣至全部連續可求長曲線，再套逃逸判準。|Analysis.Polygon、SO2.Approximation、Triangle.Lower、Global|
 |統一 A–E|unified 合併 escape_curve、existence、upper、dual、global_optimality。D、E 須有 CalibrationAt M，最優候選另須滿足比值等號。|Common、Triangle.Certified|
 
+## 本輪補證
+
+# 共用理論增量
+
+以下各項只涉及一般理論。給定證書的充分條件保留在定理假設中，沒有主張每個三角形已有達界證書。
+
+| 原稿 | 已建立的結論與適用條件 | Lean 入口 |
+|---|---|---|
+| C2 薄端 | 對閉區間 [0, π/4]，零角取最小寬度極值，延拓後滿足 √2 Lipschitz 界。 | [angleScore_lipschitz](Bellman/Specialization/ClosedAngle.lean) |
+| C4.1 真走訪 | 固定最短真頂點序、切點和標記到頂點的映射，先選掃描，再量化所有相容插入。清除任意標記可回到同一掃描的投影，包含初始空塊。角度在切點後的開週期內，重角以端點側排序。 | [coherent_marks](Bellman/Triangle/Coherent.lean)、[uniform_scan](Bellman/SO2/GeometricBoundaryOrder.lean) |
+| C4.1 共用字 | 兩個按幾何鍵弱排序的表在共用字投影相同時，可交織為一個同時精確投影回兩表的表。兩投影不重複且覆蓋時，合併表亦不重複。 | [interleave、nodup_of_projections](Bellman/Geometry/Interleave.lean) |
+| C4.1 支撐面 | 緊集非零法向的支撐點可寫成切向兩個極端點的凸組合。非負力可分給兩端且保持總力與做功。 | [compact_face_force_split](Bellman/Geometry/FaceSplit.lean) |
+| C5.1 共同權重 | 保留可行集合和後繼關係即可保留所有延續。兩條歷史約束做交集，同一組權重須滿足全部前綴。另含空步、零力刪除、補集與半開遮罩。 | [feasible_merge、maskTest_complement](Bellman/Calibration/WeightStates.lean) |
+| C6.1 累積輪廓 | 可積向量力在有序實線參數的部分原子、正向差、同角共同分數與跨原點補弧。獨立分數另有範數和界。 | [partialProfile_forward、circular_force_complement](Bellman/Calibration/OrderedCuts.lean) |
+| C6.2 圓弧 | 任意中心與半徑向量，半窗寬介於 0 和 π/2，證弧弦距最大值、雙弧四端點上界與最大值存在。 | [placed_sagitta_max、placed_two_arc_bound](Bellman/Triangle/PlacedArc.lean) |
+| C6.3 正規化 | 在共同代表誤差與分配條件下，所有真前綴共用同一縮放係數。證質量與積分同步縮放及一致收斂。 | [normalized_mesh_prefix](Bellman/Triangle/RescaleGrid.lean) |
+| C6.4 聯合分布 | 連續區間路徑的最早支撐時刻可測。實線延拓保留 Lipschitz 界和像。開閉尾積分僅可能在至多可數時刻不同。由聯合分布的旋轉與邊指標邊際等於方向測度乘計數測度，導出連續測試函數積分公式。 | [first_contact、tail_endpoints、extend_interval](Bellman/Triangle/FirstContact.lean)、[source_law、select_contacts](Bellman/Triangle/JointLaw.lean) |
+| C6.4 等號 | 對 1-Lipschitz 且長度 L 的逃逸路徑、合法聯合分配及單位尾力界，長度等於二倍面積乘方向質量，當且僅當方向支撐和幾乎處處取等且尾力幾乎處處等於速度。 | [joint_equality](Bellman/Triangle/JointEquality.lean) |
+| C7 駐點 | 任意有界閉窗內，非恆定一次三角式駐點有限，異係數兩式的相等事件有限。恆定窗單獨處理。 | [finite_sinusoid_ties、finite_phase_check](Bellman/Certification/Stationary.lean) |
+| C8 內接逼近 | 端點固定、網格趨零，含重複節點。節點像、凸包、方向支撐誤差及最小支撐值收斂。長度不增另需分割單調及原曲線可求長。 | [inscribed_score_tendsto](Bellman/Analysis/Inscribed.lean) |
+| C1 森林相似 | 平移、單位複數旋轉及正尺度 c 作用下，法向同步旋轉並放大 c 倍，二倍面積為 c² 倍，D 與 E 均為 c 倍。同時變換集合時 m 為 c² 倍。 | [similar_K、similar_m_image、similar_E](Bellman/Triangle/ForestSimilarity.lean) |
+| C6.3 有限格 | 給定單射單位代表、正質量格、支撐保持、可測指派與共同誤差，按格取平均並將方向測度推前及正規化，導出完整 Certified 結論。 | [grid_certificate、mesh_grid_certificate](Bellman/Triangle/GridCertificate.lean) |
+| C7 混合弧 | 有限非空的閉線段與任意閉參數圓弧之聯集。三向支撐和每點取有限組一次三角式之一。全角逃逸等價於檢查兩端、非恆定駐點及異式交點上的真實支撐和。 | [mixed_forms](Bellman/Certification/Mixed.lean)、[envelope_min_event](Bellman/Certification/Envelope.lean)、[mixed_escape](Bellman/Certification/MixedEscape.lean) |
+
 
 ## 依賴與逐項驗證
 
-逐項記錄來自 Lean 核心環境，含私有及自動生成的定理。每列均通過建置及公理白名單，累積白名單為 propext、Classical.choice、Quot.sound 的子集。實際量詞與假設請由模組檔案中同名宣告讀取。
+本次 Lean 稽核涵蓋 98 個專案模組與 871 項定理宣告，含私有及自動產生項目。完整公理回執見 [axioms.log](receipts/axioms.log)。
 
 ### [Bellman.Analysis.Compact](Bellman/Analysis/Compact.lean)
 
@@ -51,6 +75,23 @@
 - PASS `_private.Bellman.Analysis.Compact.0.Bellman.Analysis.compact_pointwise`
 - PASS `_private.Bellman.Analysis.Compact.0.Bellman.Analysis.equicont_normalized`
 - PASS `_private.Bellman.Analysis.Compact.0.Bellman.Analysis.image_normalized`
+
+### [Bellman.Analysis.Inscribed](Bellman/Analysis/Inscribed.lean)
+
+直接匯入 Bellman.Analysis.Polygon, Bellman.Triangle.Lower。
+
+- PASS `Bellman.Analysis.inscribed.eq_1`
+- PASS `Bellman.Analysis.inscribed_approx`
+- PASS `Bellman.Analysis.inscribed_length_le`
+- PASS `Bellman.Analysis.inscribed_score_tendsto`
+- PASS `Bellman.Analysis.mem_inscribed`
+- PASS `Bellman.Analysis.mem_inscribed._proof_1`
+- PASS `Bellman.Analysis.mem_inscribed._proof_2`
+- PASS `Bellman.Analysis.mem_inscribed._proof_3`
+- PASS `Bellman.Analysis.partition_net`
+- PASS `Bellman.Analysis.partition_net._proof_1`
+- PASS `Bellman.Analysis.partition_net._proof_2`
+- PASS `Bellman.Analysis.partition_net._proof_3`
 
 ### [Bellman.Analysis.Polygon](Bellman/Analysis/Polygon.lean)
 
@@ -231,6 +272,31 @@
 - PASS `Bellman.Calibration.dot_integral_right`
 - PASS `Bellman.Calibration.measure_force_bound`
 
+### [Bellman.Calibration.OrderedCuts](Bellman/Calibration/OrderedCuts.lean)
+
+直接匯入 Mathlib.MeasureTheory.Integral.Bochner.Set。
+
+- PASS `Bellman.Calibration.atom_force`
+- PASS `Bellman.Calibration.circular_force_complement`
+- PASS `Bellman.Calibration.coincident_cut_complement`
+- PASS `Bellman.Calibration.common_atom_fraction`
+- PASS `Bellman.Calibration.independent_atom_bound`
+- PASS `Bellman.Calibration.interval_force_split`
+- PASS `Bellman.Calibration.partialProfile.eq_1`
+- PASS `Bellman.Calibration.partialProfile_forward`
+- PASS `Bellman.Calibration.partialProfile_forward._proof_1`
+- PASS `Bellman.Calibration.partialProfile_forward._proof_2`
+- PASS `Bellman.Calibration.partialProfile_forward._proof_3`
+- PASS `Bellman.Calibration.partialProfile_forward._proof_4`
+- PASS `Bellman.Calibration.partialProfile_one`
+- PASS `Bellman.Calibration.partialProfile_same`
+- PASS `Bellman.Calibration.partialProfile_zero`
+- PASS `Bellman.Calibration.split_right._proof_1`
+- PASS `Bellman.Calibration.split_right._proof_2`
+- PASS `Bellman.Calibration.split_right._proof_3`
+- PASS `Bellman.Calibration.split_right._proof_4`
+- PASS `_private.Bellman.Calibration.OrderedCuts.0.Bellman.Calibration.split_right`
+
 ### [Bellman.Calibration.Tail](Bellman/Calibration/Tail.lean)
 
 直接匯入 Bellman.Calibration.Measure, Mathlib.MeasureTheory.Integral.Prod。
@@ -253,6 +319,33 @@
 
 - PASS `Bellman.Calibration.velocity_exists_le`
 
+### [Bellman.Calibration.WeightStates](Bellman/Calibration/WeightStates.lean)
+
+直接匯入 Bellman.Calibration.Cuts, Mathlib.Data.Finset.Interval。
+
+- PASS `Bellman.Calibration.feasibleFrom.eq_1`
+- PASS `Bellman.Calibration.feasibleFrom.eq_2`
+- PASS `Bellman.Calibration.feasibleFrom_append`
+- PASS `Bellman.Calibration.feasibleFrom_append._proof_1`
+- PASS `Bellman.Calibration.feasibleFrom_equiv`
+- PASS `Bellman.Calibration.feasible_empty_block`
+- PASS `Bellman.Calibration.feasible_merge`
+- PASS `Bellman.Calibration.feasible_merge._proof_1`
+- PASS `Bellman.Calibration.feasible_zero_step`
+- PASS `Bellman.Calibration.gapMask.eq_1`
+- PASS `Bellman.Calibration.gapMask_empty`
+- PASS `Bellman.Calibration.gapMask_eq`
+- PASS `Bellman.Calibration.gapMask_eq._proof_1`
+- PASS `Bellman.Calibration.maskTest.eq_1`
+- PASS `Bellman.Calibration.maskTest_complement`
+- PASS `Bellman.Calibration.maskTest_delete_zero`
+- PASS `Bellman.Calibration.maskTest_empty`
+- PASS `Bellman.Calibration.mem_feasibleFrom_iff`
+- PASS `Bellman.Calibration.mem_feasibleFrom_iff._proof_1`
+- PASS `Bellman.Calibration.sum_filter_nonzero`
+- PASS `_private.Bellman.Calibration.WeightStates.0.Bellman.Calibration.feasibleFrom.match_1.eq_1`
+- PASS `_private.Bellman.Calibration.WeightStates.0.Bellman.Calibration.feasibleFrom.match_1.eq_2`
+
 ### [Bellman.Certification.Angular](Bellman/Certification/Angular.lean)
 
 直接匯入 Bellman.Triangle.Escape, Bellman.SO2.Harmonic, Bellman.Certification.Roots, Mathlib.Analysis.SpecialFunctions.Complex.Arg。
@@ -268,6 +361,19 @@
 - PASS `Bellman.General.Forest.harmonic`
 - PASS `Bellman.General.Forest.witness.eq_1`
 - PASS `Bellman.General.Forest.witness_le`
+
+### [Bellman.Certification.Envelope](Bellman/Certification/Envelope.lean)
+
+直接匯入 Bellman.Certification.Stationary。
+
+- PASS `Bellman.Certification.continuous_phaseValue`
+- PASS `Bellman.Certification.envelope_min_check`
+- PASS `Bellman.Certification.envelope_min_event`
+- PASS `Bellman.Certification.envelope_min_event._proof_1`
+- PASS `Bellman.Certification.envelope_min_event._proof_2`
+- PASS `Bellman.Certification.eventually_phaseValue`
+- PASS `Bellman.Certification.finite_envelopeEvents`
+- PASS `Bellman.Certification.phaseValue.eq_1`
 
 ### [Bellman.Certification.Events](Bellman/Certification/Events.lean)
 
@@ -292,6 +398,25 @@
 - PASS `Bellman.General.transverse`
 - PASS `Bellman.General.transverse._proof_1`
 - PASS `Bellman.General.transverse._proof_2`
+
+### [Bellman.Certification.Mixed](Bellman/Certification/Mixed.lean)
+
+直接匯入 Bellman.Certification.Phases。
+
+- PASS `Bellman.Certification.HasForms.add`
+- PASS `Bellman.Certification.arc_forms`
+- PASS `Bellman.Certification.mixed_forms`
+- PASS `Bellman.Certification.mixed_forms._proof_1`
+- PASS `Bellman.Certification.mixed_forms._proof_2`
+- PASS `Bellman.Certification.pointForm.eq_1`
+- PASS `Bellman.Certification.point_form`
+- PASS `Bellman.Certification.union_forms`
+
+### [Bellman.Certification.MixedEscape](Bellman/Certification/MixedEscape.lean)
+
+直接匯入 Bellman.Certification.Mixed, Bellman.Certification.Envelope。
+
+- PASS `Bellman.Certification.mixed_escape`
 
 ### [Bellman.Certification.Phases](Bellman/Certification/Phases.lean)
 
@@ -335,9 +460,27 @@
 - PASS `Bellman.Certification.pair_opNNNorm_le_of_rows._proof_7`
 - PASS `_private.Bellman.Certification.Roots.0.Bellman.Certification.abs_row_le`
 
+### [Bellman.Certification.Stationary](Bellman/Certification/Stationary.lean)
+
+直接匯入 Bellman.Certification.Phases。
+
+- PASS `Bellman.Certification.constant_phase_check`
+- PASS `Bellman.Certification.finite_phaseCandidates`
+- PASS `Bellman.Certification.finite_phaseEvents`
+- PASS `Bellman.Certification.finite_phase_check`
+- PASS `Bellman.Certification.finite_pi_lattice`
+- PASS `Bellman.Certification.finite_sinusoid_level`
+- PASS `Bellman.Certification.finite_sinusoid_ties`
+- PASS `Bellman.Certification.finite_sinusoid_ties._proof_1`
+- PASS `Bellman.Certification.finite_stationary`
+- PASS `Bellman.Certification.sinusoid_constant`
+- PASS `Bellman.Certification.stationary.eq_1`
+- PASS `Bellman.Certification.stationary_constant`
+- PASS `Bellman.Certification.stationary_difference`
+
 ### [Bellman.Common](Bellman/Common.lean)
 
-直接匯入 Bellman.Triangle.ContactLength, Bellman.Triangle.ArcWork, Bellman.Calibration.FTC, Bellman.Triangle.Speed, Bellman.Triangle.Adaptive, Bellman.Triangle.Grid, Bellman.Triangle.Simultaneous, Bellman.Analysis.Polygon, Bellman.Triangle.Existence, Bellman.Triangle.Contour, Bellman.Triangle.Atomic, Bellman.Triangle.Mesh, Bellman.Triangle.Sagitta, Bellman.Certification.Finite, Bellman.Certification.Phases, Bellman.Geometry.Traversal, Bellman.Geometry.Counting, Bellman.Geometry.Markers, Bellman.Geometry.WeakAngles, Bellman.Geometry.Refinement, Bellman.Geometry.Contacts, Bellman.Geometry.Transitions, Bellman.Geometry.EdgeBlocks。
+直接匯入 Bellman.Triangle.GridCertificate, Bellman.Triangle.ForestSimilarity, Bellman.Certification.MixedEscape, Bellman.Certification.Stationary, Bellman.Triangle.JointEquality, Bellman.Analysis.Inscribed, Bellman.Triangle.PlacedArc, Bellman.Triangle.Coherent, Bellman.Geometry.Interleave, Bellman.Geometry.FaceSplit, Bellman.Calibration.WeightStates, Bellman.Calibration.OrderedCuts, Bellman.Triangle.FirstContact, Bellman.Triangle.RescaleGrid, Bellman.Triangle.ContactLength, Bellman.Triangle.ArcWork, Bellman.Calibration.FTC, Bellman.Triangle.Speed, Bellman.Triangle.Adaptive, Bellman.Triangle.Grid, Bellman.Triangle.Simultaneous, Bellman.Analysis.Polygon, Bellman.Triangle.Existence, Bellman.Triangle.Contour, Bellman.Triangle.Atomic, Bellman.Triangle.Mesh, Bellman.Triangle.Sagitta, Bellman.Certification.Finite, Bellman.Certification.Phases, Bellman.Geometry.Traversal, Bellman.Geometry.Counting, Bellman.Geometry.Markers, Bellman.Geometry.WeakAngles, Bellman.Geometry.Refinement, Bellman.Geometry.Contacts, Bellman.Geometry.Transitions, Bellman.Geometry.EdgeBlocks。
 
 - PASS `Bellman.General.Forest.unified`
 
@@ -391,6 +534,24 @@
 
 - PASS `Bellman.Geometry.cyclic_edge_blocks`
 - PASS `Bellman.Geometry.perturb_edge_blocks`
+
+### [Bellman.Geometry.FaceSplit](Bellman/Geometry/FaceSplit.lean)
+
+直接匯入 Bellman.Triangle.Adaptive, Mathlib.Analysis.Convex.Extreme, Mathlib.Analysis.Convex.Topology。
+
+- PASS `Bellman.Geometry.compact_face_endpoints`
+- PASS `Bellman.Geometry.compact_face_force_split`
+- PASS `Bellman.Geometry.face_tangent_max_extreme`
+- PASS `_private.Bellman.Geometry.FaceSplit.0.Bellman.Geometry.continuous_dot_left_fixed`
+- PASS `_private.Bellman.Geometry.FaceSplit.0.Bellman.Geometry.dot_pair_ext`
+- PASS `_private.Bellman.Geometry.FaceSplit.0.Bellman.Geometry.weighted_max_eq`
+
+### [Bellman.Geometry.Interleave](Bellman/Geometry/Interleave.lean)
+
+直接匯入 Mathlib.Data.List.Sort。
+
+- PASS `Bellman.Geometry.interleave`
+- PASS `Bellman.Geometry.nodup_of_projections`
 
 ### [Bellman.Geometry.Markers](Bellman/Geometry/Markers.lean)
 
@@ -551,9 +712,12 @@
 - PASS `Bellman.SO2.CyclicEndRemoval.restrict`
 - PASS `Bellman.SO2.CyclicEndRemoval.rotate_append`
 - PASS `Bellman.SO2.CyclicEndRemoval.rotate_append._proof_1`
+- PASS `Bellman.SO2.CyclicEndRemoval.uniform_scan`
+- PASS `Bellman.SO2.CyclicEndRemoval.uniform_scan._proof_1`
 - PASS `Bellman.SO2.EndRemoval.cyclic`
 - PASS `Bellman.SO2.EndRemoval.expand_blocks`
 - PASS `Bellman.SO2.EndRemoval.restrict`
+- PASS `Bellman.SO2.EndRemoval.uniform_scan`
 - PASS `Bellman.SO2.OrientedBoundary.first_to_last._proof_1`
 - PASS `Bellman.SO2.OrientedBoundary.of_sorted_supports`
 - PASS `Bellman.SO2.OrientedBoundary.of_sorted_supports._proof_1`
@@ -588,10 +752,11 @@
 直接匯入 Bellman.SO2.SupportTilt, Mathlib.Data.List.Sort。
 
 - PASS `Bellman.SO2.cyclic_marked_traversal`
-- PASS `Bellman.SO2.cyclic_marked_traversal._proof_1`
 - PASS `Bellman.SO2.exists_strict_direction_in_cut`
+- PASS `Bellman.SO2.flatten_at_cut`
+- PASS `Bellman.SO2.flatten_at_cut._proof_1`
+- PASS `Bellman.SO2.sort_vertices_at_cut`
 - PASS `Bellman.SO2.sort_vertices_at_cut._proof_1`
-- PASS `_private.Bellman.SO2.MarkedBoundary.0.Bellman.SO2.sort_vertices_at_cut`
 
 ### [Bellman.SO2.MarkedChronology](Bellman/SO2/MarkedChronology.lean)
 
@@ -804,6 +969,20 @@
 - PASS `Bellman.SO2.cyclic_weak_marked_traversal`
 - PASS `_private.Bellman.SO2.WeakMarkedBoundary.0.Bellman.SO2.finite_angle_gap`
 
+### [Bellman.Specialization.ClosedAngle](Bellman/Specialization/ClosedAngle.lean)
+
+直接匯入 Bellman.Specialization.Limit。
+
+- PASS `Bellman.Specialization.angleScore._proof_1`
+- PASS `Bellman.Specialization.angleScore._proof_2`
+- PASS `Bellman.Specialization.angleScore.eq_1`
+- PASS `Bellman.Specialization.angleScore_continuousOn`
+- PASS `Bellman.Specialization.angleScore_lipschitz`
+- PASS `Bellman.Specialization.angleScore_of_pos`
+- PASS `Bellman.Specialization.angleScore_tendsto_zero`
+- PASS `Bellman.Specialization.angleScore_zero`
+- PASS `_private.Bellman.Specialization.ClosedAngle.0.Bellman.Specialization.angle_pos`
+
 ### [Bellman.Specialization.Limit](Bellman/Specialization/Limit.lean)
 
 直接匯入 Bellman.Specialization.Thin。
@@ -946,6 +1125,12 @@
 - PASS `Bellman.SO2.EndRemoval.drop_factor`
 - PASS `_private.Bellman.Triangle.Chord.0.Bellman.SO2.Contour.filter_later_eq_drop`
 
+### [Bellman.Triangle.Coherent](Bellman/Triangle/Coherent.lean)
+
+直接匯入 Bellman.Triangle.Simultaneous。
+
+- PASS `Bellman.General.coherent_marks`
+
 ### [Bellman.Triangle.ContactLength](Bellman/Triangle/ContactLength.lean)
 
 直接匯入 Bellman.Triangle.Sharp, Bellman.Triangle.Certified。
@@ -1016,6 +1201,42 @@
 - PASS `Bellman.General.Forest.sharp_normalized`
 - PASS `Bellman.General.Forest.unit_score`
 
+### [Bellman.Triangle.FirstContact](Bellman/Triangle/FirstContact.lean)
+
+直接匯入 Bellman.Triangle.ContactLength。
+
+- PASS `Bellman.General.extend_interval`
+- PASS `Bellman.General.first_contact`
+- PASS `Bellman.General.tail_endpoints`
+- PASS `Bellman.General.tail_endpoints._proof_1`
+
+### [Bellman.Triangle.ForestSimilarity](Bellman/Triangle/ForestSimilarity.lean)
+
+直接匯入 Bellman.Triangle.Existence。
+
+- PASS `Bellman.General.Forest.similar._proof_1`
+- PASS `Bellman.General.Forest.similar_D`
+- PASS `Bellman.General.Forest.similar_E`
+- PASS `Bellman.General.Forest.similar_K`
+- PASS `Bellman.General.Forest.similar_K._proof_5`
+- PASS `Bellman.General.Forest.similar_R`
+- PASS `Bellman.General.Forest.similar_m`
+- PASS `Bellman.General.Forest.similar_m_image`
+- PASS `Bellman.General.Forest.similar_normals`
+- PASS `Bellman.General.Forest.similar_phi`
+- PASS `Bellman.General.simPoint.eq_1`
+- PASS `Bellman.General.simPoint_det`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.det_mul`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.det_smul`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.j_mul`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.j_smul`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.simAffine._proof_2`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.simAffine._proof_3`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.simAffine._proof_4`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.simAffine_apply`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.simPoint_sub`
+- PASS `_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.support_smul_dir`
+
 ### [Bellman.Triangle.Global](Bellman/Triangle/Global.lean)
 
 直接匯入 Bellman.Triangle.Scale, Bellman.Triangle.Lower。
@@ -1035,6 +1256,42 @@
 - PASS `Bellman.General.Forest.preserves.eq_1`
 - PASS `Bellman.General.Forest.protected_grid`
 - PASS `Bellman.General.choose_cell`
+
+### [Bellman.Triangle.GridCertificate](Bellman/Triangle/GridCertificate.lean)
+
+直接匯入 Bellman.Triangle.RescaleGrid。
+
+- PASS `Bellman.General.Forest.grid_certificate`
+- PASS `Bellman.General.Forest.grid_certificate._proof_1`
+- PASS `Bellman.General.Forest.mesh_grid_certificate`
+- PASS `Bellman.General.cellAverage.eq_1`
+- PASS `Bellman.General.cellAverage_assigned`
+- PASS `Bellman.General.cellAverage_contact`
+- PASS `Bellman.General.cellAverage_integral`
+- PASS `Bellman.General.cellAverage_nonneg`
+- PASS `Bellman.General.cellAverage_quadrature`
+- PASS `Bellman.General.cellAverage_sum`
+- PASS `Bellman.General.cellAverage_sum._proof_1`
+- PASS `Bellman.General.cell_integral_sum`
+- PASS `Bellman.General.gridLift.eq_1`
+- PASS `Bellman.General.gridLift_at`
+- PASS `Bellman.General.gridLift_integral`
+- PASS `Bellman.General.gridLift_measurable`
+- PASS `Bellman.General.measurable_assigned`
+
+### [Bellman.Triangle.JointEquality](Bellman/Triangle/JointEquality.lean)
+
+直接匯入 Bellman.Triangle.JointLaw。
+
+- PASS `Bellman.General.Forest.joint_equality`
+
+### [Bellman.Triangle.JointLaw](Bellman/Triangle/JointLaw.lean)
+
+直接匯入 Bellman.Triangle.FirstContact, Bellman.Calibration.EqualityMeasure。
+
+- PASS `Bellman.General.Forest.select_contacts`
+- PASS `Bellman.General.source_law`
+- PASS `Bellman.General.source_law._proof_1`
 
 ### [Bellman.Triangle.Lower](Bellman/Triangle/Lower.lean)
 
@@ -1086,6 +1343,29 @@
 - PASS `Bellman.General.normalized_rect`
 - PASS `Bellman.General.scale_real`
 
+### [Bellman.Triangle.PlacedArc](Bellman/Triangle/PlacedArc.lean)
+
+直接匯入 Bellman.Triangle.Sagitta。
+
+- PASS `Bellman.General.placed_sagitta_max`
+- PASS `Bellman.General.placed_sagitta_midpoint`
+- PASS `Bellman.General.placed_two_arc_attains`
+- PASS `Bellman.General.placed_two_arc_bound`
+- PASS `Bellman.General.placed_two_arc_bound._proof_1`
+- PASS `Bellman.General.placed_two_arc_bound._proof_2`
+
+### [Bellman.Triangle.RescaleGrid](Bellman/Triangle/RescaleGrid.lean)
+
+直接匯入 Bellman.Triangle.Mesh, Mathlib.Topology.Algebra.Order.LiminfLimsup。
+
+- PASS `Bellman.General.Forest.normalized_mesh_prefix`
+- PASS `Bellman.General.normalize_force`
+- PASS `Bellman.General.normalize_tendsto`
+- PASS `Bellman.General.normalized_error_tendsto`
+- PASS `Bellman.General.normalized_force_error`
+- PASS `Bellman.General.normalized_uniform_tendsto`
+- PASS `Bellman.General.scaled_mass_integral`
+
 ### [Bellman.Triangle.Sagitta](Bellman/Triangle/Sagitta.lean)
 
 直接匯入 Bellman.Calibration.Angles, Bellman.Calibration.Cuts, Bellman.SO2.PathLength, Mathlib.Analysis.Normed.Module.Convex。
@@ -1129,6 +1409,7 @@
 直接匯入 Bellman.Geometry.WeakAngles, Bellman.Geometry.Contacts。
 
 - PASS `Bellman.General.simultaneous_marks`
+- PASS `Bellman.General.strictify_marks`
 
 ### [Bellman.Triangle.Speed](Bellman/Triangle/Speed.lean)
 
