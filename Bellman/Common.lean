@@ -1,0 +1,47 @@
+import Bellman.Triangle.ContactLength
+import Bellman.Triangle.ArcWork
+import Bellman.Calibration.FTC
+import Bellman.Triangle.Speed
+import Bellman.Triangle.Adaptive
+import Bellman.Triangle.Grid
+import Bellman.Triangle.Simultaneous
+import Bellman.Analysis.Polygon
+import Bellman.Triangle.Existence
+import Bellman.Triangle.Contour
+import Bellman.Triangle.Atomic
+import Bellman.Triangle.Mesh
+import Bellman.Triangle.Sagitta
+import Bellman.Certification.Finite
+import Bellman.Certification.Phases
+import Bellman.Geometry.Traversal
+import Bellman.Geometry.Counting
+import Bellman.Geometry.Markers
+import Bellman.Geometry.WeakAngles
+import Bellman.Geometry.Refinement
+import Bellman.Geometry.Contacts
+import Bellman.Geometry.Transitions
+import Bellman.Geometry.EdgeBlocks
+
+open Set Bellman.SO2
+namespace Bellman.General.Forest
+
+/-- A–E for arbitrary positively ordered triangles, original continuous
+competitors and one common direction measure per shortest vertex traversal. -/
+theorem unified (T : Forest) :
+    (∀ γ : Curve, T.escapes (range γ) ↔ T.R ≤ T.m (convexHull ℝ (range γ))) ∧
+    (0 < T.D ∧ T.E = T.R/T.D ∧
+      ∃ γ : Curve, Rectifiable γ ∧ T.escapes (range γ) ∧ (length γ).toReal = T.E) ∧
+    (∀ η : Curve, Rectifiable η → 0 < T.m (range η) →
+      T.E ≤ T.R*(length η).toReal/T.m (range η)) ∧
+    (∀ M : ℝ, 0 ≤ M → T.CalibrationAt M → T.R*M ≤ T.E) ∧
+    (∀ M : ℝ, 0 ≤ M → T.CalibrationAt M → ∀ η : Curve, Rectifiable η →
+      0 < T.m (range η) →
+      (T.R*M ≤ T.E ∧ T.E ≤ T.R*(length η).toReal/T.m (range η)) ∧
+      (M = (length η).toReal/T.m (range η) →
+        let γ := scale (T.R/T.m (range η)) η
+        T.E = T.R*M ∧ Rectifiable γ ∧ T.escapes (range γ) ∧
+        (length γ).toReal = T.E ∧
+        ∀ ξ : Curve, Rectifiable ξ → T.escapes (range ξ) → length γ ≤ length ξ)) :=
+  ⟨T.escape_curve,T.existence,T.upper,fun _ => T.dual,fun _ => T.global_optimality⟩
+
+end Bellman.General.Forest
