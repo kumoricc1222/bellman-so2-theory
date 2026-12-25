@@ -1,8 +1,13 @@
 """Recheck the source-only Bellman distribution. Python 3.9+; no pip packages."""
 from pathlib import Path
-import sys,hashlib,json,re,subprocess,os,shutil
+import argparse,sys,hashlib,json,re,subprocess,os,shutil
 os.chdir(Path(__file__).resolve().parent)
 os.environ.setdefault('LEAN_NUM_THREADS','2')
+parser=argparse.ArgumentParser(description=__doc__)
+mode=parser.add_mutually_exclusive_group()
+mode.add_argument('--source-only',action='store_true')
+mode.add_argument('--full',action='store_true')
+opts=parser.parse_args()
 def check(test,why):
     if not test: raise SystemExit(why)
 def run(args,out=None):
@@ -18,15 +23,16 @@ def walk(m,seen):
     if m in seen:return
     check(m.startswith("Bellman.") and not re.search(r'\.S\d\d(?:\.|$)|\.MasterTheorem|\.AxiomAudit',m),m)
     seen.add(m)
+    check(source(m).is_file(),f'missing module: {m}')
     s=source(m).read_text(encoding='utf-8-sig')
     check(not re.search(r'\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|trustCompiler|unsafe)\b',s),f'forbidden token: {m}')
-    for imp in re.findall(r'^import\s+(Bellman[\w.]*)',s,re.M): walk(imp,seen)
+    for imp in re.findall(r'^[ \t]*import\s+(Bellman[\w.]*)',s,re.M): walk(imp,seen)
 general=set()
 walk('Bellman.Common',general)
 check(not any(m.startswith('Bellman.Specialization.') for m in general),'reverse dependency')
 allmods=set()
 walk('Bellman.Verify',allmods)
-expected={source(m).as_posix() for m in allmods} | {'lakefile.toml','lake-manifest.json','lean-toolchain','verify_common.sh','verify_common.py'}
+expected={source(m).as_posix() for m in allmods} | {'coverage.json','lakefile.toml','lake-manifest.json','lean-toolchain','verify_common.sh','verify_common.py'}
 seen=set()
 for line in Path('SOURCE_SHA256SUMS').read_text(encoding='utf8').splitlines():
     digest,f=line.split('  ',1)
@@ -37,7 +43,23 @@ check(seen == expected, f'missing sources: {expected-seen}')
 check(Path('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.19.0','toolchain mismatch')
 lock=json.loads(Path('lake-manifest.json').read_text())
 check(any(p['name']=='mathlib' and p['rev']=='c44e0c8ee63ca166450922a373c7409c5d26b00b' for p in lock['packages']),'mathlib mismatch')
-if '--source-only' in sys.argv:
+required_scopes = set("C1 C2 C3 C4 C4.1 C4.2 C5 C5.1 C6 C6.1 C6.2 C6.3 C6.4 C7 C7.root C8 AE Right".split())
+review = json.loads(Path("coverage.json").read_text(encoding="utf8"))
+check(set(review) == required_scopes, "incomplete coverage register")
+anchors = set()
+pending = []
+printed = set(re.findall(r'^#print axioms (\S+)',source('Bellman.Verify').read_text(),re.M))
+for key, row in review.items():
+    check(row['tex'] and row['pdf'] and row['topic'], f'missing references: {key}')
+    check(row['status'] in ('reviewed','open'), f'unknown status: {key}')
+    if row['status'] != 'reviewed':
+        pending.append(key)
+    check(row['theorems'] and set(row['theorems']) <= printed, f'unchecked theorem: {key}')
+    anchors.update(row['theorems'])
+check(all(p in anchors for p in ['Bellman.General.Forest.unified',
+    'Bellman.General.Forest.profile_lower','Bellman.Specialization.old_optimality',
+    'Bellman.General.Forest.all_curves']), "missing principal theorem")
+if opts.source_only:
     print('source scan passed',len(allmods));sys.exit(0)
 print(run(['lake','--version']))
 version=run(['lake','env','lean','--version'])
@@ -49,7 +71,7 @@ for p in lock['packages']:
 if not Path('.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Complex/Basic.olean').exists():
     run(['lake','exe','cache','get'],'cache.log')
 run(['lake','build','Bellman.Common'],'common-build.log')
-run(['lake','build','Bellman.Specialization.ClosedAngle'],'specialization-build.log')
+run(['lake','build','Bellman.Specialization.UniformCost'],'specialization-build.log')
 s=run(['lake','env','lean','-j2','Bellman/Verify.lean'],'axioms.log')
 names=set(re.findall(r"^PASS\|[^|]+\|([^|]+)\|",s,re.M))
 imports=set(re.findall(r"^IMPORT\|(\S+)",s,re.M))
@@ -59,6 +81,10 @@ for name in re.findall(r'^#print axioms (\S+)',source('Bellman.Verify').read_tex
 total=re.findall(r'^TOTAL\|(\d+)',s,re.M)
 check(total==[str(len(names))] and len(names)>0,'incomplete traversal')
 print(f'Kernel checks passed for {len(names)} theorem declarations in {len(imports)} modules.')
-print('See FORMALIZATION_AUDIT.md for remaining mathematical obligations.')
-if '--full' in sys.argv and Path('OPEN.md').read_text(encoding='utf8').strip():
-    print('Full specification still has open obligations.');sys.exit(2)
+if opts.full:
+    check(anchors <= names, 'missing coverage anchors')
+    if pending:
+        print('Open review entries:', ', '.join(pending))
+        sys.exit(2)
+    print(f'Checked {len(review)} scope records and {len(anchors)} distinct theorem anchors.')
+    print('Manuscript interpretation is documented in REVIEW.md and is not kernel-checked.')

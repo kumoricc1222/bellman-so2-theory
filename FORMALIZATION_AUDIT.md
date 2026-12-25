@@ -1,16 +1,22 @@
 # SO(2) 共用理論核驗紀錄
 
-本次檢查 **98 個模組、871 項定理宣告**。宣告數包括自動生成和私有項目，不能換算為章節完成率。C1～C8 尚有[未閉義務](OPEN.md)。數學增量見[本輪補證](PROGRESS.md)。
+本次檢查 **135 個模組、1142 項定理宣告**。宣告數包括自動生成和私有項目，不能換算為章節完成率。詳見[分章核對](REVIEW.md)及[範圍限制](OPEN.md)。數學增量見[本輪補證](PROGRESS.md)。
 
 - Lean 4.19.0，mathlib 鎖定版本及九個外部套件 Git HEAD 均經核對。本機沿用外部依賴快取。
-- 以 `python -X utf8 verify_common.py --full` 依序執行來源檢查、共用入口、直角特化及 Lean 環境公理遍歷。核心檢查通過後，完整規格因仍有未閉義務回傳 2。
-- 一般入口為 `Bellman.Common`，特化入口為 `Bellman.Specialization.ClosedAngle`。實際載入的專案模組與來源匯入閉包一致。公理僅允許 `propext`、`Classical.choice`、`Quot.sound`。逐列集合是累積上界。
-- [核驗輸入清單](SOURCE_SHA256SUMS) 的 SHA-256 為 `d3a0af9e42d7e3c28c72d3c45b1e2ae31162c3cf71a5a6ff3af9297d94823f0d`。
-- [Lean 回執](receipts/axioms.log) 的 SHA-256 為 `2cf654fdb672832881da8651da7ea32bc7e282e6863b6603094001220a417db5`。
+- 以 `python -X utf8 verify_common.py --full` 依序執行來源檢查、共用入口、直角特化及 Lean 環境公理遍歷。建置和章節登記檢查均通過，退出碼 0。工作目錄與獨立重建目錄使用同一來源清單，後者從沒有 Bellman 產物開始，分批編譯並於每輪增量更新。外部套件共用。
+- `python -X utf8 test_verifier.py` 在暫存副本測試正常輸入和 13 個反例，詳見[負控制](receipts/negative.txt)。另見[重建比對](receipts/rebuild.txt)。
+- 一般入口為 `Bellman.Common`，特化入口為 `Bellman.Specialization.UniformCost`。實際載入的專案模組與來源匯入閉包一致。公理僅允許 `propext`、`Classical.choice`、`Quot.sound`。逐列集合是累積上界。
+- [核驗輸入清單](SOURCE_SHA256SUMS) 的 SHA-256 為 `62ad9384d0923b340c119966428b62e9a1abe1976efa5f5c0280d05c90c17c9d`。
+- [Lean 回執](receipts/axioms.log) 的 SHA-256 為 `a4f58fd74619ab142e54d5dbaeae8f54a7405b9fe0f1242eb95e6442c8b68b0a`。
 
 以下保留接手版本的歷史紀錄，指向舊版檔案的摘要只適用於該版本。
 
-<!-- baseline --># Bellman SO(2) 共用形式化稽核
+<details>
+<summary>歷史版本的稽核與未完成項目（80 個模組）</summary>
+
+<!-- baseline -->
+
+# Bellman SO(2) 共用形式化稽核
 
 2026-12-18 臺北。**已交付的 Lean 證明通過檢查，C1～C8 完整驗收未通過。** [逐章對照](C1_C8_THEOREM_MAP.md) 與 [未閉義務](OPEN.md) 合併界定本版範圍。
 
@@ -39,3 +45,5 @@ lake env lean -j2 Bellman/Verify.lean
 - **C、D、E**　上界要求正分母。下界是條件定理，對每條正面積凸包最短走訪先選同一套測度和分配，再對全部真前綴檢查。從齊次下界推及所有連續可求長競爭者，允許自交、零段及無窮段。比值相等時給出最優縮放。未求解任何具體形狀。
 - **替代證法與退化**　法向以複數表示，依 CA、AB、BC 排列。三個嚴格鬆弛量用共同均值解出。有限集的全角檢查直接在並列事件找最小值。單點及線段有獨立支撐值，任意曲線下界使用補段與極限。接觸並列允許分配，同角順序需相容。C6 的連續做功以原來源空間積分，contact_length 的分布條件需另證。
 - **驗收保留**　未發現足以據此宣告原稿錯誤的反例。未完成所有附屬引理及兩稿逐段語義比對，不把有限弦檢查推成任意連續包絡。詳見 OPEN.md。
+
+</details>

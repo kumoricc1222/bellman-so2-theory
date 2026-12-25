@@ -1,0 +1,12 @@
+2026-12-25 Windows x86_64 / Python 3.14.6 / Lake 5.0.0-6caaee8 / Lean 4.19.0
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Work tree and separate rebuild directory, both with the same 9 locked external packages and shared dependency caches.
+The second directory started without Bellman build products. Project modules were built in batches and updated incrementally.
+Both runs: python -X utf8 verify_common.py --full
+Both exit codes: 0
+Identical SOURCE_SHA256SUMS SHA-256: 62ad9384d0923b340c119966428b62e9a1abe1976efa5f5c0280d05c90c17c9d
+Identical axioms.log SHA-256: a4f58fd74619ab142e54d5dbaeae8f54a7405b9fe0f1242eb95e6442c8b68b0a
+Kernel checks passed for 1142 theorem declarations in 135 modules.
+Checked 18 scope records and 161 distinct theorem anchors.
+Manuscript interpretation is documented in REVIEW.md and is not kernel-checked.
+python -X utf8 test_verifier.py: 1 baseline and 13 rejection tests passed. See negative.txt.

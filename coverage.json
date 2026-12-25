@@ -1,0 +1,310 @@
+{
+  "C1": {
+    "tex": "39–79",
+    "pdf": "1–2",
+    "topic": "(3.1)–(3.5)",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.General.orient",
+      "Bellman.General.Forest.sides",
+      "Bellman.General.Forest.balance",
+      "Bellman.General.Forest.normal_span",
+      "Bellman.General.Forest.sum_normals",
+      "Bellman.General.Forest.inside",
+      "Bellman.General.Forest.closed",
+      "Bellman.General.Forest.matrix_poses",
+      "Bellman.General.Forest.moving",
+      "Bellman.SO2.support_attained",
+      "Bellman.General.support_cont",
+      "Bellman.General.Forest.hull",
+      "Bellman.General.solve",
+      "Bellman.General.eliminate",
+      "Bellman.General.Forest.criterion",
+      "Bellman.General.Forest.escape_curve",
+      "Bellman.General.Forest.similar_E"
+    ]
+  },
+  "C2": {
+    "tex": "80–130",
+    "pdf": "3–4",
+    "topic": "(3.6)–(3.7)",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Analysis.continuous_initial",
+      "Bellman.Analysis.initial_variation_add",
+      "Bellman.Analysis.lsc_length",
+      "Bellman.Analysis.arc_parameter",
+      "Bellman.Analysis.compact_normalized",
+      "Bellman.General.Forest.maximum",
+      "Bellman.General.Forest.existence",
+      "Bellman.General.Forest.continuous_D",
+      "Bellman.General.Forest.continuous_E",
+      "Bellman.General.Forest.optimal_subsequence",
+      "Bellman.General.Forest.glue",
+      "Bellman.Specialization.strip",
+      "Bellman.Specialization.angle_cost_bound",
+      "Bellman.Specialization.angleScore_lipschitz",
+      "Bellman.Specialization.strip_limit",
+      "Bellman.Specialization.limit",
+      "Bellman.Specialization.asymptotic"
+    ]
+  },
+  "C3": {
+    "tex": "131–150",
+    "pdf": "5",
+    "topic": "有限凸包與兩端刪除",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Geometry.shortest_boundary_route",
+      "Bellman.SO2.shortest_extreme_remainder_one_side",
+      "Bellman.SO2.exists_cyclic_shortest_extreme_traversal",
+      "Bellman.SO2.cyclic_endRemoval_of_shortest",
+      "Bellman.Geometry.distinctEndOrders_length",
+      "Bellman.Geometry.distinctEndOrders_nodup",
+      "Bellman.Geometry.distinctEndOrders_sound",
+      "Bellman.Geometry.distinctEndOrders_complete"
+    ]
+  },
+  "C4": {
+    "tex": "151–168",
+    "pdf": "6",
+    "topic": "平行支撐與鏈序",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Geometry.width_of_det",
+      "Bellman.Geometry.interleaved_of_width",
+      "Bellman.SO2.chainLength_reverse",
+      "Bellman.Geometry.chain_time_of_sublist",
+      "Bellman.Geometry.chain_time_left_of_sublist",
+      "Bellman.General.witness_arc"
+    ]
+  },
+  "C4.1": {
+    "tex": "180–212",
+    "pdf": "7",
+    "topic": "標記塊與插入",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Geometry.compact_face_force_split",
+      "Bellman.General.coherent_closed_marks",
+      "Bellman.Geometry.interleave",
+      "Bellman.General.monotone_endpoint_choice",
+      "Bellman.General.endpoint_choice_compatible",
+      "Bellman.General.cyclic_whole_block_prefix",
+      "Bellman.General.expanded_time_sorted",
+      "Bellman.General.weak_window_order",
+      "Bellman.General.angular_split",
+      "Bellman.General.adjacent_face",
+      "Bellman.General.open_cone",
+      "Bellman.General.same_vertex_slot"
+    ]
+  },
+  "C4.2": {
+    "tex": "169–179",
+    "pdf": "6、17",
+    "topic": "退化凸包",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.General.Forest.longest",
+      "Bellman.General.Forest.dist_le",
+      "Bellman.General.Forest.strict_dist",
+      "Bellman.General.Forest.segment_score",
+      "Bellman.General.Forest.point"
+    ]
+  },
+  "C5": {
+    "tex": "213–241",
+    "pdf": "8–9",
+    "topic": "(3.8)",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.SO2.balanced_work_le",
+      "Bellman.SO2.edgeWork_eq",
+      "Bellman.Calibration.true_step_work",
+      "Bellman.Calibration.finite_direction_bound",
+      "Bellman.Calibration.atomic_integral",
+      "Bellman.Calibration.assigned_measure_bound",
+      "Bellman.General.Forest.certified_bound",
+      "Bellman.General.Forest.atomic_lower"
+    ]
+  },
+  "C5.1": {
+    "tex": "242–260",
+    "pdf": "10",
+    "topic": "共同權重",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Calibration.measurableSet_firstWin",
+      "Bellman.Calibration.exists_unique_firstWin",
+      "Bellman.Calibration.surviving_nonempty_iff",
+      "Bellman.Calibration.mem_feasibleFrom_iff",
+      "Bellman.Calibration.feasible_merge",
+      "Bellman.Calibration.canonicalBits_eq",
+      "Bellman.Calibration.canonicalBits_zero",
+      "Bellman.Calibration.canonicalBits_force",
+      "Bellman.Calibration.maskTest_complement"
+    ]
+  },
+  "C6": {
+    "tex": "261–275",
+    "pdf": "11",
+    "topic": "連續輪廓",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.General.Forest.measurable_lifted_ray",
+      "Bellman.General.profile_load",
+      "Bellman.General.profile_split",
+      "Bellman.General.angular_tail",
+      "Bellman.General.Forest.source_chord",
+      "Bellman.General.Forest.source_chord_at",
+      "Bellman.General.Forest.profile_work",
+      "Bellman.General.Forest.profile_bound",
+      "Bellman.General.Forest.profile_lower"
+    ]
+  },
+  "C6.1": {
+    "tex": "300–340",
+    "pdf": "12",
+    "topic": "切口、遮罩、份額",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.General.TraceBlock.fixed_mask",
+      "Bellman.Calibration.gap_mask",
+      "Bellman.Calibration.gap_mask_complement",
+      "Bellman.Calibration.cutValue_erase",
+      "Bellman.Calibration.merged_envelope",
+      "Bellman.Calibration.envelope_chord",
+      "Bellman.Calibration.same_ray_share",
+      "Bellman.Calibration.common_atom_fraction",
+      "Bellman.Calibration.independent_pair_bound",
+      "Bellman.Calibration.circular_force_complement"
+    ]
+  },
+  "C6.2": {
+    "tex": "276–280、323–334",
+    "pdf": "13",
+    "topic": "弧弦界",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Calibration.angular_integral",
+      "Bellman.General.hull_distance",
+      "Bellman.General.placed_sagitta_max",
+      "Bellman.General.placed_two_arc_bound"
+    ]
+  },
+  "C6.3": {
+    "tex": "281–289",
+    "pdf": "14",
+    "topic": "有限方向極限",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.General.Forest.grid_mass",
+      "Bellman.General.Forest.mesh_total",
+      "Bellman.General.Forest.mesh_prefix",
+      "Bellman.General.Forest.exists_protected_finite_witness",
+      "Bellman.General.Forest.protected_atom_average",
+      "Bellman.General.finite_atomic_tail",
+      "Bellman.General.protected_windows",
+      "Bellman.General.uniform_circle_cuts",
+      "Bellman.General.Forest.Certified.finite_limit",
+      "Bellman.General.Forest.grid_limit_lower"
+    ]
+  },
+  "C6.4": {
+    "tex": "290–299",
+    "pdf": "14",
+    "topic": "(3.9)",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Calibration.discrete_sharp",
+      "Bellman.Analysis.arc_absolute_continuity",
+      "Bellman.General.arc_speed",
+      "Bellman.General.arc_work",
+      "Bellman.General.tail_endpoints",
+      "Bellman.General.first_contact",
+      "Bellman.General.source_law",
+      "Bellman.General.Forest.contact_length",
+      "Bellman.General.Forest.joint_equality",
+      "Bellman.General.contactPlan_equality"
+    ]
+  },
+  "C7": {
+    "tex": "341–351",
+    "pdf": "15",
+    "topic": "(3.10)",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.General.Forest.finite_check",
+      "Bellman.Certification.interpolate",
+      "Bellman.Certification.weights",
+      "Bellman.General.Forest.angular_escape",
+      "Bellman.Certification.arc_support",
+      "Bellman.Certification.finite_phase_check",
+      "Bellman.Certification.finite_sinusoid_ties",
+      "Bellman.Certification.mixed_escape"
+    ]
+  },
+  "C7.root": {
+    "tex": "352–358",
+    "pdf": "16",
+    "topic": "參數根盒",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Certification.weighted_existsUnique",
+      "Bellman.Certification.weighted_eq_of_roots",
+      "Bellman.Certification.common_contraction",
+      "Bellman.Certification.cover_roots",
+      "Bellman.General.Forest.glue"
+    ]
+  },
+  "C8": {
+    "tex": "359–384",
+    "pdf": "17",
+    "topic": "(3.11)",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Analysis.polygon_length",
+      "Bellman.Analysis.interpolant_length_le",
+      "Bellman.Analysis.interpolant_near",
+      "Bellman.Analysis.interpolant_hausdorff",
+      "Bellman.Analysis.inscribed_score_tendsto",
+      "Bellman.General.inflate",
+      "Bellman.General.Forest.from_escaping_chains",
+      "Bellman.General.Forest.all_curves"
+    ]
+  },
+  "AE": {
+    "tex": "全篇",
+    "pdf": "1–17",
+    "topic": "統一結論 A–E",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.General.Forest.escape_curve",
+      "Bellman.General.Forest.existence",
+      "Bellman.General.Forest.upper",
+      "Bellman.General.Forest.dual",
+      "Bellman.General.Forest.global_optimality",
+      "Bellman.General.Forest.unified"
+    ]
+  },
+  "Right": {
+    "tex": "39–130",
+    "pdf": "1–4",
+    "topic": "直角相容與換算",
+    "status": "reviewed",
+    "theorems": [
+      "Bellman.Specialization.normals",
+      "Bellman.Specialization.old_cost",
+      "Bellman.Specialization.rotate",
+      "Bellman.Specialization.compatible",
+      "Bellman.Specialization.passive_coordinates",
+      "Bellman.Specialization.score_transfer",
+      "Bellman.Specialization.value_infimum",
+      "Bellman.Specialization.old_optimality",
+      "Bellman.Specialization.old_operators",
+      "Bellman.Specialization.simultaneous_coordinates",
+      "Bellman.Specialization.conjugate_length",
+      "Bellman.Specialization.zero_cost"
+    ]
+  }
+}

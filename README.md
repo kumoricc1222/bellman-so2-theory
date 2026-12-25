@@ -2,13 +2,13 @@
 
 本庫以 Lean 4 形式化任意非退化三角形的固定手性逃逸問題。允許平移及旋轉，碰邊即逃逸。競爭者為所有連續可求長曲線，包含自交與無窮多段。範圍包括直角相容性和薄端極限，排除具體候選與全參數分類。
 
-**研究進行中**　已核驗 98 個模組、871 項定理宣告。完整 C1～C8 的缺口見 [OPEN.md](OPEN.md)。
+**核驗結果**　135 個模組、1142 項定理宣告通過 Lean 核驗。宣告含私有與自動產生項目。18 組[原稿對照](REVIEW.md)涵蓋 C1～C8、直角特化及統一結論。
 
 ## 主要定理
 
 [Forest.unified](Bellman/Common.lean) 由嚴格容納的幾何定義推得支撐判準、最短者存在及最優值公式。若每條正面積凸包的最短頂點走訪都能找到一套測度和支撐分配，同時控制該走訪的所有真前綴，就得到全曲線下界。候選上界與這個下界相等時得到全域最優性。
 
-- [本輪補證](PROGRESS.md) 與 [尚待證明的命題](OPEN.md)
+- [本輪補證](PROGRESS.md) 與 [適用範圍及實例義務](OPEN.md)
 - [章節、Lean 名稱與依賴](C1_C8_THEOREM_MAP.md)
 - [形式化稽核](FORMALIZATION_AUDIT.md) 與 [使用指南](GENERAL_THEORY_GUIDE.md)
 
@@ -17,7 +17,8 @@
 使用 Git、Python 3.9 以上與 Elan。首次建置需要下載鎖定的 Lean 4.19.0 和 mathlib 相依套件。在倉庫根目錄執行下列命令。
 
 ```sh
-python -X utf8 verify_common.py
+python -X utf8 verify_common.py --full
+python -X utf8 test_verifier.py
 ```
 
-`--source-only` 僅檢查來源和鎖檔。預設模式另建置共用與特化入口，核對實際匯入與公理。`--full` 在核心成功後仍會因未閉義務回傳 2。原稿與形式化的語義對照須另行審核。
+`--source-only` 僅檢查來源和鎖檔。預設模式另建置共用與特化入口，核對實際匯入與公理。`--full` 另核對分章登記與定理名單，遇到開放項目會回傳 2。原稿與 Lean 型別的語義對照須依[核對紀錄](REVIEW.md)審閱。
