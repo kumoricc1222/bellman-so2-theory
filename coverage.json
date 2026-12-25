@@ -21,7 +21,10 @@
       "Bellman.General.eliminate",
       "Bellman.General.Forest.criterion",
       "Bellman.General.Forest.escape_curve",
-      "Bellman.General.Forest.similar_E"
+      "Bellman.General.Forest.similar_E",
+      "Bellman.Analysis.compact_plane_hull",
+      "Bellman.General.balanced_span_iff",
+      "Bellman.General.Forest.placement_interior"
     ]
   },
   "C2": {
@@ -46,7 +49,44 @@
       "Bellman.Specialization.angleScore_lipschitz",
       "Bellman.Specialization.strip_limit",
       "Bellman.Specialization.limit",
-      "Bellman.Specialization.asymptotic"
+      "Bellman.Specialization.asymptotic",
+      "Bellman.General.Forest.circle_lower_bound",
+      "Bellman.General.Forest.circle_score",
+      "Bellman.General.unitCircumference_length",
+      "Bellman.General.unitCircumference_support",
+      "Bellman.General.Forest.matched_phi",
+      "Bellman.General.Forest.matched_score",
+      "Bellman.General.Forest.matched_stability",
+      "Bellman.General.Forest.any_maximizer_limit",
+      "Bellman.General.Forest.continuous_discrepancy",
+      "Bellman.General.Forest.glue_endpoint",
+      "Bellman.General.Forest.ordered_normalization",
+      "Bellman.General.Forest.ordered_optimal_subsequence",
+      "Bellman.General.Forest.orient_continuous_family",
+      "Bellman.General.Forest.rescale_maximizer",
+      "Bellman.General.Forest.tendsto_E_of_discrepancy",
+      "Bellman.Analysis.length_strict_partitions",
+      "Bellman.Analysis.reverse_curve",
+      "Bellman.General.Forest.matrix_placements",
+      "Bellman.General.Forest.scale_to_threshold_one",
+      "Bellman.Specialization.angle_cost_chord",
+      "Bellman.Specialization.angle_cost_sine",
+      "Bellman.Specialization.angle_parameters",
+      "Bellman.Specialization.chord_identity",
+      "Bellman.Specialization.angleScore_sine",
+      "Bellman.Specialization.angle_circle_bound",
+      "Bellman.Specialization.arcsin_sqrt_asymptotic",
+      "Bellman.Specialization.arcsin_sqrt_bound",
+      "Bellman.Specialization.closed_angle_maximum",
+      "Bellman.Specialization.closed_angle_minimum",
+      "Bellman.Specialization.closed_score_sine",
+      "Bellman.Specialization.closed_strip_limit",
+      "Bellman.Specialization.oldScore_zero",
+      "Bellman.Specialization.reciprocal_bound",
+      "Bellman.Specialization.threshold_asymptotic",
+      "Bellman.Specialization.threshold_error",
+      "Bellman.Specialization.value_continuousOn",
+      "Bellman.Specialization.width_circle_bound"
     ]
   },
   "C3": {
@@ -62,7 +102,14 @@
       "Bellman.Geometry.distinctEndOrders_length",
       "Bellman.Geometry.distinctEndOrders_nodup",
       "Bellman.Geometry.distinctEndOrders_sound",
-      "Bellman.Geometry.distinctEndOrders_complete"
+      "Bellman.Geometry.distinctEndOrders_complete",
+      "Bellman.Geometry.disjoint_nonadjacent",
+      "Bellman.Geometry.alternating_interior_crossing",
+      "Bellman.Geometry.extreme_chord_hit",
+      "Bellman.Geometry.firstVisits_order",
+      "Bellman.Geometry.firstVisits_sublist",
+      "Bellman.Geometry.first_extreme_traversal",
+      "Bellman.Geometry.mem_firstVisits"
     ]
   },
   "C4": {
@@ -76,7 +123,18 @@
       "Bellman.SO2.chainLength_reverse",
       "Bellman.Geometry.chain_time_of_sublist",
       "Bellman.Geometry.chain_time_left_of_sublist",
-      "Bellman.General.witness_arc"
+      "Bellman.General.witness_arc",
+      "Bellman.Geometry.supporting_face_segment",
+      "Bellman.Geometry.horizontal_chains",
+      "Bellman.Geometry.top_successor",
+      "Bellman.Geometry.adjacent_normal_cone",
+      "Bellman.Geometry.lift_normal",
+      "Bellman.Geometry.forward_face_arc",
+      "Bellman.Geometry.ordered_transition",
+      "Bellman.Geometry.same_angle_transition",
+      "Bellman.Geometry.rotated_length",
+      "Bellman.Geometry.support_frame",
+      "Bellman.Geometry.support_gap"
     ]
   },
   "C4.1": {
@@ -96,7 +154,11 @@
       "Bellman.General.angular_split",
       "Bellman.General.adjacent_face",
       "Bellman.General.open_cone",
-      "Bellman.General.same_vertex_slot"
+      "Bellman.General.same_vertex_slot",
+      "Bellman.Geometry.cut_at_vertex",
+      "Bellman.Geometry.insertion_barrier",
+      "Bellman.Geometry.two_table_scan",
+      "Bellman.SO2.CyclicEndRemoval.initial_scan"
     ]
   },
   "C4.2": {
@@ -109,7 +171,9 @@
       "Bellman.General.Forest.dist_le",
       "Bellman.General.Forest.strict_dist",
       "Bellman.General.Forest.segment_score",
-      "Bellman.General.Forest.point"
+      "Bellman.General.Forest.point",
+      "Bellman.Geometry.degenerate_curve",
+      "Bellman.Geometry.degenerate_hull"
     ]
   },
   "C5": {
@@ -125,7 +189,16 @@
       "Bellman.Calibration.atomic_integral",
       "Bellman.Calibration.assigned_measure_bound",
       "Bellman.General.Forest.certified_bound",
-      "Bellman.General.Forest.atomic_lower"
+      "Bellman.General.Forest.atomic_lower",
+      "Bellman.Calibration.split_atom",
+      "Bellman.General.Forest.extend_circle",
+      "Bellman.General.circle_measures",
+      "Bellman.General.measurable_retract",
+      "Bellman.General.Forest.assigned_tail_work",
+      "Bellman.General.finite_tail_work",
+      "Bellman.General.sharp_strict_step",
+      "Bellman.General.virtual_discrete_sharp",
+      "Bellman.General.Forest.profile_identity"
     ]
   },
   "C5.1": {
@@ -159,7 +232,15 @@
       "Bellman.General.Forest.source_chord_at",
       "Bellman.General.Forest.profile_work",
       "Bellman.General.Forest.profile_bound",
-      "Bellman.General.Forest.profile_lower"
+      "Bellman.General.Forest.profile_lower",
+      "Bellman.General.Forest.directed_iff",
+      "Bellman.General.Located.value",
+      "Bellman.General.TraceBlock.total",
+      "Bellman.General.rebase_chord",
+      "Bellman.General.separated_integral",
+      "Bellman.General.Forest.source_geometry",
+      "Bellman.General.split_origin",
+      "Bellman.General.split_rebase"
     ]
   },
   "C6.1": {
@@ -177,7 +258,13 @@
       "Bellman.Calibration.same_ray_share",
       "Bellman.Calibration.common_atom_fraction",
       "Bellman.Calibration.independent_pair_bound",
-      "Bellman.Calibration.circular_force_complement"
+      "Bellman.Calibration.circular_force_complement",
+      "Bellman.General.Forest.fixed_envelope",
+      "Bellman.General.TraceBlock.prefix_key",
+      "Bellman.General.code_balance",
+      "Bellman.General.maskKey_complement",
+      "Bellman.General.angular_tail_fixed",
+      "Bellman.General.Forest.source_chord_fixed"
     ]
   },
   "C6.2": {
@@ -189,7 +276,8 @@
       "Bellman.Calibration.angular_integral",
       "Bellman.General.hull_distance",
       "Bellman.General.placed_sagitta_max",
-      "Bellman.General.placed_two_arc_bound"
+      "Bellman.General.placed_two_arc_bound",
+      "Bellman.General.envelope_difference"
     ]
   },
   "C6.3": {
@@ -207,7 +295,28 @@
       "Bellman.General.protected_windows",
       "Bellman.General.uniform_circle_cuts",
       "Bellman.General.Forest.Certified.finite_limit",
-      "Bellman.General.Forest.grid_limit_lower"
+      "Bellman.General.Forest.grid_limit_lower",
+      "Bellman.General.Forest.AngularMesh.connected",
+      "Bellman.General.sameWindow.between",
+      "Bellman.General.sameWindow.cut",
+      "Bellman.General.sameWindow.symm",
+      "Bellman.General.window_preserves",
+      "Bellman.General.window_width",
+      "Bellman.General.Forest.angular_grid",
+      "Bellman.General.Forest.window_contacts",
+      "Bellman.General.Forest.window_representatives",
+      "Bellman.General.Forest.AngularMesh.contacts",
+      "Bellman.General.Forest.AngularMesh.unique_support",
+      "Bellman.General.angleDistance_rotate",
+      "Bellman.General.arc_sign",
+      "Bellman.General.moving_arc_windows",
+      "Bellman.General.Forest.all_atoms_grid",
+      "Bellman.General.Forest.finite_protection",
+      "Bellman.General.Forest.no_finite_support_all_atoms",
+      "Bellman.General.crossing_cell",
+      "Bellman.General.moving_circle_cuts",
+      "Bellman.General.splitCut_error",
+      "Bellman.General.two_splitCut_error"
     ]
   },
   "C6.4": {
@@ -225,7 +334,17 @@
       "Bellman.General.source_law",
       "Bellman.General.Forest.contact_length",
       "Bellman.General.Forest.joint_equality",
-      "Bellman.General.contactPlan_equality"
+      "Bellman.General.contactPlan_equality",
+      "Bellman.General.Forest.arc_candidate_upper",
+      "Bellman.General.Forest.joint_work_length",
+      "Bellman.General.timeLoad_integrable",
+      "Bellman.General.Forest.joint_work",
+      "Bellman.General.Forest.source_time_data",
+      "Bellman.General.timeLoad_apply",
+      "Bellman.General.timeLoad_balance",
+      "Bellman.General.timeLoad_tail",
+      "Bellman.General.timeLoad_tails_ae",
+      "Bellman.General.timeLoad_variation"
     ]
   },
   "C7": {
@@ -241,7 +360,12 @@
       "Bellman.Certification.arc_support",
       "Bellman.Certification.finite_phase_check",
       "Bellman.Certification.finite_sinusoid_ties",
-      "Bellman.Certification.mixed_escape"
+      "Bellman.Certification.mixed_escape",
+      "Bellman.Certification.arc_endpoints",
+      "Bellman.Certification.arc_support_cases",
+      "Bellman.Certification.weights_sum",
+      "Bellman.General.Forest.finite_windows",
+      "Bellman.General.window_closed_support"
     ]
   },
   "C7.root": {
@@ -270,11 +394,24 @@
       "Bellman.Analysis.inscribed_score_tendsto",
       "Bellman.General.inflate",
       "Bellman.General.Forest.from_escaping_chains",
-      "Bellman.General.Forest.all_curves"
+      "Bellman.General.Forest.all_curves",
+      "Bellman.Analysis.compact_nearest",
+      "Bellman.Analysis.compact_perturbation",
+      "Bellman.Analysis.timed_score",
+      "Bellman.Analysis.fraction_bounds",
+      "Bellman.Analysis.fraction_mono",
+      "Bellman.Analysis.timed_cell",
+      "Bellman.Analysis.timed_continuous",
+      "Bellman.Analysis.timed_finished",
+      "Bellman.Analysis.timed_length",
+      "Bellman.Analysis.timed_length_le",
+      "Bellman.Analysis.timed_node",
+      "Bellman.Analysis.timed_partial",
+      "Bellman.Analysis.timed_uniform"
     ]
   },
   "AE": {
-    "tex": "全篇",
+    "tex": "全篇及 383–399",
     "pdf": "1–17",
     "topic": "統一結論 A–E",
     "status": "reviewed",
@@ -304,7 +441,25 @@
       "Bellman.Specialization.old_operators",
       "Bellman.Specialization.simultaneous_coordinates",
       "Bellman.Specialization.conjugate_length",
-      "Bellman.Specialization.zero_cost"
+      "Bellman.Specialization.zero_cost",
+      "Bellman.Specialization.angle_cost_chord",
+      "Bellman.Specialization.angle_cost_sine",
+      "Bellman.Specialization.angle_parameters",
+      "Bellman.Specialization.chord_identity",
+      "Bellman.Specialization.angleScore_sine",
+      "Bellman.Specialization.angle_circle_bound",
+      "Bellman.Specialization.arcsin_sqrt_asymptotic",
+      "Bellman.Specialization.arcsin_sqrt_bound",
+      "Bellman.Specialization.closed_angle_maximum",
+      "Bellman.Specialization.closed_angle_minimum",
+      "Bellman.Specialization.closed_score_sine",
+      "Bellman.Specialization.closed_strip_limit",
+      "Bellman.Specialization.oldScore_zero",
+      "Bellman.Specialization.reciprocal_bound",
+      "Bellman.Specialization.threshold_asymptotic",
+      "Bellman.Specialization.threshold_error",
+      "Bellman.Specialization.value_continuousOn",
+      "Bellman.Specialization.width_circle_bound"
     ]
   }
 }

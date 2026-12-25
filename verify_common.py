@@ -59,6 +59,25 @@ for key, row in review.items():
 check(all(p in anchors for p in ['Bellman.General.Forest.unified',
     'Bellman.General.Forest.profile_lower','Bellman.Specialization.old_optimality',
     'Bellman.General.Forest.all_curves']), "missing principal theorem")
+required_revision = {
+    'C1': ['compact_plane_hull'],
+    'C2': ['ordered_optimal_subsequence', 'glue_endpoint'],
+    'C3': ['first_extreme_traversal'],
+    'C4': ['adjacent_normal_cone', 'horizontal_chains', 'same_angle_transition'],
+    'C4.1': ['initial_scan', 'two_table_scan'],
+    'C4.2': ['degenerate_curve'],
+    'C5': ['profile_identity', 'extend_circle'],
+    'C6': ['directed_iff', 'separated_integral', 'split_origin', 'split_rebase'],
+    'C6.1': ['fixed_envelope'],
+    'C6.3': ['no_finite_support_all_atoms', 'moving_arc_windows'],
+    'C6.4': ['timeLoad_variation', 'joint_work'],
+    'C7': ['finite_windows', 'arc_support_cases'],
+    'C8': ['timed_score', 'compact_perturbation'],
+    'Right': ['angle_cost_chord', 'closed_strip_limit'],
+}
+for scope, keys in required_revision.items():
+    present = {n.rsplit('.', 1)[-1] for n in review[scope]['theorems']}
+    check(set(keys) <= present, f'missing revision theorem: {scope}')
 if opts.source_only:
     print('source scan passed',len(allmods));sys.exit(0)
 print(run(['lake','--version']))
@@ -71,13 +90,13 @@ for p in lock['packages']:
 if not Path('.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Complex/Basic.olean').exists():
     run(['lake','exe','cache','get'],'cache.log')
 run(['lake','build','Bellman.Common'],'common-build.log')
-run(['lake','build','Bellman.Specialization.UniformCost'],'specialization-build.log')
+run(['lake','build','Bellman.Specialization.Revision'],'specialization-build.log')
 s=run(['lake','env','lean','-j2','Bellman/Verify.lean'],'axioms.log')
 names=set(re.findall(r"^PASS\|[^|]+\|([^|]+)\|",s,re.M))
 imports=set(re.findall(r"^IMPORT\|(\S+)",s,re.M))
 check(imports==allmods-{'Bellman.Verify'},f'unexpected imports {imports ^ (allmods-{"Bellman.Verify"})}')
 for name in re.findall(r'^#print axioms (\S+)',source('Bellman.Verify').read_text(),re.M):
-    check(name in names and "'"+name+"' depends on axioms:" in s,'missing '+name)
+    check(name in names and ("'"+name+"' depends on axioms:" in s or "'"+name+"' does not depend on any axioms" in s),'missing '+name)
 total=re.findall(r'^TOTAL\|(\d+)',s,re.M)
 check(total==[str(len(names))] and len(names)>0,'incomplete traversal')
 print(f'Kernel checks passed for {len(names)} theorem declarations in {len(imports)} modules.')

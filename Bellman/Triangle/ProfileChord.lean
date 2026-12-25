@@ -8,9 +8,10 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 /-- A geometric cut is either an end of the chosen lift or the unique
 supporting face between the two blocks. -/
 def Located (S : Set ℂ) (c : ℝ) (pre post : List ℂ) (t : ℝ) : Prop :=
-  (pre = [] ∧ t = c) ∨ (post = [] ∧ t = c+2*Real.pi) ∨
+  Separates S c pre post t ∧
+  ((pre = [] ∧ t = c) ∨ (post = [] ∧ t = c+2*Real.pi) ∨
     ∃ a ∈ pre, ∃ b ∈ post, a ≠ b ∧
-      ∀ z ∈ S, dot (cis t) z = support S (cis t) ↔ z = a ∨ z = b
+      ∀ z ∈ S, dot (cis t) z = support S (cis t) ↔ z = a ∨ z = b)
 
 /-- Relation between one lifted prefix and the same prefix after rotation. -/
 def ShiftCut (l r before after : List ℂ) : Prop :=
@@ -56,7 +57,7 @@ theorem prefix_angle (μ : Measure Ω)
   have width : cut ≤ cut+2*Real.pi := by linarith [Real.pi_pos]
   by_cases hp : pre = []
   · subst pre
-    refine ⟨cut,⟨le_rfl,width⟩,.inl ⟨rfl,rfl⟩,?_⟩
+    refine ⟨cut,⟨le_rfl,width⟩,⟨⟨by simp,fun _ _ _ h _ => h.1.le⟩,.inl ⟨rfl,rfl⟩⟩,?_⟩
     intro θ V F hi h
     rw [g_integral μ F [] (by simp)]
     apply integral_congr_ae
@@ -64,7 +65,7 @@ theorem prefix_angle (μ : Measure Ω)
     simp [not_lt.mpr hw.1.1.le]
   by_cases hq : post = []
   · subst post
-    refine ⟨cut+2*Real.pi,⟨width,le_rfl⟩,.inr (.inl ⟨rfl,rfl⟩),?_⟩
+    refine ⟨cut+2*Real.pi,⟨width,le_rfl⟩,⟨⟨fun _ _ _ h _ => h.2.le,by simp⟩,.inr (.inl ⟨rfl,rfl⟩)⟩,?_⟩
     intro θ V F hi h
     rw [g_integral μ F pre (fun z hz => hi z (by rw [hS]; simpa using hz))]
     apply integral_congr_ae
@@ -84,15 +85,15 @@ theorem prefix_angle (μ : Measure Ω)
     by_cases a : w = z
     · exact le_of_eq (congrArg _ a)
     · exact ((rep z hz).2 w hw a).le
-  obtain ⟨t,ht,a,hA,b,hB,ne,edge,h⟩ := profile_split μ hS nd he hc angle rep ord hx hy
+  obtain ⟨t,ht,a,hA,b,hB,ne,edge,sep,h⟩ := profile_split μ hS nd he hc angle rep ord hx hy
     (rep x hxs).1 (rep y hys).1 (att x hxs) (att y hys)
   exact ⟨t,⟨(rep x hxs).1.1.le.trans ht.1,ht.2.trans (rep y hys).1.2.le⟩,
-    .inr (.inr ⟨a,hA,b,hB,ne,edge⟩),h⟩
+    ⟨sep,.inr (.inr ⟨a,hA,b,hB,ne,edge⟩)⟩,h⟩
 
 /-- The tail of every true visit prefix is a signed difference of two
 angular integrals. The proof constructs the sorted normal order and both
 cuts from a shortest extreme traversal. -/
-theorem angular_tail (μ : Measure Ω) {xs : List ℂ}
+theorem angular_tail_fixed (μ : Measure Ω) {xs : List ℂ}
     (hn : xs.Nodup) (he : ∀ x ∈ xs, x ∈ (convexHull ℝ {x | x ∈ xs}).extremePoints ℝ)
     (hmin : ∀ ys, ys.Perm xs → chainLength xs ≤ chainLength ys)
     {cut : ℝ} (hc : ∀ x ∈ xs, ¬ StrictSupportOn {x | x ∈ xs} (cis cut) x)
@@ -101,17 +102,22 @@ theorem angular_tail (μ : Measure Ω) {xs : List ℂ}
     (src : ∀ᵐ w ∂μ, θ w ∈ Ioc cut (cut+2*Real.pi) ∧
       (xs.map (fun z => F z w)).sum = V w ∧
       ∀ z ∈ xs, F z w ≠ 0 → SupportsOn {x | x ∈ xs} (cis (θ w)) z)
-    (bal : G μ F xs = 0) {j : ℕ} (hj : 0 < j) (hj' : j ≤ xs.length) :
-    ∃ boundary p q s d u v, boundary.Perm xs ∧ OrientedBoundary boundary ∧
+    (bal : G μ F xs = 0) (hne : xs ≠ []) :
+    ∃ boundary, boundary.Perm xs ∧ OrientedBoundary boundary ∧
+    (∃ angle : ℂ → ℝ, boundary.Pairwise (fun x y => angle x < angle y) ∧
+      ∀ x ∈ xs, angle x ∈ Ioo cut (cut+2*Real.pi) ∧
+        StrictSupportOn {z | z ∈ xs} (cis (angle x)) x) ∧
+    ∀ j, 0 < j → j ≤ xs.length → ∃ p q s d u v,
       boundary = p ++ s ∧ boundary = q ++ d ∧
       u ∈ Icc cut (cut+2*Real.pi) ∧ v ∈ Icc cut (cut+2*Real.pi) ∧
       TraceBlock boundary p q (xs.drop j) ∧
       Located {x | x ∈ xs} cut p s u ∧ Located {x | x ∈ xs} cut q d v ∧
       G μ F (xs.drop j) = profile μ cut θ V F q v - profile μ cut θ V F p u := by
-  have hne : xs ≠ [] := by intro h; simp [h] at hj'; omega
   obtain ⟨b,ang,hb,ho,hs,ha⟩ := sort_vertices_at_cut hn he hc
   have cy := cyclic_endRemoval_of_shortest (convex_convexHull ℝ {x | x ∈ xs})
     ho hb.symm hne hn he hmin
+  refine ⟨b,hb,ho,⟨ang,hs,ha⟩,?_⟩
+  intro j hj hj'
   obtain ⟨l,r,a,pre,block,post,hb',hr,hperm,eq⟩ := Bellman.General.cut μ cy F hj hj'
   let L := l ++ [a]
   have base : b = L ++ r := by simp [L,hb']
@@ -135,9 +141,30 @@ theorem angular_tail (μ : Measure Ω) {xs : List ℂ}
     exact ⟨hw.1,(perm.map _).sum_eq.trans hw.2.1,hw.2.2⟩
   obtain ⟨u,hu,lu,eu⟩ := realize p s (base.trans hp)
   obtain ⟨v,hv,lv,ev⟩ := realize q d (base.trans hq)
-  refine ⟨b,p,q,s,d,u,v,hb,ho,base.trans hp,base.trans hq,hu,hv,
+  refine ⟨p,q,s,d,u,v,base.trans hp,base.trans hq,hu,hv,
     ⟨L,r,pre,block,post++[a],base,rot,hperm,sp,sq⟩,lu,lv,?_⟩
   rw [← eu,← ev,ep,eq',eq]
   abel
+
+theorem angular_tail (μ : Measure Ω) {xs : List ℂ}
+    (hn : xs.Nodup) (he : ∀ x ∈ xs, x ∈ (convexHull ℝ {x | x ∈ xs}).extremePoints ℝ)
+    (hmin : ∀ ys, ys.Perm xs → chainLength xs ≤ chainLength ys)
+    {cut : ℝ} (hc : ∀ x ∈ xs, ¬ StrictSupportOn {x | x ∈ xs} (cis cut) x)
+    (θ : Ω → ℝ) (V : Ω → ℂ) (F : ℂ → Ω → ℂ)
+    (hi : ∀ z ∈ xs, Integrable (F z) μ)
+    (src : ∀ᵐ w ∂μ, θ w ∈ Ioc cut (cut+2*Real.pi) ∧
+      (xs.map (fun z => F z w)).sum = V w ∧
+      ∀ z ∈ xs, F z w ≠ 0 → SupportsOn {x | x ∈ xs} (cis (θ w)) z)
+    (bal : G μ F xs = 0) {j : ℕ} (hj : 0 < j) (hj' : j ≤ xs.length) :
+    ∃ boundary p q s d u v, boundary.Perm xs ∧ OrientedBoundary boundary ∧
+      boundary = p ++ s ∧ boundary = q ++ d ∧
+      u ∈ Icc cut (cut+2*Real.pi) ∧ v ∈ Icc cut (cut+2*Real.pi) ∧
+      TraceBlock boundary p q (xs.drop j) ∧
+      Located {x | x ∈ xs} cut p s u ∧ Located {x | x ∈ xs} cut q d v ∧
+      G μ F (xs.drop j) = profile μ cut θ V F q v - profile μ cut θ V F p u := by
+  have hne : xs ≠ [] := by intro h; simp [h] at hj'; omega
+  obtain ⟨b,hb,ho,_,cuts⟩ := angular_tail_fixed μ hn he hmin hc θ V F hi src bal hne
+  obtain ⟨p,q,s,d,u,v,rest⟩ := cuts j hj hj'
+  exact ⟨b,p,q,s,d,u,v,hb,ho,rest⟩
 
 end Bellman.General

@@ -1,0 +1,8 @@
+C6 seam 1 CBA both true tails retained, spurious squared norm 2 rejected
+C6 seam 4 BAC both true tails retained, spurious squared norm 2 rejected
+C6 seam 6 ACB both true tails retained, spurious squared norm 2 rejected
+C7 self-map: g(0) = 3/4 > 1/2, g([-1,1]) = [3/4,1]
+C3 first ABC, last BAC
+C8 nonuniform time nodes: equal-time error 1/4, original-time interpolation exact
+C4/C5 virtual prefix squared norm 17/4, true tests 1 and 1/4
+C8 support shift 2 epsilon for a query of norm 2

@@ -60,7 +60,7 @@ theorem list_work_integral {Ω : Type*} [MeasurableSpace Ω]
       (Filter.Eventually.of_forall fun w => dot_comm x (F x w)))
 
 /-- Work from one joint source measure with actual support shares. -/
-theorem Forest.profile_work (T : Forest) {xs : List ℂ} (e : (nodes xs).Nonempty)
+theorem Forest.profile_identity (T : Forest) {xs : List ℂ} (e : (nodes xs).Nonempty)
     (μ : Measure ℂ) [IsFiniteMeasure μ] (hu : ∀ᵐ q ∂μ, ‖q‖ = 1)
     (a : ℂ × Fin 3 → ℂ → ℝ)
     (hi : ∀ x ∈ xs, Integrable (T.load a x) (μ.prod Measure.count))
@@ -69,7 +69,7 @@ theorem Forest.profile_work (T : Forest) {xs : List ℂ} (e : (nodes xs).Nonempt
         SupportsOn (nodes xs) (T.ray w) x) :
     let ν := μ.prod (Measure.count : Measure (Fin 3))
     let pairs := xs.map fun x => (x,∫ w, T.load a x w ∂ν)
-    totalForce pairs = 0 ∧ μ.real univ * T.m (nodes xs) ≤ totalWork pairs := by
+    totalForce pairs = 0 ∧ totalWork pairs = ∫ r, T.phi (nodes xs) r ∂μ := by
   let ν := μ.prod (Measure.count : Measure (Fin 3))
   have law : ν.map (fun w => (w.1,w.2)) = μ.prod Measure.count := Measure.map_id
   have cont : ∀ i, Continuous (fun q => T.source q i) := by
@@ -112,16 +112,35 @@ theorem Forest.profile_work (T : Forest) {xs : List ℂ} (e : (nodes xs).Nonempt
       (fun r i => support (nodes xs) (T.source r i)) (fun i => h.comp (cont i))
     simp_rw [T.sum_support] at law'
     unfold ray
-    rw [law']
-    have ip : Integrable (T.phi (nodes xs)) μ := by
-      have hc : Continuous (T.phi (nodes xs)) :=
-        ((h.comp (continuous_id.mul continuous_const)).add
-          (h.comp (continuous_id.mul continuous_const))).add (h.comp (continuous_id.mul continuous_const))
-      obtain ⟨C,hC⟩ := (isCompact_sphere (0:ℂ) 1).exists_bound_of_continuousOn hc.continuousOn
-      apply Integrable.mono' (integrable_const C) hc.aestronglyMeasurable
-      filter_upwards [hu] with r hr
-      exact hC r (by simpa using hr)
-    simpa only [integral_const,smul_eq_mul] using integral_mono_ae
-      (integrable_const (T.m (nodes xs))) ip (hu.mono ((T.le_m k e _).mp le_rfl))
+    exact law'
+
+theorem Forest.profile_work (T : Forest) {xs : List ℂ} (e : (nodes xs).Nonempty)
+    (μ : Measure ℂ) [IsFiniteMeasure μ] (hu : ∀ᵐ q ∂μ, ‖q‖ = 1)
+    (a : ℂ × Fin 3 → ℂ → ℝ)
+    (hi : ∀ x ∈ xs, Integrable (T.load a x) (μ.prod Measure.count))
+    (hs : ∀ᵐ w ∂μ.prod (Measure.count : Measure (Fin 3)),
+      (xs.map (a w)).sum = 1 ∧ ∀ x ∈ xs, a w x ≠ 0 →
+        SupportsOn (nodes xs) (T.ray w) x) :
+    let ν := μ.prod (Measure.count : Measure (Fin 3))
+    let pairs := xs.map fun x => (x,∫ w, T.load a x w ∂ν)
+    totalForce pairs = 0 ∧ μ.real univ * T.m (nodes xs) ≤ totalWork pairs := by
+  obtain ⟨bal,eq⟩ := T.profile_identity e μ hu a hi hs
+  have cont : ∀ i, Continuous (fun q => T.source q i) := by
+    intro i; fin_cases i <;> simp [source] <;> fun_prop
+  have k := compact_nodes xs
+  have h := support_cont k e
+  refine ⟨bal,?_⟩
+  dsimp only at eq ⊢
+  rw [eq]
+  have ip : Integrable (T.phi (nodes xs)) μ := by
+    have hc : Continuous (T.phi (nodes xs)) :=
+      ((h.comp (continuous_id.mul continuous_const)).add
+        (h.comp (continuous_id.mul continuous_const))).add (h.comp (continuous_id.mul continuous_const))
+    obtain ⟨C,hC⟩ := (isCompact_sphere (0:ℂ) 1).exists_bound_of_continuousOn hc.continuousOn
+    apply Integrable.mono' (integrable_const C) hc.aestronglyMeasurable
+    filter_upwards [hu] with r hr
+    exact hC r (by simpa using hr)
+  simpa only [integral_const,smul_eq_mul] using integral_mono_ae
+    (integrable_const (T.m (nodes xs))) ip (hu.mono ((T.le_m k e _).mp le_rfl))
 
 end Bellman.General

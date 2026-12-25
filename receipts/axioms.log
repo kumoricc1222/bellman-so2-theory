@@ -172,11 +172,145 @@
 'Bellman.Specialization.passive_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.Specialization.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.Specialization.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.envelope_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.split_rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.split_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.SO2.CyclicEndRemoval.initial_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.circle_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.circle_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.unitCircumference_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.unitCircumference_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.compact_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.compact_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.timed_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.compact_plane_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.balanced_span_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.matched_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.matched_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.matched_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.any_maximizer_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.continuous_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.glue_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.ordered_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.ordered_optimal_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.orient_continuous_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.rescale_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.tendsto_E_of_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.length_strict_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.reverse_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.matrix_placements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.placement_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.scale_to_threshold_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.fraction_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.fraction_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.timed_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.timed_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.timed_finished' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.timed_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.timed_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.timed_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.timed_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Analysis.timed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Calibration.split_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Certification.arc_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Certification.arc_support_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Certification.weights_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.finite_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.window_closed_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.cut_at_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.disjoint_nonadjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.insertion_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.supporting_face_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.two_table_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.degenerate_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.degenerate_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.alternating_interior_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.extreme_chord_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.firstVisits_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.firstVisits_sublist' depends on axioms: [propext]
+'Bellman.Geometry.first_extreme_traversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.mem_firstVisits' depends on axioms: [propext, Quot.sound]
+'Bellman.Geometry.horizontal_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.top_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.adjacent_normal_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.lift_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.forward_face_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.ordered_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.same_angle_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.rotated_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.support_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Geometry.support_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.angle_cost_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.angle_cost_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.angle_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.chord_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.angleScore_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.angle_circle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.arcsin_sqrt_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.arcsin_sqrt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.closed_angle_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.closed_angle_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.closed_score_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.closed_strip_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.oldScore_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.threshold_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.threshold_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.value_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Specialization.width_circle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.AngularMesh.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.sameWindow.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.sameWindow.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.sameWindow.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.window_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.window_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.angular_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.window_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.window_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.arc_candidate_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.joint_work_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.timeLoad_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.AngularMesh.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.AngularMesh.unique_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.angleDistance_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.arc_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.moving_arc_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.all_atoms_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.finite_protection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.no_finite_support_all_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.extend_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.circle_measures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.measurable_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.crossing_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.moving_circle_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.splitCut_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.two_splitCut_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.directed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Located.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.TraceBlock.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.rebase_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.assigned_tail_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.finite_tail_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.sharp_strict_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.virtual_discrete_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.fixed_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.TraceBlock.prefix_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.code_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.maskKey_complement' depends on axioms: [propext]
+'Bellman.General.separated_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.angular_tail_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.profile_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.source_chord_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.source_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.joint_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.Forest.source_time_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.timeLoad_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.timeLoad_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.timeLoad_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.timeLoad_tails_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.General.timeLoad_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
 IMPORT|Bellman.SO2.Model
 IMPORT|Bellman.SO2.Polygonal
-IMPORT|Bellman.SO2.FiniteSources
-IMPORT|Bellman.Calibration.Measure
-IMPORT|Bellman.Calibration.AtomicIntegral
 IMPORT|Bellman.SO2.SupportOrder
 IMPORT|Bellman.SO2.Crossing
 IMPORT|Bellman.SO2.ExtremeChords
@@ -184,6 +318,7 @@ IMPORT|Bellman.SO2.PathLength
 IMPORT|Bellman.SO2.SupportOrientation
 IMPORT|Bellman.SO2.BoundaryOrder
 IMPORT|Bellman.SO2.GeometricBoundaryOrder
+IMPORT|Bellman.Geometry.InitialScan
 IMPORT|Bellman.SO2.ExtremeTraversal
 IMPORT|Bellman.SO2.FiniteBoundary
 IMPORT|Bellman.SO2.Harmonic
@@ -203,26 +338,13 @@ IMPORT|Bellman.SO2.Approximation
 IMPORT|Bellman.Triangle.Escape
 IMPORT|Bellman.Triangle.Adaptive
 IMPORT|Bellman.Triangle.AngularSplit
+IMPORT|Bellman.SO2.FiniteSources
+IMPORT|Bellman.Calibration.Measure
 IMPORT|Bellman.Triangle.Chord
 IMPORT|Bellman.Certification.Roots
 IMPORT|Bellman.Certification.Angular
 IMPORT|Bellman.Triangle.Profile
 IMPORT|Bellman.Triangle.ProfileChord
-IMPORT|Bellman.Calibration.Cuts
-IMPORT|Bellman.Calibration.Angles
-IMPORT|Bellman.Calibration.GapCuts
-IMPORT|Bellman.Triangle.TraceMask
-IMPORT|Bellman.Calibration.WeightStates
-IMPORT|Bellman.Calibration.MaskCode
-IMPORT|Bellman.Triangle.FixedMask
-IMPORT|Bellman.Triangle.Lower
-IMPORT|Bellman.Analysis.Compact
-IMPORT|Bellman.Triangle.Maximum
-IMPORT|Bellman.Triangle.Scale
-IMPORT|Bellman.Triangle.Optimization
-IMPORT|Bellman.Analysis.Variation
-IMPORT|Bellman.Analysis.Reparam
-IMPORT|Bellman.Triangle.Existence
 IMPORT|Bellman.Calibration.Velocity
 IMPORT|Bellman.Calibration.FTC
 IMPORT|Bellman.Triangle.Speed
@@ -230,8 +352,12 @@ IMPORT|Bellman.Calibration.Tail
 IMPORT|Bellman.Calibration.TailIntegrability
 IMPORT|Bellman.Triangle.ArcWork
 IMPORT|Bellman.Triangle.Sharp
+IMPORT|Bellman.Triangle.Scale
+IMPORT|Bellman.Triangle.Lower
 IMPORT|Bellman.Triangle.Global
 IMPORT|Bellman.Calibration.Assignment
+IMPORT|Bellman.Calibration.Cuts
+IMPORT|Bellman.Calibration.Angles
 IMPORT|Bellman.Calibration.Contacts
 IMPORT|Bellman.Calibration.ArcIntegral
 IMPORT|Bellman.Calibration.Approximation
@@ -241,62 +367,103 @@ IMPORT|Bellman.Calibration.Forces
 IMPORT|Bellman.Triangle.Certified
 IMPORT|Bellman.Triangle.ContactLength
 IMPORT|Bellman.Triangle.FirstContact
-IMPORT|Bellman.Analysis.ArcParameter
-IMPORT|Bellman.Triangle.OptimalLimit
-IMPORT|Bellman.Analysis.Absolute
+IMPORT|Bellman.Triangle.JointLaw
+IMPORT|Bellman.Geometry.Traversal
+IMPORT|Bellman.Triangle.SourceChord
+IMPORT|Bellman.Triangle.Pushforward
+IMPORT|Bellman.Calibration.GapCuts
+IMPORT|Bellman.Triangle.TraceMask
+IMPORT|Bellman.Triangle.ProfileWork
+IMPORT|Bellman.Triangle.ProfileCertificate
+IMPORT|Bellman.Calibration.WeightStates
+IMPORT|Bellman.Calibration.MaskCode
+IMPORT|Bellman.Triangle.FixedMask
+IMPORT|Bellman.Triangle.Directed
+IMPORT|Bellman.Triangle.Origin
+IMPORT|Bellman.SO2.Rotations
+IMPORT|Bellman.Triangle.Diameter
+IMPORT|Bellman.Certification.Events
+IMPORT|Bellman.Certification.Finite
 IMPORT|Bellman.Triangle.Mesh
 IMPORT|Bellman.Triangle.RescaleGrid
-IMPORT|Bellman.Triangle.AtomTail
-IMPORT|Bellman.Triangle.WindowTail
 IMPORT|Bellman.Triangle.GridCertificate
 IMPORT|Bellman.Triangle.GridAlmost
 IMPORT|Bellman.Triangle.Grid
 IMPORT|Bellman.Triangle.GridExistence
 IMPORT|Bellman.Triangle.ProtectedFinite
-IMPORT|Bellman.Triangle.CircleCuts
-IMPORT|Bellman.Triangle.GridLimit
-IMPORT|Bellman.Triangle.MeshTotal
-IMPORT|Bellman.Geometry.ChainTimes
-IMPORT|Bellman.Triangle.ClosedMarks
-IMPORT|Bellman.Triangle.AdjacentFace
-IMPORT|Bellman.Analysis.Polygon
-IMPORT|Bellman.Analysis.ExactLength
-IMPORT|Bellman.Triangle.Sagitta
-IMPORT|Bellman.Calibration.Independent
-IMPORT|Bellman.Calibration.CutEnvelope
-IMPORT|Bellman.Triangle.JointLaw
-IMPORT|Bellman.Geometry.Traversal
-IMPORT|Bellman.Triangle.SourceChord
-IMPORT|Bellman.Triangle.Pushforward
-IMPORT|Bellman.Triangle.ProfileWork
-IMPORT|Bellman.Triangle.ProfileCertificate
+IMPORT|Bellman.Triangle.AngularGrid
+IMPORT|Bellman.Certification.FiniteWindows
+IMPORT|Bellman.Geometry.FaceSplit
 IMPORT|Bellman.Geometry.Interleave
 IMPORT|Bellman.Geometry.Markers
 IMPORT|Bellman.Triangle.MarkProjection
+IMPORT|Bellman.Geometry.Bridges
+IMPORT|Bellman.Triangle.TimeMeasure
+IMPORT|Bellman.Triangle.ArcCandidate
+IMPORT|Bellman.Triangle.AtomTail
+IMPORT|Bellman.Triangle.WindowTail
+IMPORT|Bellman.Triangle.CircleCuts
+IMPORT|Bellman.Triangle.CutApprox
+IMPORT|Bellman.Triangle.ArcWindow
+IMPORT|Bellman.Triangle.AngularRepresentatives
+IMPORT|Bellman.Triangle.GridLimit
+IMPORT|Bellman.Triangle.MeshTotal
 IMPORT|Bellman.Triangle.ProtectedCertificate
+IMPORT|Bellman.Triangle.AtomicMesh
 IMPORT|Bellman.Calibration.DiscreteSharp
-IMPORT|Bellman.Triangle.JointEquality
-IMPORT|Bellman.Triangle.ContactPlan
-IMPORT|Bellman.Certification.WeightedBox
-IMPORT|Bellman.Triangle.ForestSimilarity
+IMPORT|Bellman.Triangle.DiscreteWork
+IMPORT|Bellman.Analysis.Compact
+IMPORT|Bellman.Triangle.Maximum
+IMPORT|Bellman.Triangle.Optimization
+IMPORT|Bellman.Analysis.Variation
+IMPORT|Bellman.Analysis.Reparam
+IMPORT|Bellman.Triangle.Existence
+IMPORT|Bellman.Analysis.CircleBound
+IMPORT|Bellman.Analysis.Polygon
+IMPORT|Bellman.Analysis.Inscribed
+IMPORT|Bellman.Analysis.TimedPolygon
+IMPORT|Bellman.Analysis.CompactDistance
+IMPORT|Bellman.Analysis.CompactHull
+IMPORT|Bellman.Analysis.MatchedNormals
+IMPORT|Bellman.Analysis.ArcParameter
+IMPORT|Bellman.Triangle.OptimalLimit
+IMPORT|Bellman.Analysis.OrderedOptimal
+IMPORT|Bellman.Analysis.StrictPartitions
+IMPORT|Bellman.Calibration.AtomicIntegral
+IMPORT|Bellman.Calibration.SplitAtom
 IMPORT|Bellman.Certification.Phases
 IMPORT|Bellman.Certification.Mixed
 IMPORT|Bellman.Certification.Stationary
 IMPORT|Bellman.Certification.Envelope
 IMPORT|Bellman.Certification.MixedEscape
-IMPORT|Bellman.Analysis.Inscribed
+IMPORT|Bellman.Certification.ArcCases
+IMPORT|Bellman.Geometry.DegenerateCurve
+IMPORT|Bellman.Geometry.FirstArrival
+IMPORT|Bellman.Geometry.ChainTimes
+IMPORT|Bellman.Triangle.ClosedMarks
+IMPORT|Bellman.Geometry.HorizontalChains
+IMPORT|Bellman.Triangle.AdjacentFace
+IMPORT|Bellman.Geometry.NormalCone
+IMPORT|Bellman.Geometry.Transitions
+IMPORT|Bellman.Geometry.OrderedTransition
+IMPORT|Bellman.Geometry.SupportFrame
+IMPORT|Bellman.Triangle.JointEquality
+IMPORT|Bellman.Triangle.ContactPlan
+IMPORT|Bellman.Triangle.CircleAllocation
+IMPORT|Bellman.Triangle.GapEnvelope
+IMPORT|Bellman.Analysis.Absolute
+IMPORT|Bellman.Analysis.ExactLength
+IMPORT|Bellman.Triangle.Sagitta
+IMPORT|Bellman.Calibration.Independent
+IMPORT|Bellman.Calibration.CutEnvelope
+IMPORT|Bellman.Certification.WeightedBox
+IMPORT|Bellman.Triangle.ForestSimilarity
 IMPORT|Bellman.Triangle.PlacedArc
-IMPORT|Bellman.Geometry.FaceSplit
 IMPORT|Bellman.Calibration.OrderedCuts
 IMPORT|Bellman.Triangle.Contour
 IMPORT|Bellman.Triangle.Atomic
-IMPORT|Bellman.SO2.Rotations
-IMPORT|Bellman.Triangle.Diameter
-IMPORT|Bellman.Certification.Events
-IMPORT|Bellman.Certification.Finite
 IMPORT|Bellman.Geometry.Counting
 IMPORT|Bellman.Geometry.Refinement
-IMPORT|Bellman.Geometry.Transitions
 IMPORT|Bellman.Geometry.EdgeBlocks
 IMPORT|Bellman.Common
 IMPORT|Bellman.Specialization.RightTriangle
@@ -307,8 +474,12 @@ IMPORT|Bellman.Specialization.ClosedAngle
 IMPORT|Bellman.Specialization.Transfer
 IMPORT|Bellman.Specialization.Coordinates
 IMPORT|Bellman.Specialization.UniformCost
+IMPORT|Bellman.Specialization.AngleChord
+IMPORT|Bellman.Specialization.ThinConstants
+IMPORT|Bellman.Specialization.Revision
 PASS|Bellman.SO2.PathLength|Bellman.SO2.segmentPath._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|Bellman.SO2.totalWork.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.Directed|Bellman.General.rebase_chord|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.JointLaw|Bellman.General.source_law|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.existsUnique|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.FiniteBoundary|_private.Bellman.SO2.FiniteBoundary.0.Bellman.SO2.linear_eq_dot|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -316,13 +487,18 @@ PASS|Bellman.Triangle.Optimization|Bellman.General.Forest.attained_of_unit|subse
 PASS|Bellman.Calibration.MaskCode|Bellman.Calibration.canonicalBits_eq|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Mesh|Bellman.General.Forest.mesh_prefix|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Chronological|_private.Bellman.SO2.Chronological.0.Bellman.SO2.chainLength_map_le_drop|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Calibration.SplitAtom|Bellman.Calibration.split_atom|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.OrientedBoundary.of_sorted_supports|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FirstContact|Bellman.General.extend_interval|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|_private.Bellman.Geometry.FirstArrival.0._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.oldScore_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.FiniteSources|Bellman.SO2.sum_from_visit._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.MarkedChronology|Bellman.SO2.CyclicEndRemoval.perm|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.SupportFrame|Bellman.Geometry.support_gap|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.CyclicEndRemoval.rotate_append._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|Bellman.SO2.dot_sum_right|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.weighted_existsUnique|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularGrid|Bellman.General.window_preserves|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.length_segmentPath|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|_private.Bellman.Analysis.Reparam.0.Bellman.Analysis.retrace_dist|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.strip_limit|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -333,6 +509,8 @@ PASS|Bellman.Geometry.Traversal|Bellman.Geometry.shortest_boundary_route|subset-
 PASS|Bellman.SO2.Model|Bellman.SO2.escapesAt_iff_supportCost|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileChord|Bellman.General.prefix_angle|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.partialProfile_forward._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CircleBound|Bellman.General.unitCircumference_length|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.HorizontalChains|_private.Bellman.Geometry.HorizontalChains.0.Bellman.Geometry.pair_order|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.legA_sq|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders.eq_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Approximation|Bellman.SO2.chainLength_range_map|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -343,9 +521,12 @@ PASS|Bellman.Triangle.Optimization|Bellman.General.Forest.translate_score|subset
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.near_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrder|Bellman.SO2.isOpen_separated._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.gapMask_eq|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.TimeMeasure|Bellman.General.Forest.source_time_data|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.feasible_merge._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gapSlice.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.DiscreteWork|Bellman.General.finite_tail_work|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Angular|Bellman.Certification.angle_of_unit|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Calibration.SplitAtom|Bellman.Calibration.split_atom._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_length|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Angles|Bellman.Calibration.binary_gap_mask|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Maximum|Bellman.General.Forest.stability|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -364,6 +545,7 @@ PASS|Bellman.SO2.Triangle|Bellman.SO2.mem_closedTriangle|subset-of-#[propext, Qu
 PASS|Bellman.Certification.Roots|_private.Bellman.Certification.Roots.0.Bellman.Certification.abs_row_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Traversal|Bellman.Geometry.interleaved_support|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.Forest.grid_finitelyCertified_ae|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.StrictPartitions|_private.Bellman.Analysis.StrictPartitions.0.Bellman.Analysis.append_time|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Sagitta|Bellman.General.hull_distance|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.RightTriangle|Bellman.SO2.supportCost.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.gridNode._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -374,18 +556,22 @@ PASS|Bellman.Calibration.Forces|Bellman.Calibration.finite_direction_bound._proo
 PASS|Bellman.Calibration.Measure|Bellman.Calibration.dot_integral_right|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.cis_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.OrderedTransition|_private.Bellman.Geometry.OrderedTransition.0.Bellman.Geometry.direct_window|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Markers|Bellman.Geometry.expansion_times|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.ExactLength|Bellman.Calibration.RealSteps.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileCertificate|Bellman.General.Forest.ProfileCertificate._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.DegenerateCurve|_private.Bellman.Geometry.DegenerateCurve.0.Bellman.Geometry.between_diameter|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.firstNormal_mul_normal|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.width_transform|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.rate_lt_one|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Maximum|Bellman.General.Forest.limit_maximizer|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.length_path_symm|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.closed_angle_maximum|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.Forest.similar_K|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.newtonStep_eq_self_iff|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.MarkedBoundary|Bellman.SO2.exists_strict_direction_in_cut|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|Bellman.Analysis.represent|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.StrictPartitions|_private.Bellman.Analysis.StrictPartitions.0.Bellman.Analysis.append_time._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_17|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.PlacedArc|Bellman.General.placed_two_arc_bound._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.SourceChord|Bellman.General.edge_origin|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -394,6 +580,7 @@ PASS|Bellman.Calibration.Assignment|Bellman.Calibration.assigned.eq_1|subset-of-
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.cyclic_whole_block_prefix|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.ramp_bounds|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Lower|Bellman.General.inflate|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.DiscreteWork|Bellman.General.Forest.assigned_tail_work|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.RightTriangle|Bellman.Specialization.triangle._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Inscribed|Bellman.Analysis.inscribed_length_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FirstContact|Bellman.General.tail_endpoints._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -403,6 +590,7 @@ PASS|Bellman.Analysis.Polygon|Bellman.Analysis.hausdorff_hull_le|subset-of-#[pro
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.criterion._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_8|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.asymptotic|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.AngleChord|Bellman.Specialization.angle_cost_sine|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.monotone_endpoint_choice|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.FaceSplit|Bellman.Geometry.compact_face_endpoints|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.continuous_dot|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -419,6 +607,7 @@ PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.normal_values|subset-of-#[
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.closed|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Inscribed|Bellman.Analysis.mem_inscribed._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Lower|Bellman.General.compact_nodes|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.CircleAllocation|Bellman.General.circle_measures|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.JointLaw|Bellman.General.Forest.select_contacts|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.polygon_node|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.fit._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -430,17 +619,23 @@ PASS|Bellman.Certification.Events|Bellman.General.Forest.positive_pair._proof_1|
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.value._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|_private.Bellman.Analysis.Reparam.0.Bellman.Analysis.initial_finite|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.RightTriangle|Bellman.Specialization.normals|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularGrid|Bellman.General.sameWindow.between|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.CutEnvelope|Bellman.Calibration.envelope_chord|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Pushforward|Bellman.General.Forest.measurable_lifted_ray|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.OrderedTransition|Bellman.Geometry.ordered_transition|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders.eq_4|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.InitialScan|_private.Bellman.Geometry.InitialScan.0.Bellman.SO2.initial_left|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.filter_gapSlice|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.WeakAngles|Bellman.Geometry.cyclic_weak_angle_strict_contacts|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.angle_circle_bound|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ProfileWork|Bellman.General.Forest.profile_identity|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Sagitta|Bellman.General.peak|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|_private.Bellman.SO2.BoundaryOrder.0.Bellman.SO2.endRemovalOrdersAux.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.ClosedAngle|Bellman.Specialization.angleScore.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.ExtremeChords|Bellman.SO2.weak_between_of_side_zero._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.width_ratio|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.HorizontalChains|Bellman.Geometry.horizontal_chains._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.CyclicEndRemoval.expand_blocks|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Global|Bellman.General.Forest.sandwich|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|_private.Bellman.Calibration.WeightStates.0.Bellman.Calibration.feasibleFrom.match_1.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -457,12 +652,16 @@ PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_10|subs
 PASS|Bellman.SO2.SupportOrder|Bellman.SO2.exists_maxAt|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.UniformCost|Bellman.Specialization.zero_cost|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Cuts|Bellman.Calibration.surviving.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.Origin|Bellman.General.envelope_difference|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.MatchedNormals|Bellman.General.Forest.matched_phi|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|_private.Bellman.SO2.BoundaryOrder.0.Bellman.SO2.visitStarts.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_length._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|_private.Bellman.SO2.Polygonal.0.Bellman.SO2.edgeWork.match_1.eq_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.polygon_cell_near|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.projections|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_16|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcWindow|Bellman.General.angleDistance.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|Bellman.Geometry.cut_at_vertex|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Harmonic|Bellman.SO2.cis_add_pi|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.ramp_sum|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Existence|Bellman.General.Forest.sharp_normalized|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -471,7 +670,9 @@ PASS|Bellman.Calibration.Contacts|Bellman.Calibration.firstWin.eq_1|subset-of-#[
 PASS|Bellman.SO2.Model|Bellman.SO2.supportCost_eq_placementCost|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Angles|Bellman.Calibration.sagitta_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.fit._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_finished|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_complete._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Certification.ArcCases|Bellman.Certification.arc_support_cases|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.feasible_empty_block|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.JointLaw|Bellman.General.source_law._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Finite|Bellman.General.tie_mem|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -481,6 +682,7 @@ PASS|Bellman.Triangle.Certified|Bellman.General.Forest.certified_bound|subset-of
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gapSlice_range|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.matrix_poses|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Thin|Bellman.Specialization.thin_window|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.OrderedOptimal|Bellman.General.Forest.glue_endpoint|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.strict_dist|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_12|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.arcPath._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -493,15 +695,20 @@ PASS|Bellman.SO2.Polygonal|Bellman.SO2.chainLength.eq_2|subset-of-#[propext, Quo
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.common_atom_fraction|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.Forest.upper|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ContactPlan|Bellman.General.unitRotation_measurable|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|Bellman.Geometry.two_table_scan|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_9|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Refinement|Bellman.Geometry.common_sorted_refinement|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.CircleAllocation|Bellman.General.Forest.extend_circle|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Lower|Bellman.General.Forest.per_nonneg|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.interior_halfPlane|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.StrictPartitions|Bellman.Analysis.length_strict_partitions|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_12|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.variation_arcAt|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.FiniteBoundary|Bellman.SO2.exists_oriented_boundary._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|_private.Bellman.Geometry.Bridges.0.Bellman.Geometry.ccw_step|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProtectedFinite|Bellman.General.Forest.separated_protected_grid|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.RescaleGrid|Bellman.General.normalized_force_error|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.GapEnvelope|Bellman.General.TraceBlock.prefix_key._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.triangleInterior.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Phases|Bellman.Certification.arc_radial|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_9|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -509,6 +716,7 @@ PASS|Bellman.SO2.Polygonal|_private.Bellman.SO2.Polygonal.0.Bellman.SO2.edgeWork
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.of_ball_derivative._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Common|Bellman.General.Forest.unified|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.hull_near._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularRepresentatives|Bellman.General.Forest.window_representatives|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.segmentPath._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_8|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.EndRemoval.uniform_scan|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -523,17 +731,21 @@ PASS|Bellman.Triangle.OptimalLimit|Bellman.General.Forest.normalize_optimal|subs
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.formula|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.Forest.certified_nonpos|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|Bellman.SO2.balanced_work_le|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcWindow|Bellman.General.arc_sign|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Approximation|Bellman.Calibration.integral_error_le|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularRepresentatives|Bellman.General.Forest.angular_grid|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.pair|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Compact|Bellman.Analysis.normalized_length|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Chord|Bellman.General.cut._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Certified|Bellman.General.Forest.sum_source._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.boxDown._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CompactHull|Bellman.Analysis.compact_plane_hull|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.det_smul|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Chronological|Bellman.SO2.norm_sub_le_chainLength_of_mem|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.mem_expanded_blocks._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Independent|Bellman.Calibration.finite_corners|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.coincident_cut_complement|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_node|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Variation|Bellman.Analysis.continuous_initial|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.mapsTo_closedBall_of_center|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Mixed|Bellman.Certification.union_forms|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -545,6 +757,7 @@ PASS|Bellman.Specialization.UniformCost|Bellman.Specialization.angle_cost_bound|
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.Forest.grid_certificate_ae|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.gapMask_empty|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.Forest.grid_certificate|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.OrderedTransition|_private.Bellman.Geometry.OrderedTransition.0.Bellman.Geometry.normal_edge|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.continuous_interpolant|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Cuts|Bellman.Calibration.surviving_nonempty_iff|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.Forest.grid_certificate_ae._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -555,6 +768,7 @@ PASS|Bellman.SO2.Model|Bellman.SO2.dot_smul|subset-of-#[propext, Quot.sound, Cla
 PASS|Bellman.Geometry.Counting|_private.Bellman.Geometry.Counting.0.Bellman.Geometry.distinctEndOrders.match_1.eq_6|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.neg_dot|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Grid|Bellman.General.Forest.grid|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.threshold_asymptotic|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.expanded_time_sorted|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.node_near._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.pair_opNNNorm_le_of_rows._proof_7|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -566,12 +780,14 @@ PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analys
 PASS|Bellman.Triangle.AtomTail|Bellman.General.finite_atomic_tail|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_nodup._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Cuts|_private.Bellman.Calibration.Cuts.0.Bellman.Calibration.surviving.match_1.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.NormalCone|_private.Bellman.Geometry.NormalCone.0.Bellman.Geometry.scaled_cross|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Finite|Bellman.General.finite_events|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Compact|Bellman.Analysis.normalized_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.mk.injEq|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.whole_block_prefix._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.stationary_difference|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.EdgeBlocks|Bellman.Geometry.perturb_edge_blocks|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.SourceChord|Bellman.General.Forest.source_geometry|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_7|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.ClosedAngle|Bellman.Specialization.angleScore_tendsto_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_8|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -582,6 +798,7 @@ PASS|Bellman.Triangle.FixedMask|Bellman.General.TraceBlock.fixed_weights._proof_
 PASS|Bellman.Analysis.Compact|Bellman.Analysis.compact_normalized|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.ClosedAngle|Bellman.Specialization.angleScore_of_pos|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.interpolant_node|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.oldScore.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrder|_private.Bellman.SO2.SupportOrder.0.Bellman.SO2.isClosed_maxAt|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Contacts|Bellman.Calibration.exists_unique_firstWin|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportTilt|Bellman.SO2.extreme_face_eq_pair|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -603,10 +820,12 @@ PASS|Bellman.Analysis.Polygon|Bellman.Analysis.interpolant.eq_1|subset-of-#[prop
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.partialProfile_forward._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.triangleInterior_eq_interior|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.chain_time_of_sublist|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Certification.FiniteWindows|_private.Bellman.Certification.FiniteWindows.0.Bellman.General.interior_window|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Assignment|Bellman.Calibration.assigned_balance|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.closed_box|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Envelope|Bellman.Certification.eventually_phaseValue|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProtectedFinite|Bellman.General.Forest.protected_fiber|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|Bellman.Geometry.insertion_barrier|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.continuous_cis|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.MarkedBoundary|Bellman.SO2.cyclic_marked_traversal|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.dot_neg|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -618,19 +837,25 @@ PASS|Bellman.SO2.Triangle|Bellman.SO2.closedTriangle_eq_convexHull._proof_3|subs
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.feasibleFrom_equiv|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.vertices|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.DegenerateCurve|Bellman.Geometry.degenerate_hull|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.EqualityMeasure|Bellman.Calibration.calibration_equality_iff|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Maximum|Bellman.General.Forest.compare_score._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|_private.Bellman.SO2.Model.0.Bellman.SO2.exists_fit_of_placementCost|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|Bellman.Analysis.initial_one._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|Bellman.Analysis.initial_dist|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Pushforward|Bellman.General.measurable_liftAngle._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.GapEnvelope|Bellman.General.Forest.fixed_envelope._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.SupportFrame|Bellman.Geometry.rotated_length._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|Bellman.SO2.EndRemoval.brecOn|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Thin|Bellman.Specialization.direction_delta|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.ArcParameter|Bellman.Analysis.arc_parameter|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.strip|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.support_mono|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_cell|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.OrderedOptimal|Bellman.General.Forest.any_maximizer_limit|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Cuts|Bellman.Calibration.mem_surviving._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Markers|Bellman.Geometry.expand_with_empty_blocks|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcCandidate|Bellman.General.timeLoad_integrable|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.AtomTail|Bellman.General.nonatomic_remainder|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Mesh|Bellman.General.Forest.joint_error|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileChord|Bellman.General.angular_tail|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -640,6 +865,7 @@ PASS|Bellman.Specialization.RightTriangle|Bellman.Specialization.rotate|subset-o
 PASS|Bellman.SO2.Model|Bellman.SO2.dot_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.Forest.similar_R|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_17|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.NormalCone|_private.Bellman.Geometry.NormalCone.0.Bellman.Geometry.edge_left|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.ClosedAngle|Bellman.Specialization.angleScore_continuousOn|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.block_gapSlice|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|Bellman.Analysis.initial_zero|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -649,6 +875,7 @@ PASS|Bellman.Geometry.Interleave|Bellman.Geometry.nodup_of_projections|subset-of
 PASS|Bellman.Analysis.Compact|Bellman.Analysis.normalized_length._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.RescaleGrid|Bellman.General.scaled_mass_integral|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.MaskCode|Bellman.Calibration.canonicalBits_eq._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Calibration.SplitAtom|Bellman.Calibration.split_atom._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Crossing|Bellman.SO2.exists_shorter_of_crossing|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.mem_closedTriangle._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.CutEnvelope|Bellman.Calibration.same_ray_share._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -660,13 +887,16 @@ PASS|Bellman.Triangle.CircleCuts|Bellman.General.uniform_circle_cuts|subset-of-#
 PASS|Bellman.SO2.Model|Bellman.SO2.dot_le_support|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Crossing|Bellman.SO2.chainLength_reverse|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Certified|Bellman.General.Forest.sum_source._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularGrid|_private.Bellman.Triangle.AngularGrid.0.Bellman.General.arg_cis_chart|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|_private.Bellman.Geometry.Counting.0.Bellman.Geometry.distinctEndOrders.match_1.eq_5|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.whole_block_prefix|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.MaskCode|Bellman.Calibration.canonicalBits_force|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.le_m|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|_private.Bellman.Geometry.Bridges.0.Bellman.Geometry.side_affine|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.sub_dot|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_11|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.boxUp.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.Profile|Bellman.General.separated_integral|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrientation|Bellman.SO2.support_triple_side_nonneg|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Existence|Bellman.General.Forest.continuous_E|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridLimit|Bellman.General.Forest.Certified.finite_limit|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -677,10 +907,13 @@ PASS|Bellman.Certification.Roots|Bellman.Certification.pair_opNNNorm_le_of_rows.
 PASS|Bellman.Triangle.AngularSplit|Bellman.General.weak_window_order|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileCertificate|Bellman.General.Forest.profile_bound._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrientation|_private.Bellman.SO2.SupportOrientation.0.Bellman.SO2.cross_cis_pos|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|Bellman.Geometry.disjoint_nonadjacent|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|_private.Bellman.Geometry.Bridges.0.Bellman.Geometry.weighted_pos|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.simAffine._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|Bellman.Analysis.initial_one._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FirstContact|Bellman.General.first_contact|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.boxEquation.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AtomicMesh|Bellman.General.Forest.all_atoms_grid|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Assignment|_private.Bellman.Calibration.Assignment.0.Bellman.Calibration.dot_finset_left|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.prune_grid|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Optimization|Bellman.General.normalized_rect|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -693,12 +926,14 @@ PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_6|subse
 PASS|Bellman.SO2.Model|Bellman.SO2.legB_pos|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Tail|Bellman.Calibration.tail_path_work|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Finite|Bellman.General.Forest.finite_schedule|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_uniform|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.ExtremeChords|_private.Bellman.SO2.ExtremeChords.0.Bellman.SO2.sideOfChord_affine|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|_private.Bellman.Geometry.Counting.0.Bellman.Geometry.distinctEndOrders.match_1.eq_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.support_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.take_filter_rank|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileCertificate|Bellman.General.Forest.profile_bound._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.AngleChord|Bellman.Specialization.angle_parameters|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.MarkedChronology|Bellman.SO2.EndRemoval.perm|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.ramp_partition|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Optimization|Bellman.General.homogeneous_bound|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -706,9 +941,11 @@ PASS|Bellman.Triangle.Profile|Bellman.General.G.eq_1|subset-of-#[propext, Quot.s
 PASS|Bellman.SO2.Approximation|Bellman.SO2.support_le_of_near|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.ExactLength|Bellman.Calibration.true_step_work|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|Bellman.Analysis.initial_variation_add|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcWindow|Bellman.General.Forest.AngularMesh.unique_support|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.CutEnvelope|Bellman.Calibration.merged_envelope|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.criterion._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Global|Bellman.General.Forest.from_escaping_chains|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.CircleAllocation|Bellman.General.measurable_retract|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.Forest.scale_score|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Finite|Bellman.General.axes.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.u.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -724,20 +961,24 @@ PASS|Bellman.SO2.ExtremeChords|Bellman.SO2.shortest_order_no_later_opposite_edge
 PASS|Bellman.Triangle.ArcWork|Bellman.General.arc_speed|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.feasible_zero_step|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.sum_normals|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.SO2.legA.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.dot_eq_re|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.dist_le._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.cellAverage_contact_ae|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.closedTriangle_eq_convexHull._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Inscribed|Bellman.Analysis.partition_net._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.JointEquality|Bellman.General.Forest.joint_equality|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcCandidate|Bellman.SO2.Rectifiable.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Angular|Bellman.Certification.interpolate|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.strip_limit._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CompactHull|Bellman.General.balanced_span_iff|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.of_ball_derivative._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridExistence|Bellman.General.Forest.finite_grid_exists_finitelyCertified|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrder|_private.Bellman.SO2.SupportOrder.0.Bellman.SO2.isOpen_separated|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|_private.Bellman.SO2.Polygonal.0.Bellman.SO2.chainLength.match_1.eq_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.linear_pi_expand._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.ClosedAngle|Bellman.Specialization.angleScore._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.NormalCone|_private.Bellman.Geometry.NormalCone.0.Bellman.Geometry.endpoint_hull|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Profile|Bellman.General.g_integral|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.mem_closedTriangle._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Mixed|Bellman.Certification.point_form|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -755,8 +996,10 @@ PASS|Bellman.Analysis.Reparam|Bellman.Analysis.initial.eq_1|subset-of-#[propext,
 PASS|Bellman.Triangle.Simultaneous|Bellman.General.simultaneous_marks|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.closedTriangle.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.cellAverage_quadrature|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.closed_score_sine|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Chronological|Bellman.SO2.chainLength_map_le_of_ordered|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Profile|Bellman.General.profile_split|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.OrderedOptimal|Bellman.General.Forest.continuous_discrepancy|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Interleave|Bellman.Geometry.interleave|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_sound._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.minimum|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -768,11 +1011,14 @@ PASS|Bellman.Triangle.GridCertificate|Bellman.General.cellAverage_assigned|subse
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ContactPlan|Bellman.General.unitRotation_ae|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.maskTest_complement|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.InitialScan|Bellman.SO2.CyclicEndRemoval.initial_scan._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.cellAverage.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Transfer|Bellman.Specialization.score_transfer|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcCandidate|Bellman.General.Forest.arc_candidate_upper|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.boxNewton_eq|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.ExtremeChords|Bellman.SO2.third_extreme_off_chord|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.segment_score|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|Bellman.Geometry.firstVisits_order|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Rotations|Bellman.SO2.matrixAct_rotationMatrix|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Compact|Bellman.Analysis.normalized_length._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.stationary_constant|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -781,6 +1027,7 @@ PASS|Bellman.SO2.Model|Bellman.SO2.partition_le_length|subset-of-#[propext, Quot
 PASS|Bellman.Calibration.MaskCode|Bellman.Calibration.bits.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_12|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.longest|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.NormalCone|_private.Bellman.Geometry.NormalCone.0.Bellman.Geometry.window_of_sines|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|_private.Bellman.Analysis.Reparam.0.Bellman.Analysis.retrace.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FixedMask|Bellman.General.TraceBlock.fixed_mask._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FixedMask|Bellman.General.TraceBlock.fixed_weights|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -794,8 +1041,10 @@ PASS|Bellman.Calibration.Contacts|Bellman.Calibration.contactWeight_support|subs
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.triangleInterior_eq_interior._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.FTC|_private.Bellman.Calibration.FTC.0.Bellman.Calibration.shifted_integral|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.StrictPartitions|Bellman.General.Forest.placement_interior|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.ramp.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.FaceSplit|Bellman.Geometry.face_tangent_max_extreme|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.DiscreteWork|Bellman.General.finite_tail_work._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_length._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.Forest.FinitelyCertified.toCertified|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|_private.Bellman.SO2.Polygonal.0.Bellman.SO2.chainLength.match_1.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -806,6 +1055,7 @@ PASS|Bellman.Analysis.Compact|Bellman.Analysis.normalized_length._proof_4|subset
 PASS|Bellman.Triangle.AtomTail|Bellman.General.finite_atomic_tail._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Perturb|Bellman.Geometry.perturb_strict_contacts|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ContactPlan|Bellman.General.contactPlan_marginal|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.DiscreteWork|Bellman.General.finite_tail_work._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.scale_length_le._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ContactPlan|Bellman.General.unitRotation.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|_private.Bellman.SO2.GeometricBoundaryOrder.0.Bellman.SO2.side_swap|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -813,14 +1063,17 @@ PASS|Bellman.Certification.Events|Bellman.General.stable|subset-of-#[propext, Qu
 PASS|Bellman.Triangle.CircleCuts|Bellman.General.uniform_circle_cuts._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.seam_tilt|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.diameter_pos|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.MatchedNormals|Bellman.General.Forest.matched_stability|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Angles|Bellman.Calibration.radius_sagitta_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_18|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.normal_norm|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gap_mask|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Transitions|Bellman.Geometry.prefix_filter|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.FiniteSources|Bellman.SO2.sum_from_visit._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|_private.Bellman.Geometry.FirstArrival.0.Bellman.Geometry.firstVisits.match_1.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gapSlice_range_finset._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.AdjacentFace|Bellman.General.adjacent_face|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|Bellman.Geometry.ccw_rotate._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.feasibleFrom_append._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportTilt|Bellman.SO2.strict_support_between_cut|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Sagitta|Bellman.General.two_arcs|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -833,24 +1086,32 @@ PASS|Bellman.Certification.WeightedBox|Bellman.Certification.weighted_eq_of_fixe
 PASS|Bellman.SO2.Rotations|Bellman.SO2.rotationMatrix_mem_SO|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.ExtremeTraversal|_private.Bellman.SO2.ExtremeTraversal.0.Bellman.SO2.chainLength_cons_of_sublist|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_sound._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.StrictPartitions|Bellman.Analysis.reverse_curve|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrder|Bellman.SO2.exists_shortest_order._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.Forest.similar_D|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.maximal_pair|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.partialProfile_forward|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|Bellman.Geometry.supporting_face_segment|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Crossing|_private.Bellman.SO2.Crossing.0.Bellman.SO2.separated_edges_length|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.MarkedBoundary|Bellman.SO2.sort_vertices_at_cut|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.ClosedAngle|Bellman.Specialization.angleScore_lipschitz|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AtomicMesh|Bellman.General.Forest.finite_protection|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Cuts|_private.Bellman.Calibration.Cuts.0.Bellman.Calibration.surviving.match_1.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.mem_placedInterior|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|_private.Bellman.SO2.BoundaryOrder.0.Bellman.SO2.endRemovalOrdersAux.match_1.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.mk.inj|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.scale._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Certified|Bellman.General.Forest.global_optimality|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.TimeMeasure|Bellman.General.Forest.joint_work|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|Bellman.SO2.chainLength.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.HorizontalChains|Bellman.Geometry.horizontal_chains|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.HorizontalChains|Bellman.Geometry.horizontal_chains._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcWindow|Bellman.General.moving_arc_windows|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.FiniteSources|Bellman.SO2.finite_sources_work_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.independent_atom_bound|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.OrderedTransition|Bellman.Geometry.same_angle_transition|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Approximation|Bellman.Calibration.subset_error_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.same_vertex_slot|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.Forest.pruned_grid_finitelyCertified|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -860,22 +1121,30 @@ PASS|Bellman.Triangle.Basic|Bellman.General.Forest.closed._proof_1|subset-of-#[p
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.cutRank.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.support_attained|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_18|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|Bellman.Geometry.first_extreme_traversal._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gapSlice_range_finset._proof_6|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.of_ball_derivative._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcCandidate|Bellman.General.Forest.joint_work_length|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.closedTriangle_eq_convexHull._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.ClosedAngle|Bellman.Specialization.angleScore._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.det.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.finite_phaseCandidates|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.CutApprox|Bellman.General.two_splitCut_error|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CompactDistance|Bellman.Analysis.compact_nearest|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Inscribed|Bellman.Analysis.mem_inscribed._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_6|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Finite|Bellman.General.transverse._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.Directed|Bellman.General.TraceBlock.total|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.mk.injEq|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.boxUp_apply|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_partial|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportTilt|Bellman.SO2.expose_support_edge_ends|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|_private.Bellman.SO2.BoundaryOrder.0.Bellman.SO2.mem_endRemovalOrdersAux|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Inscribed|Bellman.Analysis.mem_inscribed|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Thin|Bellman.Specialization.angle_lipschitz|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularGrid|Bellman.General.window_width|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Harmonic|Bellman.SO2.dot_cis|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.arcsin_sqrt_bound|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.Forest.grid_certificate._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.Forest.similarity._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_11|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -884,6 +1153,7 @@ PASS|Bellman.Triangle.Atomic|Bellman.General.Forest.atomic_work|subset-of-#[prop
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.OrientedBoundary.rotate_append._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.elbow._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.finite_sinusoid_ties|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.MatchedNormals|Bellman.General.Forest.matchedDiscrepancy.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.polygon_cell|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.polygon.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.weighted_opNorm|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -891,13 +1161,17 @@ PASS|Bellman.Triangle.Escape|Bellman.General.Forest.moving|subset-of-#[propext, 
 PASS|Bellman.SO2.PathLength|Bellman.SO2.length_path_trans|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.SourceChord|Bellman.General.liftAngle._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.TailIntegrability|Bellman.Calibration.tail_integrability|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.AngleChord|Bellman.Specialization.angle_cost_chord|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.length_eq_variation_extend|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrientation|Bellman.SO2.support_triple_side_nonneg._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.OrderedOptimal|Bellman.General.Forest.ordered_normalization|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.ExactLength|_private.Bellman.Analysis.ExactLength.0.Bellman.Calibration.RealSteps.match_1.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Contacts|Bellman.Calibration.measurableSet_wins|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_15|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Coordinates|Bellman.Specialization.conjugate_length|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.elbow_norm|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.TimeMeasure|Bellman.General.timeLoad_apply|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.StrictPartitions|Bellman.Analysis.partitionSum.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.MaskCode|Bellman.Calibration.bits_inj|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.ramp_mono|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProtectedCertificate|Bellman.General.Forest.protected_finite_witness._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -908,6 +1182,7 @@ PASS|Bellman.Certification.Mixed|Bellman.Certification.mixed_forms|subset-of-#[p
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_13|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.ClosedAngle|_private.Bellman.Specialization.ClosedAngle.0.Bellman.Specialization.angle_pos|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Compact|_private.Bellman.Analysis.Compact.0.Bellman.Analysis.compact_pointwise|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.fraction_mono|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Events|Bellman.General.Forest.positive_pair|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.escapes_iff_no_fit|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -925,20 +1200,26 @@ PASS|Bellman.Triangle.Basic|Bellman.General.Forest.ccw|subset-of-#[propext, Quot
 PASS|Bellman.SO2.WeakMarkedBoundary|Bellman.SO2.cyclic_weak_marked_traversal|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Sharp|Bellman.General.sharp_arc|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Rotations|Bellman.SO2.exists_rotationMatrix_of_SO|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Certification.FiniteWindows|Bellman.General.Forest.finite_windows|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Phases|Bellman.Certification.winner|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.partialProfile_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.R.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.finite_sinusoid_ties._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Compact|Bellman.Analysis.normalized_bounded|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrientation|_private.Bellman.SO2.SupportOrientation.0.Bellman.SO2.cross_coordinates|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.width.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.TailIntegrability|_private.Bellman.Calibration.TailIntegrability.0.Bellman.Calibration.bounded_integrable|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Mixed|Bellman.Certification.mixed_forms._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_uniform._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.boxPreconditioner._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileWork|Bellman.General.Forest.profile_work|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.NormalCone|_private.Bellman.Geometry.NormalCone.0.Bellman.Geometry.positive_normal|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Perturb|Bellman.Geometry.strict_support_left|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders.eq_6|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.TraceMask|Bellman.General.TraceBlock.masks|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.SupportFrame|_private.Bellman.Geometry.SupportFrame.0.Bellman.Geometry.rotated_minimum|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Contacts|Bellman.Calibration.contactWeight.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.width_circle_bound|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.PlacedArc|Bellman.General.placed_two_arc_attains|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.EndRemoval.restrict|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Perturb|Bellman.Geometry.strict_support_neighborhood|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -952,11 +1233,13 @@ PASS|Bellman.Triangle.Maximum|Bellman.General.Forest.compare_score|subset-of-#[p
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_14|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileChord|Bellman.General.restore_seam|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Chord|Bellman.General.actual_cut|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_length|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Pushforward|Bellman.General.profile_load|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Events|Bellman.General.Forest.positive_pair._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.DiscreteSharp|Bellman.Calibration.discrete_sharp|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.CircleCuts|Bellman.General.circle_crossing._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.mem_feasibleFrom_iff|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcWindow|Bellman.General.Forest.AngularMesh.contacts|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Inscribed|Bellman.Analysis.inscribed_score_tendsto|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_13|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gapSlice_range_finset._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -968,12 +1251,15 @@ PASS|Bellman.SO2.Polygonal|Bellman.SO2.edgeWork.eq_2|subset-of-#[propext, Quot.s
 PASS|Bellman.Triangle.Grid|Bellman.General.Forest.protected_grid|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Assignment|Bellman.Calibration.assigned_work|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.TraceMask|Bellman.General.TraceBlock.force|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.CutApprox|Bellman.General.moving_circle_cuts|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileCertificate|Bellman.General.Forest.profile_bound|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrder|_private.Bellman.SO2.SupportOrder.0.Bellman.SO2.exists_unseparated|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.dot_neg_one|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.maximal_pair._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.CutApprox|Bellman.General.crossing_cell|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.RightTriangle|Bellman.Specialization.compatible|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gapSlice_range._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.NormalCone|Bellman.Geometry.lift_normal|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrder|Bellman.SO2.exists_interleaved_supports|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.unique|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.RightTriangle|Bellman.Specialization.triangle._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -992,11 +1278,14 @@ PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_complete|subse
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.value._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Assignment|Bellman.Calibration.assigned_integrable|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_complete._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|Bellman.Geometry.extreme_chord_hit|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.support_cont|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Maximum|Bellman.General.Forest.continuous_D|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.unit_mul_conj|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.coherent_closed_marks|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportTilt|Bellman.SO2.strict_support_angle_order|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.NormalCone|_private.Bellman.Geometry.NormalCone.0.Bellman.Geometry.edge_right|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|Bellman.Geometry.first_extreme_traversal|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.cell_integral_sum|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.interval_force_split|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.simPoint_sub|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1005,7 +1294,10 @@ PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.maskTest_empty|subset-
 PASS|Bellman.Triangle.Mesh|Bellman.General.Forest.joint_error._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.ExtremeTraversal|Bellman.SO2.exists_shortest_extreme_traversal._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.elbow.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.StrictPartitions|Bellman.General.Forest.matrix_placements|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularGrid|Bellman.General.sameWindow.cut|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.CyclicEndRemoval.rotate_append|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.OrderedOptimal|Bellman.General.Forest.tendsto_E_of_discrepancy|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|Bellman.SO2.edgeWork_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.scale_length_le._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.MaskCode|Bellman.Calibration.bits_inj._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1013,10 +1305,13 @@ PASS|Bellman.Analysis.Compact|Bellman.Analysis.compact_pointwise._proof_3|subset
 PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.Forest.similar_phi|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.FiniteSources|Bellman.SO2.sum_from_visit._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.TraceMask|Bellman.General.TraceBlock.masks._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.InitialScan|_private.Bellman.Geometry.InitialScan.0.Bellman.SO2.nonempty_visit|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.StrictPartitions|Bellman.General.Forest.scale_to_threshold_one|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.simAffine._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrientation|_private.Bellman.SO2.SupportOrientation.0.Bellman.SO2.side_eq_cross|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.ExtremeTraversal|Bellman.SO2.chainLength_le_of_sublist|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.Forest.similar_normals|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.CutApprox|Bellman.General.splitCut_error|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.secondNormal_mul_normal|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.mk.sizeOf_spec|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.finite_pi_lattice|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1031,6 +1326,7 @@ PASS|Bellman.Calibration.Velocity|Bellman.Calibration.velocity_exists_le|subset-
 PASS|Bellman.Geometry.FaceSplit|_private.Bellman.Geometry.FaceSplit.0.Bellman.Geometry.weighted_max_eq|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.RescaleGrid|Bellman.General.normalize_force|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Approximation|Bellman.SO2.length_lower_of_finite_support_bound|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.SupportFrame|Bellman.Geometry.support_frame|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Thin|Bellman.Specialization.direction_delta._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_16|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_14|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1049,11 +1345,13 @@ PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.simPoint.eq_1|subset-of-#
 PASS|Bellman.Triangle.Simultaneous|Bellman.General.strictify_marks|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Mesh|Bellman.General.cut_error|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Variation|Bellman.Analysis.lsc_length|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CircleBound|Bellman.General.unitCircumference._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.j_mul|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.PlacedArc|Bellman.General.placed_sagitta_midpoint|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.CircleCuts|Bellman.General.uniform_circle_cuts._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Measure|Bellman.Calibration.measure_force_bound|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Approximation|_private.Bellman.SO2.Approximation.0.Bellman.SO2.supportCost_le_of_near|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.MatchedNormals|Bellman.General.Forest.matched_phi._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_sound._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Adaptive|Bellman.General.adaptive_face|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|_private.Bellman.Calibration.OrderedCuts.0.Bellman.Calibration.split_right|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1067,8 +1365,10 @@ PASS|Bellman.Analysis.Inscribed|Bellman.Analysis.inscribed.eq_1|subset-of-#[prop
 PASS|Bellman.Triangle.ProtectedFinite|Bellman.General.Forest.protected_atom_mass|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Events|Bellman.General.Forest.event_minimum|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.whole_block_prefix_perm|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.TimeMeasure|Bellman.General.timeLoad.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.cut_force_filter|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|_private.Bellman.SO2.BoundaryOrder.0.Bellman.SO2.mem_visitStarts|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_uniform._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Existence|Bellman.General.Forest.existence|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.partialProfile_one|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.contraction|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1079,6 +1379,8 @@ PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.split_right._proof_1|su
 PASS|Bellman.SO2.PathLength|Bellman.SO2.tangent.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_sound._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.finite_sinusoid_level|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.angleScore_sine|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.closed_strip_limit|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.cellAverage_nonneg|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Variation|Bellman.Analysis.initial_add|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1087,6 +1389,9 @@ PASS|Bellman.Calibration.Forces|Bellman.Calibration.finite_direction_bound|subse
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.scale_length_le|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.TimeMeasure|Bellman.General.timeLoad_tails_ae|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.MatchedNormals|Bellman.General.Forest.matchedDiscrepancy._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.GapEnvelope|Bellman.General.TraceBlock.prefix_key|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Contacts|Bellman.Calibration.contactWeight_sum|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|Bellman.SO2.chainLength_nonneg|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.legA_pos|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1094,6 +1399,7 @@ PASS|Bellman.SO2.Rotations|Bellman.SO2.rotationMatrix.eq_1|subset-of-#[propext, 
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.hull_near|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.finite_stationary|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.v.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CircleBound|Bellman.General.Forest.circle_score|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.SourceChord|Bellman.General.Forest.source_chord|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Sharp|Bellman.General.Forest.normal_span|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.EdgeBlocks|Bellman.Geometry.cyclic_edge_blocks|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1108,6 +1414,7 @@ PASS|Bellman.SO2.Triangle|Bellman.SO2.triangleInterior_eq_interior._proof_1|subs
 PASS|Bellman.Certification.Roots|Bellman.Certification.pair_opNNNorm_le_of_rows|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Certified|Bellman.General.Forest.calibration_bound|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.ExtremeTraversal|Bellman.SO2.exists_shortest_extreme_traversal._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.DegenerateCurve|Bellman.Geometry.degenerate_curve|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.ExtremeChords|_private.Bellman.SO2.ExtremeChords.0.Bellman.SO2.on_line_of_side_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.gridNode_mono|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.j_smul|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1136,10 +1443,12 @@ PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_11
 PASS|Bellman.Triangle.Existence|Bellman.General.Forest.glue|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_complete._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.finite_phaseEvents|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularGrid|Bellman.General.Forest.AngularMesh.connected|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Coherent|Bellman.General.coherent_marks|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Grid|Bellman.General.Forest.preserves.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Transfer|Bellman.Specialization.old_optimality|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.value_continuousOn|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.phi.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ContactPlan|Bellman.General.unitRotation_unit|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Approximation|Bellman.SO2.exists_polygon_near_curve|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1149,7 +1458,9 @@ PASS|Bellman.SO2.ExtremeChords|Bellman.SO2.sideOfChord.eq_1|subset-of-#[propext,
 PASS|Bellman.Calibration.FTC|_private.Bellman.Calibration.FTC.0.Bellman.Calibration.primitive_deriv|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.CutEnvelope|Bellman.Calibration.cutValue_erase|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.boxDown_up|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.CircleAllocation|Bellman.General.retractCircle.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.ramp_sum._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|Bellman.Geometry.mem_firstVisits|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.dot_comm|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.dist_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Crossing|_private.Bellman.SO2.Crossing.0.Bellman.SO2.chainLength_append_head|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1157,15 +1468,19 @@ PASS|Bellman.Triangle.Basic|Bellman.General.Forest.closed._proof_3|subset-of-#[p
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.balance|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.abs_dot_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.scale_length|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Certification.FiniteWindows|Bellman.General.window_closed_support|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.ramp_at|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.MaskCode|Bellman.Calibration.canonicalBits_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.legs_sq|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ProfileChord|Bellman.General.angular_tail_fixed|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.filtered_block_gapSlice|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Certified|Bellman.General.Forest.dual|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileChord|Bellman.General.Located._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Contour|Bellman.General.Forest.contour_certificate|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportTilt|Bellman.SO2.tangential_projection_ne|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.TimeMeasure|Bellman.General.timeLoad_balance|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.OrientedBoundary.first_to_last._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Maximum|Bellman.General.Forest.discrepancy.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_nodup._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1177,7 +1492,10 @@ PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_7|
 PASS|Bellman.Certification.Envelope|Bellman.Certification.envelope_min_event._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Finite|Bellman.General.Forest.finite_check|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.moving._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|_private.Bellman.Geometry.FirstArrival.0.Bellman.Geometry.firstVisits.match_1.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.SourceChord|Bellman.General.Forest.source_chord_at._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.simPoint_det|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.OrderedTransition|Bellman.Geometry.forward_face_arc|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.endpoint_choice_compatible|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_complete._proof_6|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.cell_exists|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1189,15 +1507,19 @@ PASS|Bellman.Triangle.GridCertificate|Bellman.General.measurable_assigned|subset
 PASS|Bellman.Triangle.Lower|Bellman.General.Forest.reduce|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.ArcIntegral|Bellman.Calibration.angular_integral|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.polygon_node._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.OrderedOptimal|Bellman.General.Forest.rescale_maximizer|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.feasibleFrom.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Cuts|Bellman.Calibration.mem_surviving._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.InitialScan|Bellman.SO2.CyclicEndRemoval.initial_scan|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.ExtremeChords|_private.Bellman.SO2.ExtremeChords.0.Bellman.SO2.weak_between_of_side_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_sound|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.reciprocal_bound|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.FiniteBoundary|Bellman.SO2.exists_cyclic_shortest_extreme_traversal|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FixedMask|Bellman.General.TraceBlock.fixed_mask|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.Forest.positive_segment|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_6|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AtomicMesh|Bellman.General.Forest.no_finite_support_all_atoms|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.AtomTail|Bellman.General.countable_atoms|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.prune_grid._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Chord|Bellman.General.cut|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1206,6 +1528,7 @@ PASS|Bellman.Calibration.WeightStates|_private.Bellman.Calibration.WeightStates.
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.inside|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Certified|Bellman.General.Forest.source.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|_private.Bellman.Analysis.Reparam.0.Bellman.Analysis.retrace_at|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|Bellman.Geometry.firstVisits.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FixedMask|Bellman.General.TraceBlock.fixed_mask._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Stationary|Bellman.Certification.stationary.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.prune_grid._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1221,7 +1544,9 @@ PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.Forest.similar_m|subset-o
 PASS|Bellman.SO2.SupportOrientation|_private.Bellman.SO2.SupportOrientation.0.Bellman.SO2.two_nonneg|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.WindowTail|Bellman.General.two_window_cut_error|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Cuts|Bellman.Calibration.norm_interpolation_le|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.Directed|Bellman.General.Located.value|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrder|_private.Bellman.SO2.SupportOrder.0.Bellman.SO2.separated.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.threshold_error|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Adaptive|Bellman.General.split_face|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.value.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.CutEnvelope|Bellman.Calibration.merged_envelope._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1229,11 +1554,13 @@ PASS|Bellman.SO2.GeometricBoundaryOrder|_private.Bellman.SO2.GeometricBoundaryOr
 PASS|Bellman.Certification.Phases|Bellman.Certification.derivative|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.gridLift_integral|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Sagitta|Bellman.General.chordPoint.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.GapEnvelope|Bellman.General.maskKey_complement|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Compact|Bellman.Analysis.normalized._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Angular|Bellman.General.Forest.witness.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Grid|Bellman.General.Forest.grid_mass|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridAlmost|Bellman.General.Forest.grid_finitelyCertified_ae._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Contacts|Bellman.Calibration.wins.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.Origin|Bellman.General.split_rebase|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.FiniteSources|_private.Bellman.SO2.FiniteSources.0.Bellman.SO2.dot_sum_left|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.sum_filter_nonzero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.arcAt.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1250,22 +1577,29 @@ PASS|Bellman.SO2.FiniteSources|Bellman.SO2.sum_from_visit._proof_1|subset-of-#[p
 PASS|Bellman.Certification.Envelope|Bellman.Certification.envelope_min_check|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MeshTotal|Bellman.General.Forest.mesh_total|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.hull|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.GapEnvelope|Bellman.General.code_balance|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.NormalCone|Bellman.Geometry.adjacent_normal_cone|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.RightTriangle|Bellman.Specialization.right._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.atom_force|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.simAffine_apply|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.D₀_pos|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.SourceChord|Bellman.General.Forest.source_chord_at|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularRepresentatives|Bellman.General.Forest.window_contacts|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Inscribed|Bellman.Analysis.mem_inscribed._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.dot.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.MatchedNormals|_private.Bellman.Analysis.MatchedNormals.0.Bellman.General.Forest.source_mul|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Coordinates|Bellman.Specialization.conjugate_length._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Compact|Bellman.Analysis.normalized._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.triangleInterior_eq_convexHull_interior|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|Bellman.Geometry.alternating_interior_crossing|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.SourceChord|Bellman.General.liftAngle_spec|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.OrderedOptimal|Bellman.General.Forest.tendsto_E_of_discrepancy._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.AtomicIntegral|Bellman.Calibration.atomic_integral|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.Forest.mesh_grid_certificate|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Angular|Bellman.Certification.newtonStep.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.EndRemoval.cyclic|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CircleBound|Bellman.General.Forest.circle_lower_bound|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.det_J|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.Forest.similar_E|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ClosedMarks|Bellman.General.witness_arc._proof_17|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1276,8 +1610,10 @@ PASS|Bellman.Triangle.Basic|Bellman.General.Forest.area|subset-of-#[propext, Quo
 PASS|Bellman.Triangle.Maximum|Bellman.General.Forest.discrepancy._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Transfer|Bellman.Specialization.passive_coordinates|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.CutEnvelope|Bellman.Calibration.merged_envelope._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Certification.ArcCases|Bellman.Certification.weights_sum|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.merged_gap|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|_private.Bellman.SO2.BoundaryOrder.0.Bellman.SO2.endRemovalOrdersAux.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.DiscreteWork|Bellman.General.sharp_strict_step|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Contacts|Bellman.Geometry.expose_contact_side|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProfileWork|Bellman.General.list_work_integral|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1288,9 +1624,12 @@ PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarit
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.feasible_merge|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.circular_force_complement|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProtectedCertificate|Bellman.General.Forest.protected_finite_witness._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.SourceChord|Bellman.General.Forest.source_chord_fixed|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Phases|Bellman.Certification.arc_support|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.whole_block_prefix_perm._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.scale_width|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.InitialScan|_private.Bellman.Geometry.InitialScan.0.Bellman.SO2.initial_right|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CircleBound|Bellman.General.unitCircumference_support|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.maps_into|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Markers|Bellman.Geometry.flatMap_filter_nonempty|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.polygon_node._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1305,6 +1644,7 @@ PASS|Bellman.Triangle.Certified|Bellman.General.Forest.sum_support|subset-of-#[p
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.eq_root_of_image_subset|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ProtectedFinite|Bellman.General.Forest.protected_atom_average|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Equality|Bellman.Calibration.sum_work_eq_iff|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.OrderedOptimal|Bellman.General.Forest.orient_continuous_family|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.J.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.estimate|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.cellAverage_integral|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1315,11 +1655,13 @@ PASS|Bellman.SO2.Model|Bellman.SO2.dot_neg_I|subset-of-#[propext, Quot.sound, Cl
 PASS|Bellman.Triangle.Scale|Bellman.General.Forest.feasible|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.FaceSplit|_private.Bellman.Geometry.FaceSplit.0.Bellman.Geometry.dot_pair_ext|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.mem_weightedBox|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.Directed|Bellman.General.Forest.directed_iff|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.partialProfile.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.CyclicEndRemoval.restrict|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Compact|_private.Bellman.Analysis.Compact.0.Bellman.Analysis.closed_pointwise|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Coordinates|Bellman.Specialization.old_operators|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.TimeMeasure|Bellman.General.timeLoad_tail|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.Forest.similar_m_image|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|Bellman.Geometry.distinctEndOrders_nodup|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Lower|Bellman.General.Forest.near|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1331,16 +1673,22 @@ PASS|Bellman.SO2.ExtremeChords|Bellman.SO2.extreme_chord_crosses_opposite_sides|
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.of_ball_derivative._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.weighted_eq_of_roots|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Contacts|Bellman.Calibration.measurableSet_firstWin|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.DiscreteWork|Bellman.General.virtual_discrete_sharp|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Forces|Bellman.Calibration.finite_direction_bound._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.TimeMeasure|Bellman.General.timeLoad_variation|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.WeightedBox|Bellman.Certification.boxDown_apply|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.escapes_iff_placementCost|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.Forest.criterion|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gapSlice_range_finset._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.OrderedOptimal|Bellman.General.Forest.ordered_optimal_subsequence|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Reparam|_private.Bellman.Analysis.Reparam.0.Bellman.Analysis.initial_surj|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CompactDistance|Bellman.Analysis.compact_perturbation|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.arcsin_sqrt_asymptotic|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|_private.Bellman.SO2.BoundaryOrder.0.Bellman.SO2.endRemovalOrdersAux.match_1.eq_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.FiniteBoundary|Bellman.SO2.exists_oriented_boundary|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.tangent_im|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|Bellman.SO2.cyclic_endRemoval_of_shortest|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.CompactDistance|Bellman.Analysis.timed_score|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.tangent_re|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Pushforward|Bellman.General.measurable_liftAngle._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.maximum_width|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1348,11 +1696,15 @@ PASS|Bellman.SO2.Model|Bellman.SO2.normals_balance|subset-of-#[propext, Quot.sou
 PASS|Bellman.SO2.ExtremeChords|_private.Bellman.SO2.ExtremeChords.0.Bellman.SO2.same_sign_of_adjacent|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.continuous_polygon|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.FTC|Bellman.Calibration.slope_integral_tendsto|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.fraction_bounds|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Approximation|_private.Bellman.SO2.Approximation.0.Bellman.SO2.grid._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_15|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Escape|Bellman.General.support_diff|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|Bellman.General.Forest.similar_K._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.MarkedBoundary|Bellman.SO2.sort_vertices_at_cut._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_length_le|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.TimedPolygon|Bellman.Analysis.timed_continuous|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.ThinConstants|Bellman.Specialization.closed_angle_minimum|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Atomic|Bellman.General.Forest.atomic_lower|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Angular|Bellman.Certification.cover_roots|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|Bellman.Analysis.polygon_node._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1364,7 +1716,9 @@ PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.split_right._proof_3|su
 PASS|Bellman.Certification.Angular|Bellman.General.Forest.harmonic|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.OrderedCuts|Bellman.Calibration.partialProfile_forward._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.SupportOrder|Bellman.SO2.isOpen_separated._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.Bridges|_private.Bellman.Geometry.Bridges.0.Bellman.Geometry.ccw_rotate|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Scale|Bellman.General.Forest.bounded|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Certification.ArcCases|Bellman.Certification.arc_endpoints|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.Counting|_private.Bellman.Geometry.Counting.0.Bellman.Geometry.distinctEndOrders.match_1.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Envelope|Bellman.Certification.continuous_phaseValue|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Existence|Bellman.General.Forest.unit_score|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1384,9 +1738,11 @@ PASS|Bellman.SO2.FiniteSources|_private.Bellman.SO2.FiniteSources.0.Bellman.SO2.
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.closed._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Equality|Bellman.Calibration.unit_force_equality|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FixedMask|Bellman.General.TraceBlock.fixed_weights._proof_3|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.Origin|Bellman.General.split_origin|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gap_force_complement|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.Cuts|Bellman.Calibration.mem_surviving|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Speed|Bellman.General.speed_of_length|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|Bellman.Geometry.firstVisits.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Roots|Bellman.Certification.RootBox.nonempty_box|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.WeightStates|Bellman.Calibration.maskTest_delete_zero|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.norm_J|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1400,31 +1756,39 @@ PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarit
 PASS|Bellman.Analysis.ExactLength|Bellman.Calibration.RealSteps.eq_3|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.ramp_after|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FirstContact|Bellman.General.tail_endpoints|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Analysis.MatchedNormals|Bellman.General.Forest.matched_score|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Events|Bellman.General.Forest.event_criterion|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.support_convexHull_eq|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.cutRank_eq_of_empty_gap|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|_private.Bellman.SO2.GeometricBoundaryOrder.0.Bellman.SO2.EndRemoval.front_block|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.SupportFrame|Bellman.Geometry.rotated_length|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.scale_width._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Polygonal|Bellman.SO2.totalForce.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Envelope|Bellman.Certification.envelope_min_event._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Crossing|_private.Bellman.SO2.Crossing.0.Bellman.SO2.reverse_middle|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Specialization.AngleChord|Bellman.Specialization.chord_identity|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Envelope|Bellman.Certification.envelope_min_event|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Diameter|Bellman.General.Forest.dist_le._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.escapes_iff_supportCost|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.HorizontalChains|Bellman.Geometry.top_successor|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Angular|Bellman.General.Forest.angular_window|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.FixedMask|Bellman.General.TraceBlock.fixed_weights._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.SourceChord|Bellman.General.Forest.load.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time_left._proof_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analysis.cell_exists._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.GapEnvelope|Bellman.General.Forest.fixed_envelope|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gapSlice_range_finset._proof_5|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.MarkProjection|Bellman.General.mem_expanded_blocks._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.ArcWindow|Bellman.General.angleDistance_rotate|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|_private.Bellman.SO2.BoundaryOrder.0.Bellman.SO2.visitStarts.match_1.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.chain_time_of_projection|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Geometry.ChainTimes|Bellman.Geometry.four_chain_time._proof_18|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|Bellman.SO2.dot_sub|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Certification.Angular|Bellman.General.Forest.witness_le|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Width|Bellman.Specialization.elbow._proof_2|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.AngularGrid|Bellman.General.sameWindow.symm|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.ForestSimilarity|_private.Bellman.Triangle.ForestSimilarity.0.Bellman.General.det_mul|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.FirstArrival|Bellman.Geometry.firstVisits_sublist|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Triangle|Bellman.SO2.closedTriangle_eq_convexHull|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Basic|Bellman.General.Forest.sides|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.GridExistence|Bellman.General.Forest.finite_grid_exists|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1432,6 +1796,7 @@ PASS|Bellman.Analysis.Polygon|Bellman.Analysis.polygon_length_le._proof_2|subset
 PASS|Bellman.SO2.SupportOrder|Bellman.SO2.isOpen_separated._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Harmonic|Bellman.SO2.cis_periodic|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Approximation|Bellman.SO2.sampled_chain_le_length|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Geometry.NormalCone|_private.Bellman.Geometry.NormalCone.0.Bellman.Geometry.short_window|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.Model|_private.Bellman.SO2.Model.0.Bellman.SO2.fits_less_placementCost|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.PathLength|Bellman.SO2.cis.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|_private.Bellman.SO2.GeometricBoundaryOrder.0.Bellman.SO2.side_cyclic|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1442,6 +1807,7 @@ PASS|Bellman.Triangle.GridLimit|Bellman.General.Forest.grid_limit_lower|subset-o
 PASS|Bellman.Triangle.GridCertificate|Bellman.General.cellAverage_contact|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Triangle.Maximum|Bellman.General.Forest.maximum|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gap_force|subset-of-#[propext, Quot.sound, Classical.choice]
+PASS|Bellman.Triangle.GapEnvelope|Bellman.General.columnCode.eq_1|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.BoundaryOrder|_private.Bellman.SO2.BoundaryOrder.0.Bellman.SO2.visitStarts.eq_2|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.SO2.GeometricBoundaryOrder|_private.Bellman.SO2.GeometricBoundaryOrder.0.Bellman.SO2.EndRemoval.back_block|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Analysis.ExactLength|Bellman.Analysis.polygon_length|subset-of-#[propext, Quot.sound, Classical.choice]
@@ -1449,4 +1815,4 @@ PASS|Bellman.Analysis.Polygon|_private.Bellman.Analysis.Polygon.0.Bellman.Analys
 PASS|Bellman.SO2.SupportOrientation|Bellman.SO2.cis_triple_signs|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Specialization.Limit|Bellman.Specialization.limit|subset-of-#[propext, Quot.sound, Classical.choice]
 PASS|Bellman.Calibration.GapCuts|Bellman.Calibration.gapSlice_range_finset._proof_4|subset-of-#[propext, Quot.sound, Classical.choice]
-TOTAL|1142
+TOTAL|1338

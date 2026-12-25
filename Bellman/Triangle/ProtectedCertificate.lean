@@ -1,4 +1,5 @@
-import Bellman.Triangle.ProtectedFinite
+import Bellman.Triangle.AngularRepresentatives
+import Bellman.Triangle.MeshTotal
 
 open Set MeasureTheory Bellman.SO2 Bellman.Calibration
 open scoped BigOperators
@@ -40,6 +41,13 @@ theorem protected_finite_witness {n : ℕ} (x : ℕ → ℂ) (xs : List ℂ)
       (∀ k < n, ‖∑ i ∈ (Finset.univ : Finset (Fin (n+1))).filter
         (fun i => i.val ≤ k), ∫ q, assigned (T.source q) (a' q) i ∂ν‖ ≤ 1) ∧
       (∀ p ∈ A, ν {p} = ENNReal.ofReal c * μ {p} ∧ a' p = a p) ∧
+      (∀ i, (∫ q, assigned (T.source q) (a' q) i ∂ν) =
+        c • (∫ q, assigned (T.source (f q)) (a q) i ∂μ)) ∧
+      (∑ i, ‖(∫ q, assigned (T.source q) (a q) i ∂μ) -
+        ∫ q, assigned (T.source (f q)) (a q) i ∂μ‖) ≤ T.perimeter*μ.real univ*δ ∧
+      (∀ s : Finset (Fin (n+1)), ‖∑ i ∈ s, ∫ q, assigned (T.source q) (a q) i ∂μ‖ ≤ 1 →
+        ‖(∑ i ∈ s, ∫ q, assigned (T.source q) (a' q) i ∂ν) -
+          ∑ i ∈ s, ∫ q, assigned (T.source q) (a q) i ∂μ‖ ≤ 2*(T.perimeter*μ.real univ*δ)) ∧
       (∀ s : Finset (Fin (n+1)), ‖(∑ i ∈ s, ∫ q, assigned (T.source q) (a q) i ∂μ) -
         ∑ i ∈ s, ∫ q, assigned (T.source (f q)) (a q) i ∂μ‖ ≤ T.perimeter*μ.real univ*δ) := by
   classical
@@ -172,8 +180,14 @@ theorem protected_finite_witness {n : ℕ} (x : ℕ → ℂ) (xs : List ℂ)
       rw [gridLift_at z hzi]
       funext j i
       simpa [hzk] using hav j i
-  refine ⟨hν,hsupp,hmass,hunit,a',ha',hn',hs',hcontact',hp',hprot,?_⟩
-  intro s
+  refine ⟨hν,hsupp,hmass,hunit,a',ha',hn',hs',hcontact',hp',hprot,heint,
+    T.mesh_total a f hn hs hi hif hd',?_,T.mesh_prefix a f hn hs hi hif hd'⟩
+  intro s h
+  change ‖(∑ i ∈ s, ∫ q, assigned (T.source q) (a' q) i ∂ν) - _‖ ≤ _
+  simp_rw [heint]
+  rw [← Finset.smul_sum]
+  apply normalized_force_error (mul_nonneg (mul_nonneg hper (by positivity)) hd) h
+  rw [norm_sub_rev]
   exact T.mesh_prefix a f hn hs hi hif hd' s
 
 
@@ -195,6 +209,7 @@ theorem exists_protected_finite_witness {n : ℕ} (x : ℕ → ℂ) (xs : List �
     ∃ f : ℂ → ℂ, Measurable f ∧ (range f).Finite ∧ EqOn f id A ∧
       (∀ q ∉ A, f q ∉ A) ∧
       (∀ q, ‖q‖ = 1 → ‖f q‖ = 1 ∧ ‖q-f q‖ < δ ∧ T.preserves (nodes xs) q (f q)) ∧
+      T.AngularMesh (nodes xs) f δ ∧
       (let c := (1+T.perimeter*μ.real univ*δ)⁻¹
           let ν := ENNReal.ofReal c • μ.map f
           IsFiniteMeasure ν ∧ (∃ s : Finset ℂ, ν (↑s : Set ℂ)ᶜ = 0) ∧
@@ -207,6 +222,13 @@ theorem exists_protected_finite_witness {n : ℕ} (x : ℕ → ℂ) (xs : List �
             (∀ k < n, ‖∑ i ∈ (Finset.univ : Finset (Fin (n+1))).filter
               (fun i => i.val ≤ k), ∫ q, assigned (T.source q) (a' q) i ∂ν‖ ≤ 1) ∧
             (∀ p ∈ A, ν {p} = ENNReal.ofReal c * μ {p} ∧ a' p = a p) ∧
+            (∀ i, (∫ q, assigned (T.source q) (a' q) i ∂ν) =
+              c • (∫ q, assigned (T.source (f q)) (a q) i ∂μ)) ∧
+            (∑ i, ‖(∫ q, assigned (T.source q) (a q) i ∂μ) -
+              ∫ q, assigned (T.source (f q)) (a q) i ∂μ‖) ≤ T.perimeter*μ.real univ*δ ∧
+            (∀ s : Finset (Fin (n+1)), ‖∑ i ∈ s, ∫ q, assigned (T.source q) (a q) i ∂μ‖ ≤ 1 →
+              ‖(∑ i ∈ s, ∫ q, assigned (T.source q) (a' q) i ∂ν) -
+                ∑ i ∈ s, ∫ q, assigned (T.source q) (a q) i ∂μ‖ ≤ 2*(T.perimeter*μ.real univ*δ)) ∧
             (∀ s : Finset (Fin (n+1)), ‖(∑ i ∈ s, ∫ q, assigned (T.source q) (a q) i ∂μ) -
               ∑ i ∈ s, ∫ q, assigned (T.source (f q)) (a q) i ∂μ‖ ≤ T.perimeter*μ.real univ*δ)) := by
   classical
@@ -214,8 +236,12 @@ theorem exists_protected_finite_witness {n : ℕ} (x : ℕ → ℂ) (xs : List �
     refine ⟨x 0,?_⟩
     rw [hx]
     exact List.mem_map.mpr ⟨0,List.mem_range.mpr (Nat.zero_lt_succ _),rfl⟩
-  obtain ⟨f,hf,hfin,hfix,hout,hgrid⟩ :=
-    T.separated_protected_grid (List.finite_toSet xs) he hA hd
+  obtain ⟨f,hf,hfin,hfix,hout,hmesh⟩ :=
+    T.angular_grid (List.finite_toSet xs) he hA hd
+  have hgrid (q : ℂ) (hq : ‖q‖ = 1) :
+      ‖f q‖ = 1 ∧ ‖q-f q‖ < δ ∧ T.preserves (nodes xs) q (f q) := by
+    obtain ⟨hu,_,hd,hp,_⟩ := hmesh.2.2 q hq
+    exact ⟨hu,hd,hp⟩
   have hu' : ∀ᵐ q ∂μ, ‖f q‖ = 1 := hu.mono fun q hq => (hgrid q hq).1
   have hg : ∀ᵐ q ∂μ, ‖q-f q‖ ≤ δ := hu.mono fun q hq => (hgrid q hq).2.1.le
   have hpres : ∀ᵐ q ∂μ, ∀ j i, a q j i ≠ 0 → dot (T.source (f q) j) (x i.val) =
@@ -235,7 +261,7 @@ theorem exists_protected_finite_witness {n : ℕ} (x : ℕ → ℂ) (xs : List �
     assigned_integrable _ _ (T.integrable_source_comp id measurable_id hu) ha hn ha1 i
   have hif (i : Fin (n+1)) : Integrable (fun q => assigned (T.source (f q)) (a q) i) μ :=
     assigned_integrable _ _ (T.integrable_source_comp f hf hu') ha hn ha1 i
-  exact ⟨f,hf,hfin,hfix,hout,hgrid,T.protected_finite_witness x xs hx μ f hf
+  exact ⟨f,hf,hfin,hfix,hout,hgrid,hmesh,T.protected_finite_witness x xs hx μ f hf
     hfin hfix hout hu' hpos a ha hai hn hs hcontact hpres hi hif hd.le hg hp⟩
 
 
@@ -259,7 +285,7 @@ theorem exists_protected_finitelyCertified {n : ℕ} (x : ℕ → ℂ) (xs : Lis
       (∀ q ∉ A, f q ∉ A) ∧
       T.FinitelyCertified (((1+T.perimeter*μ.real univ*δ)⁻¹)*M) xs := by
   classical
-  obtain ⟨f,hf,hfin,hfix,hout,hgrid,hcert⟩ :=
+  obtain ⟨f,hf,hfin,hfix,hout,hgrid,_,hcert⟩ :=
     T.exists_protected_finite_witness x xs hx μ hu hA hpos a ha hn hs hcontact hp hd
   dsimp only at hcert
   obtain ⟨hν,hsupp,hmass,hunit,a',ha',hn',hs',hcont',hp',_,_⟩ := hcert

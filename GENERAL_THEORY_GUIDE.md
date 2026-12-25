@@ -43,21 +43,21 @@ example (T : Forest) (M : ℝ) (hm : 0 ≤ M) (hc : T.CalibrationAt M)
   ((T.global_optimality hm hc η hr hp).2 he).1
 ```
 
-同一結論的其餘分量給出放大比例 T.R / T.m (range η)、縮放後的逃逸、長度等式及對所有可求長逃逸者的比較。沒有 hc 時，仍可獨立使用 T.existence。直角相容性與薄端需另匯入 Bellman.Specialization.UniformCost。
+同一結論的其餘分量給出放大比例 T.R / T.m (range η)、縮放後的逃逸、長度等式及對所有可求長逃逸者的比較。沒有 hc 時，仍可獨立使用 T.existence。直角相容性與薄端需另匯入 Bellman.Specialization.Revision。
 
 ## 連續切口與有限近似
 
-給定正面積最短走訪 xs，可由 `source_chord` 取原點，或以 `source_chord_at` 指定非嚴格支撐接縫。若直接使用 `T.ProfileCertificate M xs`，須先提交共同的方向測度、非負可測分配和原點，再對所有真前綴以及符合 `Located`、`TraceBlock` 的切口驗弦長。以 `T.profile_lower` 得全域下界。核對外包時用 `Bellman.Calibration.envelope_chord`，兩個切口即使同隙也須各自取遍。
+給定正面積最短走訪 xs，可由 `source_chord` 取原點，或以 `source_chord_at` 指定非嚴格支撐接縫。若直接使用 `T.ProfileCertificate M xs`，須先提交共同的方向測度、非負可測分配和原點，再對所有真前綴以及符合 `Located`、`TraceBlock` 的切口驗弦長。以 `T.profile_lower` 得全域下界。`Located` 包含有向分隔。`T.directed_iff` 對同一測度和分配給出真尾力測試的雙向等價。核對外包時用 `T.fixed_envelope` 固定邊界後編號，為各隙指定含全部真切點的集合，按規範遮罩核對集合間距離，兩個切口即使同隙也須各自取遍。
 
-有限支撐由 `Certified.finite_limit` 產生。需要保留明確原子時用 `exists_protected_finite_witness`，原子質量隨全體共同縮放，分配係數不變。若只具逼近證書，用 `grid_limit_lower`，容許各走訪用不同的逼近序列。
+`T.angular_grid` 在三源事件上分窗。`T.all_atoms_grid` 可保留全部原子，若正原子無窮則總支撐不能有限。有限支撐由 `Certified.finite_limit` 產生。需要保留明確原子時用 `exists_protected_finite_witness`，原子質量隨全體共同縮放，分配係數不變。若只具逼近證書，用 `grid_limit_lower`，容許各走訪用不同的逼近序列。
 
-`Bellman.Analysis.arc_parameter` 給長度區間上的單位 Lipschitz 表示及實線延拓。對並列接觸時刻可給條件機率核並用 `contactPlan_equality`。它的雙向版本要求已知逃逸及尾力單位界。只從幾乎處處取等計算長度可用 `contact_length`，全角可行性須另驗。
+`Bellman.Analysis.arc_parameter` 給長度區間上的單位 Lipschitz 表示及實線延拓。`T.joint_work` 給出時間向量測度、變差上界和做功等號。對並列接觸時刻可給條件機率核並用 `contactPlan_equality`。它的雙向版本要求已知逃逸及尾力單位界。只從幾乎處處取等計算長度可用 `contact_length`，全角可行性須另驗。
 
 ## 全角與多參數
 
-`Bellman.Certification.mixed_escape` 適用於有限個閉線段及閉參數弧的非空聯集。它將全角門檻化為有限事件上的真支撐值。指定參數纖維的加權根盒使用 `weighted_existsUnique`，兩個根在共同凸域上滿足同一收縮條件時使用 `weighted_eq_of_roots`。
+折線用 `T.finite_windows` 取切換方向與短角窗，或直接用 `T.finite_check`。`Bellman.Certification.mixed_escape` 適用於有限個閉線段及閉參數弧的非空聯集。它將全角門檻化為有限事件上的真支撐值。已有自映射與收縮證明時直接使用 `RootBox`，中心殘差只是一種充分檢查。指定參數纖維的加權根盒使用 `weighted_existsUnique`，兩個根在共同凸域上滿足同一收縮條件時使用 `weighted_eq_of_roots`。
 
 
 ## 重播
 
-解壓到可寫目錄，安裝 Git、Python 3.9 以上、elan 與工具鏈指定版本。在工程根目錄執行 `bash verify_common.sh` 或 `python -X utf8 verify_common.py`。首次取得鎖定依賴及快取需要網路或預備好的 Lake 套件。腳本核對版本、來源摘要、分支隔離、共用入口、特化及公理。僅檢查原始碼可加 `--source-only`。`--full` 另核對 coverage.json 各章的定理與稽核回執。有 open 項目則回傳 2。`python -X utf8 test_verifier.py` 在暫存副本檢查正常輸入與 13 個反例。
+解壓到可寫目錄，安裝 Git、Python 3.9 以上、elan 與工具鏈指定版本。在工程根目錄執行 `bash verify_common.sh` 或 `python -X utf8 verify_common.py`。首次取得鎖定依賴及快取需要網路或預備好的 Lake 套件。腳本核對版本、來源摘要、分支隔離、共用入口、特化及公理。僅檢查原始碼可加 `--source-only`。`--full` 另核對 coverage.json 各章的定理與稽核回執。有 open 項目則回傳 2。`python -X utf8 test_verifier.py` 在暫存副本檢查正常輸入與 14 個反例。另跑 `python -X utf8 test_revision.py` 可重現方向切口與時序的反例。

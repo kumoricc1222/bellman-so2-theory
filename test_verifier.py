@@ -64,3 +64,5 @@ with tempfile.TemporaryDirectory() as directory:
     mutate_review("unlisted theorem", lambda r: r["C5"]["theorems"].append("Bellman.nonexistent"),
                   "unchecked theorem")
     mutate_review("invalid review status", lambda r: r["C1"].update(status="unknown"), "unknown status")
+    mutate_review("missing directed equivalence", lambda r: r["C6"]["theorems"].remove(
+        "Bellman.General.Forest.directed_iff"), "missing revision theorem: C6")

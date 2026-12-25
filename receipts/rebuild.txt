@@ -1,12 +1,15 @@
-2026-12-25 Windows x86_64 / Python 3.14.6 / Lake 5.0.0-6caaee8 / Lean 4.19.0
-mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
-Work tree and separate rebuild directory, both with the same 9 locked external packages and shared dependency caches.
-The second directory started without Bellman build products. Project modules were built in batches and updated incrementally.
-Both runs: python -X utf8 verify_common.py --full
-Both exit codes: 0
-Identical SOURCE_SHA256SUMS SHA-256: 62ad9384d0923b340c119966428b62e9a1abe1976efa5f5c0280d05c90c17c9d
-Identical axioms.log SHA-256: a4f58fd74619ab142e54d5dbaeae8f54a7405b9fe0f1242eb95e6442c8b68b0a
-Kernel checks passed for 1142 theorem declarations in 135 modules.
-Checked 18 scope records and 161 distinct theorem anchors.
+Two local build trees, same computer and locked external dependency cache.
+The independent tree began with no Bellman products in the baseline build.
+For this revision, changed sources and dependents were rebuilt incrementally.
+Command in each tree: python -X utf8 verify_common.py --full
+Main exit 0. Second exit 0.
+175 input files individually byte-verified in both trees.
+SHA256 SOURCE_SHA256SUMS = a0b01d44c859fd4d2604577995a68399ea313ae2a3d02ff60deeee48d34afa7b
+SHA256 main axioms.log = 5f14498e686105fad583cdf6185c1a286ca719505b3d23ae4795bb108d106562
+SHA256 second axioms.log = 5f14498e686105fad583cdf6185c1a286ca719505b3d23ae4795bb108d106562
+Identical log bytes: True
+Module sets identical: 168
+Theorem (module, name) sets identical: 1338
+Kernel checks passed for 1338 theorem declarations in 168 modules.
+Checked 18 scope records and 298 distinct theorem anchors.
 Manuscript interpretation is documented in REVIEW.md and is not kernel-checked.
-python -X utf8 test_verifier.py: 1 baseline and 13 rejection tests passed. See negative.txt.
