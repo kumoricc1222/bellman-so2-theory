@@ -6,6 +6,8 @@
     "Bellman.RightPilot.GateGeometry",
     "Bellman.RightPilot.Upper",
     "Bellman.RightPilot.Adaptive",
+    "Bellman.RightPilot.Arc25.ExactShared",
+    "Bellman.RightPilot.Arc25.WideProjection",
     "Bellman.RightPilot.RefinedFull",
     "Bellman.RightPilot.Arc25.Corner",
     "Bellman.RightPilot.Arc25.MeshLimit",
@@ -14,10 +16,11 @@
     "Bellman.RightPilot.Arc25.RankedCircle",
     "Bellman.RightPilot.Arc25.PhysicalBlock"
   ],
-  "imported_Bellman_theorems": 50482,
+  "imported_Bellman_theorems": 53457,
   "axioms": "#[propext, Quot.sound, Classical.choice]",
   "gate_arithmetic": 3872,
-  "audit_sha256": "35c94aab5581a21fd5b56acccd89b13e3d34525dbabcd1e84cc675bc06948c63",
+  "audit_sha256": "3276e01187cf750a5c613c166123de5acb78306a70b3ae8b87ccc7a574c243f3",
+  "named_declarations": 174,
   "large_rectangles": 199,
   "masks_per_rectangle": 39,
   "refined_rectangles": 212,
@@ -27,5 +30,15 @@
   "arc25_seams": 140,
   "arc25_initial_secant_boxes": 13,
   "arc25_order_masks": 57,
-  "arc25_cut_pairs": 102
+  "arc25_cut_pairs": 102,
+  "arc25_fixed_windows": 32,
+  "arc25_coefficient_cells": 40,
+  "arc25_derivative_rectangles": 64,
+  "arc25_sweep_rectangles": 199,
+  "arc25_projected_masks": 47,
+  "arc25_projected_pairs": 130,
+  "solution_interval": [
+    "237/1000",
+    "1/2"
+  ]
 }

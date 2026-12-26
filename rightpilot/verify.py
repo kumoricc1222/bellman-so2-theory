@@ -52,8 +52,12 @@ def check_rebuild():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--upper', action='store_true', help='Include S26–S28 if the upper interval extension is installed')
-    parser.add_argument('--s26', action='store_true', help='Check the solution from 119/500 and the S25 root and upper bound certificates')
+    parser.add_argument('--s26', action='store_true', help='Check the solution from 237/1000 through 1/2 and the S25 certificates')
+    parser.add_argument('--detail', action='store_true',
+                        help='Also run #print axioms for each named S25/S26 audit entry')
     args = parser.parse_args()
+    if args.detail and not args.s26:
+        parser.error('--detail requires --s26')
     args.upper |= args.s26
     OUT.mkdir(parents=True, exist_ok=True)
     run('common', sys.executable, '-X', 'utf8', 'verify_common.py', '--source-only')
@@ -68,7 +72,12 @@ def main():
                   'rightpilot/large/generate.py', '--all', '--check').strip())
         print(run('coefficient-check', sys.executable, '-E', '-X', 'utf8',
                   'rightpilot/RefinedCoefficientsGenerate.py', '--check').strip())
-        targets += ['Bellman.RightPilot.RefinedFull', 'Bellman.RightPilot.Arc25.Corner',
+        for label, script in [('fixed', 'arc25_fixed.py'), ('tight', 'arc25_tight_fixed.py'),
+                              ('sweep', 'arc25_large/generate.py')]:
+            print(run('arc25-' + label, sys.executable, '-B', '-E', '-X', 'utf8',
+                      'rightpilot/' + script, '--check').strip())
+        targets += ['Bellman.RightPilot.Arc25.ExactShared', 'Bellman.RightPilot.Arc25.WideProjection',
+                    'Bellman.RightPilot.RefinedFull', 'Bellman.RightPilot.Arc25.Corner',
                     'Bellman.RightPilot.Arc25.MeshLimit', 'Bellman.RightPilot.Arc25.Phase',
                     'Bellman.RightPilot.Arc25.OrderWitness', 'Bellman.RightPilot.Arc25.RankedCircle',
                     'Bellman.RightPilot.Arc25.PhysicalBlock']
@@ -116,9 +125,47 @@ def main():
                          'Arc25.cyclic_rank_cut', 'Arc25.Gap.chronology_cut',
                          'Arc25.Gap.atomic_bounds_of_support', 'Arc25.Gap.score_of_support',
                          'Arc25.Gap.ranked_circle', 'Arc25.Gap.physical_block_lower'})
+        required.update(f'Arc25.Sweep.Data.{kind}_r{i}_0' for i in range(199)
+                        for kind in ('bounds', 'weights', 'sound'))
+        required.update(f'Arc25.Fixed.group{i}' for i in (0,1,2,3,4,5,7,8,9))
+        required.add('Arc25.Fixed.tight_group6')
+        required.update(f'Arc25.Fixed.tight_group10_{i}' for i in range(4))
+        tight = json.loads((ROOT / 'rightpilot/arc25_tight_weights.json').read_text('utf8'))
+        rows = {f"Arc25.Fixed.row{r['group']}_{r['start']}" for r in tight}
+        if len(rows) != 23:
+            raise SystemExit('unexpected tight gate count')
+        required.update(rows)
+        required.update(f'Arc25.Atlas.priceCap{i}' for i in (0,32,65,99))
+        required.update(f'Arc25.SmallCoefficients.checked{i}' for i in range(8))
+        required.update(f'Arc25.SmallCritical.{kind}Checked{i}' for i in range(4)
+                        for kind in ('coeff','deriv'))
+        required.update({'Refined.lower_of_groups', 'Arc25.Gap.regroup_data',
+                         'Arc25.Gap.geometric_visits', 'Arc25.Gap.refined_arc_lower',
+                         'Arc25.Atlas.mass_strictAntiOn', 'Arc25.group_eleven',
+                         'Arc25.all_fixed', 'Arc25.shared_of_angles',
+                         'Arc25.SmallCritical.critical_bounds', 'Arc25.small_valid',
+                         'Arc25.Sweep.sweep_exists', 'Arc25.exact_shared',
+                         'Arc25.exact_arc', 'Arc25.exact_zigzag', 'Arc25.both_at_crossing',
+                         'Arc25.value_not_differentiable', 'solution_from_237_1000',
+                         'Arc25.Gap.compact_counts', 'Arc25.Gap.wide_of_refined',
+                         'Arc25.Gap.first_to_post', 'Arc25.Gap.wide_chord'})
         missing = {'Bellman.RightPilot.' + n for n in required} - passed
         if missing:
             raise SystemExit('missing refined declarations: ' + str(sorted(missing)[:5]))
+    if args.s26:
+        named = re.findall(r'^    ``(Bellman[.\w]+),?$', src, re.M)
+        seen = re.findall(r'^NAMED\|(.+)$', text, re.M)
+        if len(named) < 174 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
+            raise SystemExit('incomplete named dependency audit')
+        if args.detail:
+            detail = OUT / 'AuditDetail.lean'
+            imports = [line for line in src.splitlines() if line.startswith('import ')]
+            detail.write_text('\n'.join(imports + ['#print axioms ' + n for n in named]) + '\n',
+                              encoding='utf8')
+            report = run('s26-detail', 'lake', 'env', 'lean', '-j1', str(detail.relative_to(ROOT)))
+            for n in named:
+                if f"'{n}' depends on axioms:" not in report and f"'{n}' does not depend on any axioms" not in report:
+                    raise SystemExit('missing detailed report: ' + n)
     for name in re.findall(r'^#print axioms (\S+)', src, re.M):
         if f"'{name}' depends on axioms:" not in text and f"'{name}' does not depend on any axioms" not in text:
             raise SystemExit('missing audit: ' + name)
@@ -126,10 +173,14 @@ def main():
                   axioms=counts[0][1], gate_arithmetic=len(facts),
                   audit_sha256=hashlib.sha256(src.encode('utf8')).hexdigest())
     if args.s26:
-        result.update(large_rectangles=len(large)//3, masks_per_rectangle=39,
+        result.update(named_declarations=len(named), large_rectangles=len(large)//3, masks_per_rectangle=39,
                       refined_rectangles=len(refined), refined_fixed_groups=12,
                       arc25_geometry_boxes=141, arc25_root_boxes=141, arc25_seams=140,
-                      arc25_initial_secant_boxes=13, arc25_order_masks=57, arc25_cut_pairs=102)
+                      arc25_initial_secant_boxes=13, arc25_order_masks=57, arc25_cut_pairs=102,
+                      arc25_fixed_windows=9+len(rows), arc25_coefficient_cells=40,
+                      arc25_derivative_rectangles=4*16, arc25_sweep_rectangles=199,
+                      arc25_projected_masks=47, arc25_projected_pairs=130,
+                      solution_interval=['237/1000', '1/2'])
     print(json.dumps(result, indent=2))
     (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
 

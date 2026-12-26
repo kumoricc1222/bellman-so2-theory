@@ -1,4 +1,4 @@
-# S25 四線一弧的根、可行上界與等長點
+# S25 四線一弧與三段 Z 的精確交界
 
 ## 已核對的命題
 
@@ -13,7 +13,9 @@
 | $[0.237,0.238]$ | [selected_profiles](../Bellman/RightPilot/Arc25/SharedProfiles.lean) 驗證兩條累積力輪廓的單位盤界和權重非負，selected_window 給 $0\le s<7/100<r$。[arc_lower_secant](../Bellman/RightPilot/Arc25/ArcSlope.lean) 給 $L_A$ 的割線下界。 |
 | $[0.2377,0.238]$ | [unique_crossing](../Bellman/RightPilot/Arc25/Event.lean) 證明兩個長度公式在開區間內恰有一個等長點，[shared_crossing](../Bellman/RightPilot/Arc25/SharedEvent.lean) 將兩側嚴格次序及唯一性擴至 $[0.237,0.238]$。 |
 
-以上唯一根只在指定根盒內選取。零點滿足 $0.1709<z_0<0.171$，此處尚未證明它與 S24 另一構造的零點相同。上界加上 [solves_of_min_lower](../Bellman/RightPilot/Arc25/Minimum.lean) 還需要對所有可求長逃逸曲線證明共同下界，才能判定最短路徑。
+[exact_shared](../Bellman/RightPilot/Arc25/ExactShared.lean) 在整個 $[0.237,0.238]$ 上證明 $\mathrm{value}(z)=\min(L_A,L_Z)$，並給出一條達到此長度的可求長逃逸曲線。設 $e_{25}=\mathtt{crossing}$，取左支的選路函數見 [solution25](../Bellman/RightPilot/Arc25/SharedTransition.lean)。在 $[0.237,e_{25}]$ 可取四線一弧，在 $[e_{25},1/4]$ 可取三段 Z。兩個閉區間都含交點。這裡沒有斷言已分類所有取等曲線。
+
+以上唯一根只在指定根盒內選取。零點滿足 $0.1709<z_0<0.171$，它描述四線一弧原有第三段的符號。S24 的接合條件是五線一弧新增那一段的長度 $h=0$。原稿將後者定位在約 $0.213015$，仍待 Lean 核驗。在 $z_0$ 至 $0.237$ 之間，四線一弧的可行性本身只給出上界。
 
 ## 座標、接觸與全方向可行性
 
@@ -54,7 +56,7 @@ $$
 
 [RootSlope](../Bellman/RightPilot/Arc25/RootSlope.lean) 給同胞兩根的逐軸變化上界 $(1,2,17/5)|\Delta z|$。[Advance](../Bellman/RightPilot/Arc25/Advance.lean) 先把 $s$ 換成 $\sin s$ 並證此公式割線至少 $43/100$。[AngleError](../Bellman/RightPilot/Arc25/AngleError.lean) 核對修正項的割線絕對值至多 $1/50$，所以 $L_A$ 的割線至少 $41/100$。[ZSlope](../Bellman/RightPilot/Arc25/ZSlope.lean) 先以根的支撐直線證明固定參數的標量最小性，再固定舊根比較兩個參數，給 $L_Z$ 的割線上界 $2/5$。[ZShared](../Bellman/RightPilot/Arc25/ZShared.lean) 用較寬的標量根盒把割線界擴到 $[0.237,0.238]$。因此在這個共同驗證區間內，長度差每增加一單位參數至少增加 $1/100$。此論證未重現歷史文件的高精度隔離區間或導數常數。
 
-[Corner](../Bellman/RightPilot/Arc25/Corner.lean) 用左右割線證明 $\min(L_A,L_Z)$ 在等長點不可微。若最優值在此點等於這個共同長度，則最優值函數也不可微。後一命題保留該點取等的假設。
+[Corner](../Bellman/RightPilot/Arc25/Corner.lean) 用左右割線證明 $\min(L_A,L_Z)$ 在等長點不可微。[value_not_differentiable](../Bellman/RightPilot/Arc25/ExactShared.lean) 由交點的全域最優性消去取等前提，得到真正的最優值函數在該點不可微。此推論只用左右割線的嚴格間隔，無須預設選根可微。
 
 ## 圓弧組的有限鏈下界
 
@@ -72,9 +74,17 @@ $$
 - [OrderMasks](../Bellman/RightPilot/Arc25/OrderMasks.lean) 的有限狀態轉移檢查循環相鄰性、19 標記的先後條件、允許的較大遮罩集，並記錄有無離開第一組。成功走訪的非平凡前綴都在上述 57 個遮罩中。[OrderWitness](../Bellman/RightPilot/Arc25/OrderWitness.lean) 為每個遮罩給出成功走訪的見證。這兩個方向均由 Lean 核對。
 - [CyclicTime](../Bellman/RightPilot/Arc25/CyclicTime.lean) 證明對循環端點刪除的弱時間序，每個時刻的已訪點形成一段排名區間或其補集。[Chronology](../Bellman/RightPilot/Arc25/Chronology.lean) 讓固定標記和移動源共用這對切口。[MarkedBlocks](../Bellman/RightPilot/Arc25/MarkedBlocks.lean) 將具有合格遮罩的排名切口轉成來源區塊。[MeshLimit](../Bellman/RightPilot/Arc25/MeshLimit.lean) 取網格極限。
 
-## 共同下界的未閉義務
+## 共同下界如何接到任意曲線
 
-仍須把幾何走訪完整分派到各組，處理其他有限組和移動模板，再把共同下界傳到任意可求長曲線。更小參數還需處理 S24 接合與後續各分支。尚未證明 $z_0$ 至 $0.237$ 的整段嚴格長度比較。
+1. [RefinedSolution](../Bellman/RightPilot/RefinedSolution.lean) 的 `lower_of_groups` 從任意可求長逃逸曲線作有限逼近，保留平坦與非平坦兩種情形。每個固定組可用同一組權重控制所有切口，也可直接給出整條鏈的下界。
+2. [GeometryVisits](../Bellman/RightPilot/Arc25/GeometryVisits.lean) 和 [Regroup](../Bellman/RightPilot/Arc25/Regroup.lean) 把實際支撐點、移動源及同時到達的情形接到 22 個標記。第 11 組由 [refined_arc_lower](../Bellman/RightPilot/Arc25/GroupEleven.lean) 直接給出圓弧校準下界。全域論證使用原有 25 標記分組，毋須假定歷史枚舉已經完備。
+3. 共同目標為 $M=\min(H_A,L_Z/(ab))$，故 $abM=\min(L_A,L_Z)$。[MassSlope](../Bellman/RightPilot/Arc25/MassSlope.lean) 證 $H_A$ 的割線至多 $-1/100$。[MassPoints](../Bellman/RightPilot/Arc25/MassPoints.lean) 用窄根盒識別四個左端點。從 $0.237,0.237315,0.237645,0.237985$ 起的各段分別使用上限 $2.097810,2.097531,2.097239,2.096940$。[SharedFixed](../Bellman/RightPilot/Arc25/SharedFixed.lean) 核對 9 個整窗、組 6 的 7 個窄窗及組 10 的 16 個窄窗，合計 32 窗。
+4. [Small](../Bellman/RightPilot/Arc25/Small.lean) 在 $0\le\sigma\le0.01$ 使用 40 個參數胞。39 個遮罩中，26 個由直接區間界處理，1 個用單獨的平方界，4 個用中間係數估計，8 個由 4 個原型的導數負性及同值恆等式控制。4 組係數盒各搭配 16 個角窗。[SweepCoverage](../Bellman/RightPilot/Arc25/SweepCoverage.lean) 的 199 個閉矩形覆蓋 $0.01\le\sigma\le0.513$，每一矩形核對全部 39 個遮罩。每個角度都可取一組符合分割與總質量條件的共同權重。
+5. [SharedReduction](../Bellman/RightPilot/Arc25/SharedReduction.lean) 及 [ExactShared](../Bellman/RightPilot/Arc25/ExactShared.lean) 合併所有組，取得對任意連續可求長逃逸曲線的匹配下界。
+
+## 往較小參數的工具與限制
+
+[WideProjection](../Bellman/RightPilot/Arc25/WideProjection.lean) 把組 8 至 11 放寬到共同的 17 個標記。這個放寬保留未指定字母的全部可能位置，包含零遮罩的 47 種投影匹配 130 對切口。跨第 9 空隙時，[WideChord](../Bellman/RightPilot/Arc25/WideChord.lean) 從單位盤界推得跳躍長度的限制。此為有條件的弦長定理，較低區間仍須核對輪廓、角度、支撐順序、權重、質量及 S24 接合。尚未證明從 $z_0$ 到 $0.237$ 的整段嚴格長度比較。
 
 ## 來源重建
 
@@ -87,3 +97,5 @@ python -X utf8 rightpilot/arc25.py /path/to/arc_branch_resume_certificate_2026-1
 原始 JSON 的 SHA-256 為 `655b9da995018129f6f3962d3983de6f591821f6d0fab11a6b935c650c114228`。歷史證書的收縮結果和狀態文字未被當作公理。
 
 若另有歷史研究目錄，執行 `python -B rightpilot/arc25_masks.py --history /path/to/research` 可比對四個來源檔的 SHA-256，重建 1,024 個母序和 8,192 個細序，按歷史規則分成 6,144 與 2,048 序，核對後一組的 57 個遮罩。一般 Lean 核驗不需要這些外部檔案。
+
+共用區間固定與移動權重均有倉庫內的重建輸入。一般驗證使用 `python -X utf8 rightpilot/verify.py --s26`。若另有歷史檔案，`python -B rightpilot/arc25_tight_fixed.py --history --check` 從倉庫上一層的歷史目錄比對兩個來源摘要及 23 個窄窗。執行 `python -B rightpilot/arc25_large/generate.py --history /path/to/arc_global_calibration_2026-10-21.json --check` 可比對大角來源。該 JSON 的 SHA-256 為 `b8c320d83809708deacc35d6c7c6fa19fb644506ca4b1e73c2480e7560026120`。生成器提供有理數提案，接受依據為 Lean 中的實數包含、門檻及覆蓋證明。
