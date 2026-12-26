@@ -7,7 +7,7 @@ noncomputable section
 
 /-- Each retained mark is a genuine contact of one of the refined forests.
 The last label is the other end of the common supporting face. -/
-theorem refined_mark_support {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
+theorem refined_mark_support {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
     {xs : List ℂ} (A : S28.Anchors xs) {pt : Fin 25 → ℂ}
     (hc : S27.AtomicContacts z (Refined.parameter z) S26.q0
       (cis A.angle) {x | x ∈ xs} pt)

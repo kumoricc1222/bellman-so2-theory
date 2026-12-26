@@ -53,7 +53,7 @@ theorem reframe_max {z cut : ℝ} (hz : z ∈ Ioo (0:ℝ) 1) {xs : List ℂ} {y 
 
 /-- All visits, cuts and moving support choices are obtained for each
 mesh from the same finite marked chain. -/
-theorem geometric_visits {z cut : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
+theorem geometric_visits {z cut : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
     {xs : List ℂ} (hn : xs.Nodup)
     (he : ∀ x ∈ xs, x ∈ (convexHull ℝ {x | x ∈ xs}).extremePoints ℝ)
     (hmin : ∀ ys, ys.Perm xs → chainLength xs ≤ chainLength ys)

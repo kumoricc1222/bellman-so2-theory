@@ -32,10 +32,10 @@ def atomicB (z : ℝ) (x : Fin 6 → ℂ) :=
 
 /-- Both support-edge endpoints can be used without breaking ties.
 The excess above the smaller projection occurs with nonnegative weights. -/
-theorem atoms_work {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
+theorem atoms_work_of_signs {z : ℝ}
+    (hk : 0 ≤ kap z) (hl : 0 ≤ lam z) (hn : 0 ≤ nv z) (he : 0 ≤ et z)
     (x : Fin 6 → ℂ) {m : ℝ} (ha : m ≤ atomicA z x) (hb : m ≤ atomicB z x) :
     (lam z + nv z)*m ≤ ∑ i, dot (atoms z i) (x i) := by
-  obtain ⟨⟨hk,_,hl,hn,he⟩,_⟩ := selected_profiles lo hi
   have ha' := mul_le_mul_of_nonneg_left ha (show 0 ≤ lam z from hl)
   have hb' := mul_le_mul_of_nonneg_left hb (show 0 ≤ nv z from hn)
   have hx := mul_le_mul_of_nonneg_left (min_le_left (x 0).re (x 5).re)
@@ -47,6 +47,12 @@ theorem atoms_work {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
   simp only [dot] at ha' hb'
   simp [Fin.sum_univ_succ,atoms,dot,Complex.mul_re,Complex.mul_im]
   linear_combination ha' + hb' + hx + hy - min (x 0).re (x 5).re * split_weight z
+
+theorem atoms_work {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
+    (x : Fin 6 → ℂ) {m : ℝ} (ha : m ≤ atomicA z x) (hb : m ≤ atomicB z x) :
+    (lam z + nv z)*m ≤ ∑ i, dot (atoms z i) (x i) := by
+  obtain ⟨⟨hk,_,hl,hn,he⟩,_⟩ := selected_profiles lo hi
+  exact atoms_work_of_signs hk hl hn he x ha hb
 
 end
 end Bellman.RightPilot.Arc25.Gap

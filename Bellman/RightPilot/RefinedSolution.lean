@@ -12,9 +12,9 @@ def Certified (z : ℝ) : Prop :=
     B.Contains z (parameter z) q0 ∧ s26Mass z ≤ (mU:ℝ) ∧
     gate.alphabetCheck (alphabet g) = true ∧ gate.masks = masks g ∧ gate.check B mU = true
 
-private theorem adaptive_lower {z : ℝ} (hz : z ∈ Ioo (0:ℝ) 1)
+private theorem adaptive_lower {z M : ℝ} (hz : z ∈ Ioo (0:ℝ) 1)
     (ht : S28.theta z ∈ Ioo 0 (Real.pi/4))
-    (weights : ∀ σ ∈ Icc (0:ℝ) (S28.theta z), ∃ w, ValidWeights z σ w)
+    (weights : ∀ σ ∈ Icc (0:ℝ) (S28.theta z), ∃ w, ValidFor z σ M w)
     {ys : List ℂ} (A : S28.Anchors ys) (hn : ys.Nodup)
     (he : ∀ x ∈ ys, x ∈ (convexHull ℝ {x | x ∈ ys}).extremePoints ℝ)
     (hmin : ∀ ws, ws.Perm ys → chainLength ys ≤ chainLength ws)
@@ -27,7 +27,7 @@ private theorem adaptive_lower {z : ℝ} (hz : z ∈ Ioo (0:ℝ) 1)
     (cuts : ∀ j : ℕ, ∃ mask, (mask ∈ masks 12 ∨ mask = 0) ∧ ∃ flip : Bool,
       ∀ i ∈ alphabet 12, (mask.testBit (i : Fin 25).val = true ↔
         if flip then j < ys.idxOf (pt i) else ys.idxOf (pt i) ≤ j)) :
-    s26Mass z * m ≤ chainLength ys := by
+    M * m ≤ chainLength ys := by
   obtain ⟨σ,hs,c,s,hfc,hsf,eq,hmax,cross,hc0,hsθ⟩ :=
     Selection.select_template hz A hn he pt hc hmem hF hM hT cuts
   obtain ⟨p,hp,mem,shared,pc,ps,lo,hi⟩ := moving_contacts hz hc hmem
@@ -73,7 +73,7 @@ private theorem adaptive_lower {z : ℝ} (hz : z ∈ Ioo (0:ℝ) 1)
     (ae_finite_mass_le_traversal hz σ x v k m hxc w (hw.nonneg 0) (hw.nonneg 1) (hw.nonneg 2)
       (hw.nonneg 3) hw.first (hw.nonneg 4) hw.second hv
       (fun α => hsy _ (by rw [norm_mul, norm_cis, norm_cis, mul_one]))
-      (fun j _ => physical_bound hz (norm_cis A.angle) hw ho time fc sf same j (cuts j)))
+      (fun j _ => physical_bound_for hz (norm_cis A.angle) hw ho time fc sf same j (cuts j)))
 
 private theorem gate_mass_le {z M : ℝ} (hz0 : 0 < z) (hz1 : z < 3 / 4)
     {B : S27.ForestBoxes} {mU : ℚ}
@@ -143,13 +143,13 @@ def DirectAt (z M : ℝ) (g : ℕ) : Prop :=
         if flip then j < xs.idxOf (pt i) else xs.idxOf (pt i) ≤ j)) →
     M * m ≤ chainLength xs
 
-/-- The common lower-bound argument on arbitrary rectifiable competitors.
-The adaptive group retains the Z bound. Every other group only has to
-prove the chosen target M, which may equal a smaller arc mass. -/
-theorem lower_of_groups {z M : ℝ} (h15 : 1/5 ≤ z) (hz1 : z ≤ 1/4)
-    (mass : s26Mass z ≤ 21/10) (hMZ : M ≤ s26Mass z)
+/-- A target-independent lower bound for arbitrary rectifiable escapes.
+The flat case needs only the physical length ceiling. The adaptive and
+fixed groups use the very same dimensionless mass. -/
+theorem lower_of_groups_at {z M : ℝ} (h15 : 1/5 ≤ z) (hz1 : z ≤ 1/4)
+    (hsmall : legA z * legB z * M ≤ 1)
     (fixed : ∀ g < 12, FixedAt z M g ∨ DirectAt z M g)
-    (weights : ∀ σ ∈ Icc (0:ℝ) (S28.theta z), ∃ w, ValidWeights z σ w)
+    (weights : ∀ σ ∈ Icc (0:ℝ) (S28.theta z), ∃ w, ValidFor z σ M w)
     (γ : Curve) (hγ : Rectifiable γ) (he : EscapesAt z γ) :
     ENNReal.ofReal (legA z * legB z * M) ≤ length γ := by
   have hzpos : 0 < z := by linarith
@@ -159,12 +159,6 @@ theorem lower_of_groups {z M : ℝ} (h15 : 1/5 ≤ z) (hz1 : z ≤ 1/4)
     have h' := turn_sorted h15 hz1 (show (9:Fin 25) < 10 by decide)
     change S28.theta z + Real.pi/2 < Real.pi - S28.theta z at h'
     exact ⟨(S28.theta_mem hzIoo).1,by linarith only [h']⟩
-  have hsmall : legA z * legB z * s26Mass z ≤ 1 := by
-    have hA : legA z ≤ 9/10 := by nlinarith only [h15, legA_sq hzIoo.2.le]
-    have hB' : legB z ≤ 1/2 := by nlinarith only [hz1, legB_sq hzpos.le]
-    have hAB := mul_le_mul hA hB' (legB_pos hzpos).le (by norm_num)
-    have hn := mul_nonneg (legA_pos hzIoo.2).le (legB_pos hzpos).le
-    exact (mul_le_mul_of_nonneg_left mass hn).trans (by linarith only [hAB])
   apply lower_of_finite_chains hzIoo _ γ hγ he
   intro xs hne m hm hf
   let K : Set ℂ := {x | x ∈ xs}
@@ -188,17 +182,11 @@ theorem lower_of_groups {z M : ℝ} (h15 : 1/5 ≤ z) (hz1 : z ≤ 1/4)
     have h := (hs' n hu).trans (S29.supportCost_le_of_zero_width (Real.sqrt_nonneg _)
       (Real.sqrt_nonneg _) (legs_sq hzpos.le (by linarith only [hz1])) hp hu hflat)
     change m ≤ legA z * legB z * chainLength base at h
-    have hM : 0 ≤ s26Mass z := by
-      have hA := A0_pos hzpos (by linarith only [hz1]) (yRoot z)
-      have hB := B0_pos hzpos hzlt (yRoot z)
-      unfold s26Mass totalLength
-      have ha0 : 0 < legA z := legA_pos (by linarith only [hz1])
-      have hb0 : 0 < legB z := legB_pos hzpos
-      positivity
-    have h₁ := mul_le_mul_of_nonneg_left h hM
-    have h₂ := mul_le_mul_of_nonneg_right hsmall (chainLength_nonneg base)
-    apply (mul_le_mul_of_nonneg_right hMZ hm).trans
-    exact (show s26Mass z * m ≤ chainLength base by nlinarith only [h₁, h₂]).trans hbase
+    rcases le_total 0 M with hM|hM
+    · have h₁ := mul_le_mul_of_nonneg_left h hM
+      have h₂ := mul_le_mul_of_nonneg_right hsmall (chainLength_nonneg base)
+      exact (show M * m ≤ chainLength base by nlinarith only [h₁, h₂]).trans hbase
+    · exact (mul_nonpos_of_nonpos_of_nonneg hM hm).trans (chainLength_nonneg xs)
   · have hL : chainLength ys = chainLength base := by
       rcases hy with rfl | rfl <;> [rfl; exact chainLength_reverse _]
     have hymem (x : ℂ) : x ∈ ys ↔ x ∈ base := by rcases hy with rfl | rfl <;> simp
@@ -217,7 +205,6 @@ theorem lower_of_groups {z M : ℝ} (h15 : 1/5 ≤ z) (hz1 : z ≤ 1/4)
       contacts A h15 hz1 hny hey hm'
     by_cases top : g = 12
     · subst g
-      apply (mul_le_mul_of_nonneg_right hMZ hm).trans
       exact adaptive_lower hzIoo ht weights A hny hey hm' hm hsy pt hpt hmem hF hM hT hcuts
     rcases (fixed g (by omega)).symm with hdir|hg'
     · exact hdir A hny hey hm' hm hsy pt hpt hmem hF hM hT hcuts
@@ -246,6 +233,28 @@ theorem lower_of_groups {z M : ℝ} (h15 : 1/5 ≤ z) (hz1 : z ≤ 1/4)
     obtain ⟨mask, hM, flip, he⟩ := hcuts j
     rw [← hmask] at hM
     exact ⟨mask, hM, flip, fun i hi => he _ (gate.alphabetCheck_sound ha i hi)⟩
+
+/-- Older Z certificates also bound every smaller target. -/
+theorem lower_of_groups {z M : ℝ} (h15 : 1/5 ≤ z) (hz1 : z ≤ 1/4)
+    (mass : s26Mass z ≤ 21/10) (hMZ : M ≤ s26Mass z)
+    (fixed : ∀ g < 12, FixedAt z M g ∨ DirectAt z M g)
+    (weights : ∀ σ ∈ Icc (0:ℝ) (S28.theta z), ∃ w, ValidWeights z σ w)
+    (γ : Curve) (hγ : Rectifiable γ) (he : EscapesAt z γ) :
+    ENNReal.ofReal (legA z * legB z * M) ≤ length γ := by
+  have hzpos : 0 < z := by linarith only [h15]
+  have hzIoo : z ∈ Ioo (0 : ℝ) 1 := ⟨hzpos,by linarith only [hz1]⟩
+  have hsmall : legA z * legB z * s26Mass z ≤ 1 := by
+    have hA : legA z ≤ 9/10 := by nlinarith only [h15, legA_sq hzIoo.2.le]
+    have hB' : legB z ≤ 1/2 := by nlinarith only [hz1, legB_sq hzpos.le]
+    have hAB := mul_le_mul hA hB' (legB_pos hzpos).le (by norm_num)
+    have hn := mul_nonneg (legA_pos hzIoo.2).le (legB_pos hzpos).le
+    exact (mul_le_mul_of_nonneg_left mass hn).trans (by linarith only [hAB])
+  apply lower_of_groups_at h15 hz1
+    ((mul_le_mul_of_nonneg_left hMZ
+      (mul_nonneg (legA_pos hzIoo.2).le (legB_pos hzpos).le)).trans hsmall) fixed _ γ hγ he
+  intro σ hs
+  obtain ⟨w,hw⟩ := weights σ hs
+  exact ⟨w,hw.at_mass hMZ⟩
 
 /-- Reduction for the continuation with the extra forest. This theorem
 alone makes no claim that the numerical certificates exist. -/

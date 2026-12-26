@@ -1,8 +1,62 @@
+'Bellman.RightPilot.solution_from_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Continue25.Contact.unique_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Continue25.Contact.force_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.solution_from_1707_8000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.solution_from_221_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Continue25.exact_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.solution_from_237_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.exact_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.both_at_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.value_not_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.Gap.wide_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+NAMED|Bellman.RightPilot.Continue25.terminal_disk
+NAMED|Bellman.RightPilot.Continue25.terminal_sound
+NAMED|Bellman.RightPilot.Continue25.checked_terminal
+NAMED|Bellman.RightPilot.Continue25.sign_profiles
+NAMED|Bellman.RightPilot.Continue25.edge91
+NAMED|Bellman.RightPilot.Continue25.profiles_edge
+NAMED|Bellman.RightPilot.Continue25.arc_to_crossing
+NAMED|Bellman.RightPilot.solution_from_1707_8000
+NAMED|Bellman.RightPilot.Continue25.contact_mem
+NAMED|Bellman.RightPilot.Continue25.contact_price
+NAMED|Bellman.RightPilot.Continue25.Contact.balance_decreases
+NAMED|Bellman.RightPilot.Continue25.Contact.continuous_balance
+NAMED|Bellman.RightPilot.Continue25.Contact.positive_left
+NAMED|Bellman.RightPilot.Continue25.Contact.negative_right
+NAMED|Bellman.RightPilot.Continue25.Contact.unique_contact
+NAMED|Bellman.RightPilot.Continue25.Contact.threshold_spec
+NAMED|Bellman.RightPilot.Continue25.Contact.sign_iff
+NAMED|Bellman.RightPilot.Continue25.Contact.norm_balance
+NAMED|Bellman.RightPilot.Continue25.Contact.disk_iff
+NAMED|Bellman.RightPilot.Continue25.Contact.force_at_threshold
+NAMED|Bellman.RightPilot.Continue25.Contact.first_gates
+NAMED|Bellman.RightPilot.Continue25.Contact.endpoint
+NAMED|Bellman.RightPilot.Continue25.Contact.realizes
+NAMED|Bellman.RightPilot.Continue25.Contact.optimal_arc
+NAMED|Bellman.RightPilot.solution_from_contact
+NAMED|Bellman.RightPilot.physical_bound_for
+NAMED|Bellman.RightPilot.Refined.lower_of_groups_at
+NAMED|Bellman.RightPilot.Arc25.Gap.window21
+NAMED|Bellman.RightPilot.Arc25.Gap.physical_of_cuts
+NAMED|Bellman.RightPilot.Continue25.Fixed.fixed_all
+NAMED|Bellman.RightPilot.Continue25.profiles221
+NAMED|Bellman.RightPilot.Continue25.direct
+NAMED|Bellman.RightPilot.Continue25.lower
+NAMED|Bellman.RightPilot.Continue25.solves
+NAMED|Bellman.RightPilot.Continue25.arc_of_gates
+NAMED|Bellman.RightPilot.Continue25.mass_strictAntiOn
+NAMED|Bellman.RightPilot.Continue25.Partition.sound
+NAMED|Bellman.RightPilot.Continue25.partition_ok
+NAMED|Bellman.RightPilot.Continue25.cover
+NAMED|Bellman.RightPilot.Continue25.all_good
+NAMED|Bellman.RightPilot.Continue25.sweep_valid_sum
+NAMED|Bellman.RightPilot.Continue25.samples_ok
+NAMED|Bellman.RightPilot.Continue25.fixed_covered
+NAMED|Bellman.RightPilot.Continue25.sweep_covered
+NAMED|Bellman.RightPilot.Continue25.price_bounds
+NAMED|Bellman.RightPilot.Continue25.finite_gates
+NAMED|Bellman.RightPilot.Continue25.exact_arc
+NAMED|Bellman.RightPilot.solution_from_221_1000
 NAMED|Bellman.RightPilot.upper_solution
 NAMED|Bellman.RightPilot.exists_old_optimal
 NAMED|Bellman.RightPilot.value_eq_optimum_toReal
@@ -177,5 +231,5 @@ NAMED|Bellman.RightPilot.Arc25.value_not_differentiable
 NAMED|Bellman.RightPilot.solution_from_237_1000
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_of_refined
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_chord
-NAMED_UNION|174|#[propext, Quot.sound, Classical.choice]
-TOTAL|53457|#[propext, Quot.sound, Classical.choice]
+NAMED_UNION|222|#[propext, Quot.sound, Classical.choice]
+TOTAL|54833|#[propext, Quot.sound, Classical.choice]

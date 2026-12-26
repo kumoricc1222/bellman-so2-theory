@@ -9,7 +9,7 @@ def angleAt (z : ℝ) (k : ℕ) : Whole k → ℝ
   | .inl a => markAngle z a
   | .inr (d,i,j) => movingAngle z j (phase z k d i)
 
-theorem angleAt_mono {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
+theorem angleAt_mono {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
     {k : ℕ} {x y : Whole k} (h : mergedRank k x < mergedRank k y) :
     angleAt z k x < angleAt z k y := by
   have hc := cell_le h.le
@@ -52,7 +52,7 @@ def sourceTimes {k : ℕ} (xs : List ℂ) (v : Whole k → ℂ) : Visit k :=
 
 /-- Use the actual vertex times of a shortest extreme-vertex traversal.
 The order of coincident marks is needed only within its zero-length blocks. -/
-theorem boundary_chronology {z cut : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
+theorem boundary_chronology {z cut : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
     {xs : List ℂ} (hn : xs.Nodup)
     (he : ∀ x ∈ xs, x ∈ (convexHull ℝ {x | x ∈ xs}).extremePoints ℝ)
     (hmin : ∀ ys, ys.Perm xs → chainLength xs ≤ chainLength ys)

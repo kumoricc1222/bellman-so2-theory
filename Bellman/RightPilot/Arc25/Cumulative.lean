@@ -1,3 +1,4 @@
+import Bellman.RightPilot.Arc25.Window21
 import Bellman.RightPilot.Arc25.Gap
 import Bellman.RightPilot.Arc25.GapGeometry
 
@@ -49,7 +50,7 @@ theorem beforeF_return (P : ℂ) :
     direction P - ((direction P).im : ℂ)*Complex.I = (⟨-eta (direction P),0⟩ : ℂ) := by
   apply Complex.ext <;> simp [eta,Complex.sub_re,Complex.sub_im,Complex.mul_re,Complex.mul_im]
 
-theorem selected_cumulative {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500) :
+theorem selected_cumulative {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500) :
     let a := legA z
     let b := legB z
     let P := Gap.P z
@@ -67,10 +68,9 @@ theorem selected_cumulative {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
     Gap.beforeF z + (-(Gap.beforeF z)) = 0 := by
   have hz : z ∈ Ioo (0:ℝ) (1/2) := ⟨by linarith only [lo],by linarith only [hi]⟩
   have hr : Gap.r z ∈ Icc (0:ℝ) 1 := by
-    have hw := selected_window lo hi
-    have hb := shared_angle_bounds lo hi
-    exact ⟨by dsimp [Gap.r]; unfold gamma25 at hw; linarith only [hw.2.2],
-      by dsimp [Gap.r]; linarith only [hb.1]⟩
+    obtain ⟨hl,hu⟩ := Gap.radius21 lo hi
+    unfold gamma25 at hl
+    exact ⟨by linarith only [hl], by linarith only [hu]⟩
   have hd : (u (Gap.s z)).im = Gap.t z * ((u (Gap.r z)).re-(u (Gap.s z)).re) :=
     endpoint_equation hz hr
   have hroot := (Atlas.selected_spec (by linarith only [lo] : 1709/10000 ≤ z) hi).2
@@ -90,7 +90,7 @@ theorem selected_cumulative {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
 
 /-- The atoms between the three windows, in chronological order. The
 continuous windows have the endpoints given by `selected_cumulative`. -/
-theorem selected_atoms {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500) :
+theorem selected_atoms {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500) :
     let a := legA z
     let b := legB z
     let P := Gap.P z

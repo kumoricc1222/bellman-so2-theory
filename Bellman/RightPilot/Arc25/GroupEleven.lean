@@ -30,7 +30,7 @@ theorem refined_arc_lower {z m cut : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/
   have hf : Set.Finite {y | y ∈ xs} := List.finite_toSet xs
   have hne : Set.Nonempty {y | y ∈ xs} := ⟨pt (original 0),(h.point 0).1⟩
   let φ := cut-frameAngle z
-  choose τ hτ using geometric_visits lo hi hn he hmin h
+  choose τ hτ using geometric_visits (by linarith only [lo]) hi hn he hmin h
   rw [← reframe_length hz cut (List.ne_nil_of_mem (h.point 0).1)]
   exact physical_block_lower lo hi (hf.image (unturn φ)).isBounded
     (unturn_cost hf.isBounded hne hl φ) τ (fun k => (hτ k).1)

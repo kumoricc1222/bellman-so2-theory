@@ -1,4 +1,4 @@
-import Bellman.RightPilot.Weights
+import Bellman.RightPilot.MovingWeights
 import Bellman.RightPilot.Reduction
 
 open Bellman.SO2 Bellman.SO2.S26 Bellman.SO2.S27.EndpointOrder
@@ -90,8 +90,8 @@ private theorem cut_index {v : Fin 15 → ℕ} {order : List (Fin 15)}
     simp [Nat.add_sub_cancel' h]
 
 /-- Bounds all actual time cuts. At ties the whole block is visited at once. -/
-theorem physical_bound {z σ : ℝ} (hz : z ∈ Set.Ioo (0 : ℝ) 1)
-    {n : ℂ} (hn : ‖n‖ = 1) {w : Fin 5 → ℝ} (hw : ValidWeights z σ w)
+theorem physical_bound_for {z σ M : ℝ} (hz : z ∈ Set.Ioo (0 : ℝ) 1)
+    {n : ℂ} (hn : ‖n‖ = 1) {w : Fin 5 → ℝ} (hw : ValidFor z σ M w)
     {v : Fin 15 → ℕ} {u : Fin 25 → ℕ} {order : List (Fin 15)}
     (ho : CyclicEndRemoval (List.finRange 15) order)
     (ht : order.Pairwise (fun i l => v i ≤ v l))
@@ -124,5 +124,17 @@ theorem physical_bound {z σ : ℝ} (hz : z ∈ Set.Ioo (0 : ℝ) 1)
   refine cut_bound hz hn w (hw.nonneg 4) hw.second hw.masks ho
     (idxOf_lt_of_mark_time_lt ht (mem _) (mem _) fc) (by omega) (by omega) fs ?_
   exact project_cut _ u j (fun i q hq => by rw [hd, same i q hq]) cert
+
+theorem physical_bound {z σ : ℝ} (hz : z ∈ Set.Ioo (0 : ℝ) 1)
+    {n : ℂ} (hn : ‖n‖ = 1) {w : Fin 5 → ℝ} (hw : ValidWeights z σ w)
+    {v : Fin 15 → ℕ} {u : Fin 25 → ℕ} {order : List (Fin 15)}
+    (ho : CyclicEndRemoval (List.finRange 15) order)
+    (ht : order.Pairwise (fun i l => v i ≤ v l))
+    (fc : v 14 < v 7) (sf : v 8 ≤ v 14)
+    (same : ∀ i q, aeTo25 i = some q → v i = u q) (j : ℕ)
+    (cert : ∃ m, (m ∈ masks 10 ∨ m = 0) ∧ ∃ f : Bool,
+      ∀ i ∈ alphabet 10, (m.testBit i.val = true ↔ if f then j < u i else u i ≤ j)) :
+    ‖∑ i ∈ Finset.univ.filter (fun i => v i ≤ j), aeSource z σ n w i‖ ≤ 1 :=
+  physical_bound_for hz hn (hw.at_mass le_rfl) ho ht fc sf same j cert
 
 end Bellman.RightPilot

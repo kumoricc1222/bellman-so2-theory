@@ -20,7 +20,7 @@ theorem joint_length {z : ℝ} (hz : z ∈ Ioo (0:ℝ) 1) :
 theorem group_eleven {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500) :
     Refined.DirectAt z (jointMass z) 11 := by
   intro xs A hn he hmin m hm hl pt hp hmem hf _ ht hc
-  have hs := Gap.refined_mark_support lo hi A hp hmem hf ht
+  have hs := Gap.refined_mark_support (by linarith only [lo]) hi A hp hmem hf ht
   exact (mul_le_mul_of_nonneg_right (min_le_left _ _) hm).trans
     (Gap.refined_arc_lower lo hi hn he hmin hl (pt := pt) hs hc)
 

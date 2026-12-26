@@ -1,6 +1,6 @@
 # Bellman 逃逸問題的 SO(2) 共用理論
 
-**直角族**　SO(2) 模型在 $237/1000\le z\le 1/2$ 已有 [Lean 精確解](Bellman/RightPilot/Arc25/ExactShared.lean)。[已驗證區間、重現方法與尚待完成的工作](rightpilot/README.md)。直角實例單獨建置，以下是共用層的範圍。
+**直角族**　SO(2) 模型在 $c\le z\le 1/2$ 已有 [Lean 精確解](Bellman/RightPilot/Continue25/ExactContact.lean)。[下端 $c$](rightpilot/Continue25.md) 是 $(0.213,0.213375)$ 內唯一的末端力零點。[已驗證區間、重現方法與尚待完成的工作](rightpilot/README.md)。直角實例單獨建置，以下是共用層的範圍。
 
 共用層以 Lean 4 形式化任意非退化三角形的固定手性逃逸問題。允許平移及旋轉，碰邊即逃逸。競爭者為所有連續可求長曲線，包含自交與無窮多段。範圍包括直角相容性和薄端極限，排除具體候選與全參數分類。
 

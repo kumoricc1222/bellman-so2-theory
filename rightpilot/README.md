@@ -2,7 +2,7 @@
 
 ## 目前已完成的精確區間
 
-[solution_from_237_1000](../Bellman/RightPilot/Arc25/ExactShared.lean) 在 $237/1000\le z\le 1/2$ 同時給出精確最優值、一條最短曲線與對任意連續可求長逃逸曲線的下界。取 $e_{25}$ 為四線一弧與三段 Z 在 $[0.237,0.238]$ 的唯一等長點，$0.2377<e_{25}<0.238$。在 $e_{25}$ 兩種構造都最優，最優值函數在此不可微。$0.237$ 是證書下端，未主張在此轉相。
+[solution_from_contact](../Bellman/RightPilot/Continue25/ExactContact.lean) 在 $c\le z\le 1/2$ 同時給出精確最優值、一條最短曲線與對任意連續可求長逃逸曲線的下界。取 $e_{25}$ 為四線一弧與三段 Z 在 $[0.237,0.238]$ 的唯一等長點，$0.2377<e_{25}<0.238$。在 $e_{25}$ 兩種構造都最優，最優值函數在此不可微。[下端 $c$](Continue25.md) 是 $(213/1000,1707/8000)$ 內使末端力的模等於 1 的唯一根。它和 S24 的交接關係仍待證明。
 
 在三線段分支內部，證明於 $z_{\rm event}$ 改用另一套權重，路徑公式不變。[權重零點](../Bellman/SO2/S26/WeightEvent.lean) 由嚴格單調性唯一決定，滿足
 
@@ -12,7 +12,7 @@ $$
 
 | 閉區間 | 根與構造 | 已證定理 |
 |---|---|---|
-| $[237/1000,e_{25}]$ | [三元根的連續選取](../Bellman/RightPilot/Arc25/GlobalContinuity.lean)，[四線一弧](Arc25.md) | Arc25.exact_arc |
+| $[c,e_{25}]$ | [三元根的連續選取](../Bellman/RightPilot/Arc25/GlobalContinuity.lean)，[四線一弧](Arc25.md) | Continue25.Contact.optimal_arc |
 | $[e_{25},1/4]$ | [唯一標量根](../Bellman/SO2/S26/Parameters.lean)，[三線段](../Bellman/SO2/S26/ZPath.lean) | Arc25.exact_zigzag |
 | $[1/4,e_{27}]$ | [根的唯一性](../Bellman/SO2/S27/RootEndpoints.lean)，[七線二弧](../Bellman/SO2/S27/Candidate.lean) | exact27 |
 | $[e_{27},e_{28}]$ | [扇區唯一根](../Bellman/SO2/S28/Branch.lean)，[五線二弧](../Bellman/SO2/S28/Geometry.lean) | exact28 |
@@ -20,7 +20,7 @@ $$
 
 界點 $e_{27}$ 是 [slotResidual 的唯一根](../Bellman/SO2/S28/SlotEvent.lean)，介於 0.3103 和 0.3104。各支定理包含兩個端點，故交界處兩個長度公式都等於同一實數值。段數按構造計，允許退化。選路函數於交界取左支，使用非計算性實數和唯一根選取，不提供可執行數值求解器或所有取等者分類。
 
-尚未證完 $0<z<237/1000$。[後續工作與實測工時](Assessment.md) · [公開發表評估](Publication.md) · [獨立語義審閱](Review.md)
+尚未證完 $0<z<c$。[後續工作與實測工時](Assessment.md) · [公開發表評估](Publication.md) · [獨立語義審閱](Review.md)
 
 ## 三線段分支如何跨過權重零點
 
@@ -47,7 +47,7 @@ $$
 
 ## 四線一弧分支目前的結論
 
-[S25 證明與待辦](Arc25.md) 已核對 141 個根盒、140 處接縫和連續選根。第三直段有向長度的唯一零點 $z_0$ 滿足 $0.1709<z_0<0.171$。從這個零點到 $0.238$ 已給出四線一弧的可行路徑與精確長度。它和三段 Z 在 $[0.237,0.238]$ 內恰有一個等長點，位於 $(0.2377,0.238)$。圓弧組已核對 57 個前綴遮罩與 102 對切口，並證明符合指定支撐與區塊條件的有限鏈下界。[共用區間總定理](../Bellman/RightPilot/Arc25/ExactShared.lean) 已把這個下界和其餘組的固定權重、移動權重接到任意可求長曲線，從而證明 $[0.237,0.238]$ 上的最優值正是兩個長度的較小值。更小參數仍有未完成的下界。
+[S25 證明與待辦](Arc25.md) 已核對 141 個根盒、140 處接縫和連續選根。第三直段有向長度的唯一零點 $z_0$ 滿足 $0.1709<z_0<0.171$。從這個零點到 $0.238$ 已給出四線一弧的可行路徑與精確長度。它和三段 Z 在 $[0.237,0.238]$ 內恰有一個等長點，位於 $(0.2377,0.238)$。圓弧組已核對 57 個前綴遮罩與 102 對切口，並證明符合指定支撐與區塊條件的有限鏈下界。[共用區間總定理](../Bellman/RightPilot/Arc25/ExactShared.lean) 已把這個下界和其餘組的固定權重、移動權重接到任意可求長曲線，從而證明 $[0.237,0.238]$ 上的最優值正是兩個長度的較小值。[下段證明](Continue25.md) 接合 25 個固定窗、90 個角度矩形和四組直接校準，將精確解延至 $c$。
 
 ## 全域接合與 S29
 
@@ -78,7 +78,7 @@ python -X utf8 rightpilot/verify.py --s26
 
 [上段稽核](AuditUpper.lean) 以第二個 Python 命令執行，包含試作、三個舊入口及新增結果。[重建輸入與摘要](rebuild.json) · [上段回執](upper.json) · [主要定理公理](upper-axioms.txt)。兩次稽核有重疊，數量不可相加。
 
-第三個 Python 命令加入大角證書重建比對、S26 閉區間總定理、S25 根、上界、長度比較及共用區間完整下界的[公理檢查](AuditS26.lean)。[回執](s26.json) · [主要定理公理](s26-axioms.txt) · [S26 證書試作](gate/README.md)。三次稽核的涵蓋範圍重疊。
+第三個 Python 命令加入大角證書重建比對、S26 閉區間總定理、S25 根、上界、長度比較、共用區間及末端力零點以上完整下界的[公理檢查](AuditS26.lean)。[回執](s26.json) · [主要定理公理](s26-axioms.txt) · [S26 證書試作](gate/README.md)。三次稽核的涵蓋範圍重疊。
 
 為減少重複遍歷，第三個命令先對主結論分別執行 `#print axioms`，再以 Lean 的 `CollectAxioms` 共享已訪集合檢查全部指定宣告，最後清空狀態獨立檢查每一條匯入的 Bellman 定理。回執中的 `NAMED_UNION` 為指定宣告的聯集。若需逐條印出各自的公理，執行 `python -X utf8 rightpilot/verify.py --s26 --detail`，詳表存於 `.lake/rightpilot/s26-detail.log`。
 

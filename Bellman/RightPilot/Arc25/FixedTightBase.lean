@@ -1,5 +1,4 @@
 import Bellman.RightPilot.RefinedReplay
-import Bellman.RightPilot.Arc25.SharedReduction
 
 open Set Bellman.SO2 Bellman.RightPilot.Refined
 namespace Bellman.RightPilot.Arc25.Fixed

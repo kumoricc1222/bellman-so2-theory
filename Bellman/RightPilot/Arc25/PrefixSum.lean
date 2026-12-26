@@ -28,7 +28,7 @@ private theorem sum_fin_take (N M : ℕ) (h : M ≤ N) (f : ℕ → ℂ) :
     omega
   rw [he]
 
-theorem sum_before {z : ℝ} (_lo : 237/1000 ≤ z) (_hi : z ≤ 119/500)
+theorem sum_before {z : ℝ} (_lo : 21/100 ≤ z) (_hi : z ≤ 119/500)
     (k : ℕ) (i : Fin 23) (m : ℕ) (hm : m ≤ k+1) :
     (∑ t ∈ before k i m, loads z k t) =
       (∑ a : Fin 6, if atomPos a ≤ i.val then atoms z a else 0) +

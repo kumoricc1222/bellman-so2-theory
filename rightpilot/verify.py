@@ -52,7 +52,7 @@ def check_rebuild():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--upper', action='store_true', help='Include S26–S28 if the upper interval extension is installed')
-    parser.add_argument('--s26', action='store_true', help='Check the solution from 237/1000 through 1/2 and the S25 certificates')
+    parser.add_argument('--s26', action='store_true', help='Check the solution from the terminal force threshold c through 1/2 and the S25 certificates')
     parser.add_argument('--detail', action='store_true',
                         help='Also run #print axioms for each named S25/S26 audit entry')
     args = parser.parse_args()
@@ -73,10 +73,15 @@ def main():
         print(run('coefficient-check', sys.executable, '-E', '-X', 'utf8',
                   'rightpilot/RefinedCoefficientsGenerate.py', '--check').strip())
         for label, script in [('fixed', 'arc25_fixed.py'), ('tight', 'arc25_tight_fixed.py'),
-                              ('sweep', 'arc25_large/generate.py')]:
+                              ('sweep', 'arc25_large/generate.py'),
+                              ('continuation-fixed', 'continue25_fixed.py'),
+                              ('continuation-price', 'continue25_price.py'),
+                              ('continuation-mass', 'continue25_mass.py'),
+                              ('continuation-sweep', 'continue25_large/generate.py')]:
             print(run('arc25-' + label, sys.executable, '-B', '-E', '-X', 'utf8',
                       'rightpilot/' + script, '--check').strip())
-        targets += ['Bellman.RightPilot.Arc25.ExactShared', 'Bellman.RightPilot.Arc25.WideProjection',
+        targets += ['Bellman.RightPilot.Continue25.ExactContact',
+                    'Bellman.RightPilot.Arc25.ExactShared', 'Bellman.RightPilot.Arc25.WideProjection',
                     'Bellman.RightPilot.RefinedFull', 'Bellman.RightPilot.Arc25.Corner',
                     'Bellman.RightPilot.Arc25.MeshLimit', 'Bellman.RightPilot.Arc25.Phase',
                     'Bellman.RightPilot.Arc25.OrderWitness', 'Bellman.RightPilot.Arc25.RankedCircle',
@@ -149,13 +154,37 @@ def main():
                          'Arc25.value_not_differentiable', 'solution_from_237_1000',
                          'Arc25.Gap.compact_counts', 'Arc25.Gap.wide_of_refined',
                          'Arc25.Gap.first_to_post', 'Arc25.Gap.wide_chord'})
+        required.update({'physical_bound_for', 'Refined.lower_of_groups_at',
+                         'Arc25.Gap.window21', 'Arc25.Gap.physical_of_cuts',
+                         'solution_from_221_1000'})
+        required.update('Continue25.' + n for n in (
+            'Fixed.fixed_all', 'profiles221', 'direct', 'lower', 'solves', 'arc_of_gates',
+            'mass_strictAntiOn', 'Partition.sound', 'partition_ok', 'cover',
+            'all_good', 'sweep_valid_sum', 'samples_ok',
+            'fixed_covered', 'sweep_covered', 'price_bounds', 'finite_gates', 'exact_arc'))
+        required.update({'solution_from_contact', 'solution_from_1707_8000'})
+        required.update('Continue25.' + n for n in (
+            'terminal_disk', 'terminal_sound', 'checked_terminal', 'sign_profiles',
+            'edge91', 'profiles_edge', 'arc_to_crossing', 'contact_mem', 'contact_price'))
+        required.update('Continue25.Contact.' + n for n in (
+            'balance_decreases', 'continuous_balance', 'positive_left', 'negative_right',
+            'norm_balance', 'disk_iff', 'force_at_threshold',
+            'unique_contact', 'threshold_spec', 'sign_iff', 'first_gates', 'endpoint',
+            'realizes', 'optimal_arc'))
+        required.update(f'Continue25.Price.price{i}' for i in range(40))
+        required.update(f'Continue25.massBand{i}' for i in range(84, 139))
+        required.update(f'Continue25.good{i}' for i in range(90))
+        required.update(f'Continue25.checked{i}' for i in range(9))
+        fixed_counts = (2, 2, 2, 3, 1, 1, 12, 2)
+        required.update(f'Continue25.Fixed.row{g}_{i}' for g, n in enumerate(fixed_counts)
+                        for i in range(n))
         missing = {'Bellman.RightPilot.' + n for n in required} - passed
         if missing:
             raise SystemExit('missing refined declarations: ' + str(sorted(missing)[:5]))
     if args.s26:
         named = re.findall(r'^    ``(Bellman[.\w]+),?$', src, re.M)
         seen = re.findall(r'^NAMED\|(.+)$', text, re.M)
-        if len(named) < 174 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
+        if len(named) < 222 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
             raise SystemExit('incomplete named dependency audit')
         if args.detail:
             detail = OUT / 'AuditDetail.lean'
@@ -180,7 +209,10 @@ def main():
                       arc25_fixed_windows=9+len(rows), arc25_coefficient_cells=40,
                       arc25_derivative_rectangles=4*16, arc25_sweep_rectangles=199,
                       arc25_projected_masks=47, arc25_projected_pairs=130,
-                      solution_interval=['237/1000', '1/2'])
+                      continuation_fixed_windows=sum(fixed_counts), continuation_prices=40+1,
+                      continuation_secant_boxes=55, continuation_sweep_rectangles=90,
+                      terminal_contact_bracket=['213/1000', '1707/8000'],
+                      solution_interval=['Continue25.Contact.threshold', '1/2'])
     print(json.dumps(result, indent=2))
     (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
 

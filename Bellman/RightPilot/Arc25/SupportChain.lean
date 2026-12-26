@@ -1,3 +1,4 @@
+import Bellman.RightPilot.Arc25.Window21
 import Bellman.RightPilot.Arc25.Chords
 import Bellman.RightPilot.Arc25.Atoms
 import Bellman.RightPilot.Arc25.WindowForces
@@ -39,15 +40,32 @@ theorem cut_bound {z ε : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
   obtain ⟨i,j,hij,hm,v,w,hv,hw,he⟩ := h
   exact shared_cut lo hi hij hm hv hw he
 
-theorem chain_lower {z m : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
-    {N : ℕ} {x : ℕ → ℂ} {ε : ℕ → ℝ} (hε : Tendsto ε atTop (𝓝 0))
-    (h : ∀ k, ∃ τ : Visit k, Visits z m N x k (ε k) τ) :
+structure AtomSigns (z : ℝ) : Prop where
+  start : 0 ≤ kap z
+  post : 0 ≤ lam z
+  middle : 0 ≤ nv z
+  last : 0 ≤ et z
+
+theorem shared_signs {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500) : AtomSigns z := by
+  obtain ⟨⟨hk,_,hl,hn,he⟩,_⟩ := selected_profiles lo hi
+  exact ⟨hk,hl,hn,he⟩
+
+/-- A cut bound and the four nonnegative atom coefficients suffice
+independently of the partition used to justify a cut. -/
+theorem chain_of_cuts {z m : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
+    (pos : AtomSigns z) {N : ℕ} {x : ℕ → ℂ} {ε : ℕ → ℝ}
+    (hε : Tendsto ε atTop (𝓝 0)) (τ : ∀ k, Visit k)
+    (ht : ∀ k t, τ k t ≤ N)
+    (ha' : ∀ k, m ≤ atomicA z (fun i => x (τ k (.inl i))))
+    (hb' : ∀ k, m ≤ atomicB z (fun i => x (τ k (.inl i))))
+    (hw : ∀ k d i, m ≤ score z (phase z k d i)
+      (x (τ k (.inr (d,i,0)))) (x (τ k (.inr (d,i,1)))) (x (τ k (.inr (d,i,2)))))
+    (hc : ∀ k j, j < N → ‖cutPrefix (loads z k) (τ k) j‖ ≤ 1+ε k) :
     mass z (P z) (r z) (s z) * m ≤ ∑ j ∈ Finset.range N, ‖x (j+1)-x j‖ := by
-  choose τ hτ using h
   have hz : z < 1 := by linarith only [hi]
   have ha := legA_pos hz
-  have hr : r z ≤ 1/8 := (shared_angle_bounds lo hi).1
-  have hs : 0 ≤ s z ∧ s z < gamma25 ∧ gamma25 < r z := selected_window lo hi
+  have hr : r z ≤ 17/100 := (radius21 lo hi).2
+  have hs : 0 ≤ s z ∧ s z < gamma25 ∧ gamma25 < r z := window21 lo hi
   have hsum : (∑ i, (ends z i-starts z i)) = r z-s z := by
     simp [Fin.sum_univ_two,starts,ends] <;> ring
   have eq : mass z (P z) (r z) (s z) * m =
@@ -61,7 +79,7 @@ theorem chain_lower {z m : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
   refine window_chain_lower (atoms z) (starts z) (ends z) (fun _ => windowForce z)
     N x (legA z * (lam z + nv z)) (m/legA z) ε τ
     (atoms_balance ⟨by linarith only [lo],hz.le⟩) (fun _ => windowForce_balance z)
-    ?_ ?_ (fun k => (hτ k).finite) ?_ ?_ ?_ hε
+    ?_ ?_ ht ?_ ?_ ?_ hε
   · intro i
     fin_cases i
     · exact hs.2.1.le
@@ -71,14 +89,23 @@ theorem chain_lower {z m : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
       linarith only [hs.1,hs.2.1,hs.2.2,hr,Real.pi_gt_three]
   · intro k
     rw [show legA z * (lam z + nv z) * (m/legA z) = (lam z + nv z)*m by field_simp; ring]
-    exact atoms_work lo hi _ (hτ k).first (hτ k).second
+    exact atoms_work_of_signs pos.start pos.post pos.middle pos.last _ (ha' k) (hb' k)
   · intro k d i
     let v : Fin 3 → ℂ := fun j => x (τ k (.inr (d,i,j)))
     have he : v = ![v 0,v 1,v 2] := by funext j; fin_cases j <;> rfl
     change m/legA z ≤ ∑ j, dot (windowForce z (phase z k d i) j) (v j)
     rw [he,windowForce_score hz]
-    exact div_le_div_of_nonneg_right ((hτ k).window d i) ha.le
-  · exact fun k j hj => cut_bound lo hi ((hτ k).cuts j hj)
+    exact div_le_div_of_nonneg_right (hw k d i) ha.le
+  · exact hc
+
+theorem chain_lower {z m : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
+    {N : ℕ} {x : ℕ → ℂ} {ε : ℕ → ℝ} (hε : Tendsto ε atTop (𝓝 0))
+    (h : ∀ k, ∃ τ : Visit k, Visits z m N x k (ε k) τ) :
+    mass z (P z) (r z) (s z) * m ≤ ∑ j ∈ Finset.range N, ‖x (j+1)-x j‖ := by
+  choose τ hτ using h
+  exact chain_of_cuts (by linarith only [lo]) hi (shared_signs lo hi) hε τ
+    (fun k => (hτ k).finite) (fun k => (hτ k).first) (fun k => (hτ k).second)
+    (fun k => (hτ k).window) (fun k j hj => cut_bound lo hi ((hτ k).cuts j hj))
 
 end
 end Bellman.RightPilot.Arc25.Gap

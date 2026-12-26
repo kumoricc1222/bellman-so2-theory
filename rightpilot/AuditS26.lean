@@ -1,3 +1,4 @@
+import Bellman.RightPilot.Continue25.ExactContact
 import Bellman.RightPilot.Arc25.ExactShared
 import Bellman.RightPilot.Arc25.WideProjection
 import Bellman.RightPilot.RefinedFull
@@ -18,6 +19,12 @@ open Lean Elab Command
 -- Keep individual kernel dependency reports for the main conclusions.
 -- Use the same Lean collector with a shared visited set for the whole
 -- named list. The all-module check below starts again from empty state.
+#print axioms Bellman.RightPilot.solution_from_contact
+#print axioms Bellman.RightPilot.Continue25.Contact.unique_contact
+#print axioms Bellman.RightPilot.Continue25.Contact.force_at_threshold
+#print axioms Bellman.RightPilot.solution_from_1707_8000
+#print axioms Bellman.RightPilot.solution_from_221_1000
+#print axioms Bellman.RightPilot.Continue25.exact_arc
 #print axioms Bellman.RightPilot.solution_from_237_1000
 #print axioms Bellman.RightPilot.Arc25.exact_shared
 #print axioms Bellman.RightPilot.Arc25.both_at_crossing
@@ -28,6 +35,54 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let names : Array Name := #[
+    ``Bellman.RightPilot.Continue25.terminal_disk,
+    ``Bellman.RightPilot.Continue25.terminal_sound,
+    ``Bellman.RightPilot.Continue25.checked_terminal,
+    ``Bellman.RightPilot.Continue25.sign_profiles,
+    ``Bellman.RightPilot.Continue25.edge91,
+    ``Bellman.RightPilot.Continue25.profiles_edge,
+    ``Bellman.RightPilot.Continue25.arc_to_crossing,
+    ``Bellman.RightPilot.solution_from_1707_8000,
+    ``Bellman.RightPilot.Continue25.contact_mem,
+    ``Bellman.RightPilot.Continue25.contact_price,
+    ``Bellman.RightPilot.Continue25.Contact.balance_decreases,
+    ``Bellman.RightPilot.Continue25.Contact.continuous_balance,
+    ``Bellman.RightPilot.Continue25.Contact.positive_left,
+    ``Bellman.RightPilot.Continue25.Contact.negative_right,
+    ``Bellman.RightPilot.Continue25.Contact.unique_contact,
+    ``Bellman.RightPilot.Continue25.Contact.threshold_spec,
+    ``Bellman.RightPilot.Continue25.Contact.sign_iff,
+    ``Bellman.RightPilot.Continue25.Contact.norm_balance,
+    ``Bellman.RightPilot.Continue25.Contact.disk_iff,
+    ``Bellman.RightPilot.Continue25.Contact.force_at_threshold,
+    ``Bellman.RightPilot.Continue25.Contact.first_gates,
+    ``Bellman.RightPilot.Continue25.Contact.endpoint,
+    ``Bellman.RightPilot.Continue25.Contact.realizes,
+    ``Bellman.RightPilot.Continue25.Contact.optimal_arc,
+    ``Bellman.RightPilot.solution_from_contact,
+    ``Bellman.RightPilot.physical_bound_for,
+    ``Bellman.RightPilot.Refined.lower_of_groups_at,
+    ``Bellman.RightPilot.Arc25.Gap.window21,
+    ``Bellman.RightPilot.Arc25.Gap.physical_of_cuts,
+    ``Bellman.RightPilot.Continue25.Fixed.fixed_all,
+    ``Bellman.RightPilot.Continue25.profiles221,
+    ``Bellman.RightPilot.Continue25.direct,
+    ``Bellman.RightPilot.Continue25.lower,
+    ``Bellman.RightPilot.Continue25.solves,
+    ``Bellman.RightPilot.Continue25.arc_of_gates,
+    ``Bellman.RightPilot.Continue25.mass_strictAntiOn,
+    ``Bellman.RightPilot.Continue25.Partition.sound,
+    ``Bellman.RightPilot.Continue25.partition_ok,
+    ``Bellman.RightPilot.Continue25.cover,
+    ``Bellman.RightPilot.Continue25.all_good,
+    ``Bellman.RightPilot.Continue25.sweep_valid_sum,
+    ``Bellman.RightPilot.Continue25.samples_ok,
+    ``Bellman.RightPilot.Continue25.fixed_covered,
+    ``Bellman.RightPilot.Continue25.sweep_covered,
+    ``Bellman.RightPilot.Continue25.price_bounds,
+    ``Bellman.RightPilot.Continue25.finite_gates,
+    ``Bellman.RightPilot.Continue25.exact_arc,
+    ``Bellman.RightPilot.solution_from_221_1000,
     ``Bellman.RightPilot.upper_solution,
     ``Bellman.RightPilot.exists_old_optimal,
     ``Bellman.RightPilot.value_eq_optimum_toReal,

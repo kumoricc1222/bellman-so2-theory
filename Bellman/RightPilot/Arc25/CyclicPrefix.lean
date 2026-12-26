@@ -25,10 +25,10 @@ private theorem node_mem {p q : ℝ} (hpq : p ≤ q) {m k : ℕ} (hm : m ≤ k+1
 
 /-- Exact enclosure of the finite normal prefix, for both endpoints
 and every interior mesh cut. -/
-theorem before_enclosed {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
+theorem before_enclosed {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
     (k : ℕ) (i : Fin 23) (m : ℕ) (hm : m ≤ k+1) :
     Encloses z i (∑ t ∈ before k i m, loads z k t) := by
-  have hw : 0 ≤ s z ∧ s z < gamma25 ∧ gamma25 < r z := selected_window lo hi
+  have hw : 0 ≤ s z ∧ s z < gamma25 ∧ gamma25 < r z := window21 lo hi
   have hl := node_mem hw.2.1.le hm
   have hh := node_mem hw.2.2.le hm
   obtain ⟨h0,h1,h2,h3,h4,h5,hx⟩ := trace_atoms lo hi
@@ -71,7 +71,7 @@ theorem block_cut {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500)
     (windowLoad_balance (atoms z) (starts z) (ends z) (fun _ => windowForce z) k
       (atoms_balance ⟨by linarith only [lo],by linarith only [hi]⟩)
       (fun _ => windowForce_balance z)) hc hij ha
-    (before_enclosed lo hi k i p hp) (before_enclosed lo hi k j q hq)
+    (before_enclosed (by linarith only [lo]) hi k i p hp) (before_enclosed (by linarith only [lo]) hi k j q hq)
 
 /-- S25 lower bound for this class of finite support visits.
 There is no approximate force or norm hypothesis. -/

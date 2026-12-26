@@ -39,7 +39,6 @@ def dispatch(parts, leaf, lower="lo", upper="hi", depth=0):
             f"· {indent(left)}\n· {indent(right)}")
 
 BASE = """import Bellman.RightPilot.RefinedReplay
-import Bellman.RightPilot.Arc25.SharedReduction
 
 open Set Bellman.SO2 Bellman.RightPilot.Refined
 namespace Bellman.RightPilot.Arc25.Fixed

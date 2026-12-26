@@ -51,7 +51,7 @@ theorem trace_eval (W : Fin 3 → ℝ → ℂ) (s c r l h : ℝ) (post mid pre :
 
 def profile (z : ℝ) := windowProfile z (P z) (r z) (s z)
 
-theorem trace_atoms {z : ℝ} (lo : 237/1000 ≤ z) (hi : z ≤ 119/500) :
+theorem trace_atoms {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500) :
     atoms z 0 = profile z 0 (s z) ∧
     atoms z 1 = afterQ z - profile z 1 (r z) ∧
     atoms z 2 = direction (B z-P z) - afterQ z ∧
