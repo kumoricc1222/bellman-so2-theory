@@ -52,7 +52,7 @@ def check_rebuild():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--upper', action='store_true', help='Include S26–S28 if the upper interval extension is installed')
-    parser.add_argument('--s26', action='store_true', help='Check the solution from 119/500 and the conditional S25 upper bound')
+    parser.add_argument('--s26', action='store_true', help='Check the solution from 119/500 and the S25 root and upper bound certificates')
     args = parser.parse_args()
     args.upper |= args.s26
     OUT.mkdir(parents=True, exist_ok=True)
@@ -68,9 +68,8 @@ def main():
                   'rightpilot/large/generate.py', '--all', '--check').strip())
         print(run('coefficient-check', sys.executable, '-E', '-X', 'utf8',
                   'rightpilot/RefinedCoefficientsGenerate.py', '--check').strip())
-        targets += ['Bellman.RightPilot.RefinedFull', 'Bellman.RightPilot.Arc25.Atlas']
-        targets += ['Bellman.RightPilot.Arc25.' + name for name in
-                    ('System', 'RootCriterion', 'SlopeTrig')]
+        targets += ['Bellman.RightPilot.RefinedFull', 'Bellman.RightPilot.Arc25.Corner',
+                    'Bellman.RightPilot.Arc25.MeshLimit']
         source = AUDIT.with_name('AuditS26.lean')
     src = source.read_text(encoding='utf8')
     audit = source.relative_to(ROOT)
@@ -101,6 +100,11 @@ def main():
         required.update(f'RefinedDerivativeData.{kind}{i}' for i in range(8)
                         for kind in ('checked', 'derivChecked'))
         required.update(f'Arc25.Atlas.verified{i}' for i in range(141))
+        required.update(f'Arc25.Atlas.root{i}' for i in range(141))
+        required.update(f'Arc25.Atlas.seam{i}' for i in range(140))
+        required.update({'Arc25.Atlas.branch_existsUnique', 'Arc25.Atlas.selected_upper'})
+        required.update({'Arc25.Atlas.unique_crossing', 'Arc25.Atlas.strict_comparison',
+                         'Arc25.min_lengths_not_differentiable', 'Arc25.window_chain_lower'})
         missing = {'Bellman.RightPilot.' + n for n in required} - passed
         if missing:
             raise SystemExit('missing refined declarations: ' + str(sorted(missing)[:5]))
@@ -113,7 +117,7 @@ def main():
     if args.s26:
         result.update(large_rectangles=len(large)//3, masks_per_rectangle=39,
                       refined_rectangles=len(refined), refined_fixed_groups=12,
-                      arc25_conditional_upper_boxes=141)
+                      arc25_geometry_boxes=141, arc25_root_boxes=141, arc25_seams=140)
     print(json.dumps(result, indent=2))
     (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
 

@@ -7,18 +7,18 @@
     "Bellman.RightPilot.Upper",
     "Bellman.RightPilot.Adaptive",
     "Bellman.RightPilot.RefinedFull",
-    "Bellman.RightPilot.Arc25.Atlas",
-    "Bellman.RightPilot.Arc25.System",
-    "Bellman.RightPilot.Arc25.RootCriterion",
-    "Bellman.RightPilot.Arc25.SlopeTrig"
+    "Bellman.RightPilot.Arc25.Corner",
+    "Bellman.RightPilot.Arc25.MeshLimit"
   ],
-  "imported_Bellman_theorems": 48859,
+  "imported_Bellman_theorems": 50065,
   "axioms": "#[propext, Quot.sound, Classical.choice]",
   "gate_arithmetic": 3872,
-  "audit_sha256": "c09a2e699acada670caf6dc69e57180757883386cfae2f29a2bbe18ea1ac06ae",
+  "audit_sha256": "ebebe61b74f42214a9223390a2bf163ee214be16774c5f21b9ca1d7c1c8a9d78",
   "large_rectangles": 199,
   "masks_per_rectangle": 39,
   "refined_rectangles": 212,
   "refined_fixed_groups": 12,
-  "arc25_conditional_upper_boxes": 141
+  "arc25_geometry_boxes": 141,
+  "arc25_root_boxes": 141,
+  "arc25_seams": 140
 }

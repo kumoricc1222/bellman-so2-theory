@@ -1,8 +1,6 @@
 import Bellman.RightPilot.RefinedFull
-import Bellman.RightPilot.Arc25.Atlas
-import Bellman.RightPilot.Arc25.System
-import Bellman.RightPilot.Arc25.RootCriterion
-import Bellman.RightPilot.Arc25.SlopeTrig
+import Bellman.RightPilot.Arc25.Corner
+import Bellman.RightPilot.Arc25.MeshLimit
 import Bellman.RightPilot.ColumnIdentity
 import Bellman.RightPilot.Upper
 import Bellman.RightPilot.Adaptive
@@ -97,6 +95,37 @@ open Lean Elab Command
 #print axioms Bellman.RightPilot.Arc25.SlopeBox.sqrt_checked
 #print axioms Bellman.RightPilot.Arc25.newton_secant
 #print axioms Bellman.RightPilot.Arc25.root_criterion
+#print axioms Bellman.RightPilot.Arc25.residual_eval
+#print axioms Bellman.RightPilot.Arc25.Formula.sound
+#print axioms Bellman.RightPilot.Arc25.RowBounds.rows_root
+#print axioms Bellman.RightPilot.Arc25.Cell.rootCheck_sound
+#print axioms Bellman.RightPilot.Arc25.Cell.joinCheck_sound
+#print axioms Bellman.RightPilot.Arc25.third_positive
+#print axioms Bellman.RightPilot.Arc25.Atlas.branch_existsUnique
+#print axioms Bellman.RightPilot.Arc25.Atlas.selected_mem
+#print axioms Bellman.RightPilot.Arc25.Atlas.selected_upper
+#print axioms Bellman.RightPilot.Arc25.Atlas.selected_continuous
+#print axioms Bellman.RightPilot.Arc25.Atlas.arcLength_continuous
+#print axioms Bellman.RightPilot.Arc25.Atlas.arc_left
+#print axioms Bellman.RightPilot.Arc25.Atlas.arc_right
+#print axioms Bellman.RightPilot.Arc25.Atlas.shorter_upper
+#print axioms Bellman.RightPilot.Arc25.Atlas.value_le_min
+#print axioms Bellman.RightPilot.Arc25.Atlas.solves_of_min_lower
+#print axioms Bellman.RightPilot.Arc25.Atlas.value_lt_z_left
+#print axioms Bellman.RightPilot.Arc25.Atlas.crossing_exists
+#print axioms Bellman.RightPilot.Arc25.selected_profiles
+#print axioms Bellman.RightPilot.Arc25.selected_window
+#print axioms Bellman.RightPilot.Arc25.cutPrefix_bound_of_pairs
+#print axioms Bellman.RightPilot.Arc25.window_chain_lower
+#print axioms Bellman.RightPilot.Arc25.RootSlope.same_cell
+#print axioms Bellman.RightPilot.Arc25.Atlas.arc_lower_secant
+#print axioms Bellman.RightPilot.Arc25.totalLength_upper_secant
+#print axioms Bellman.RightPilot.Arc25.Atlas.unique_crossing
+#print axioms Bellman.RightPilot.Arc25.Atlas.crossing_spec
+#print axioms Bellman.RightPilot.Arc25.Atlas.shorter_eq
+#print axioms Bellman.RightPilot.Arc25.Atlas.strict_comparison
+#print axioms Bellman.RightPilot.Arc25.min_lengths_not_differentiable
+#print axioms Bellman.RightPilot.Arc25.value_not_differentiable_of_eq
 
 set_option maxHeartbeats 0 in
 run_cmd do

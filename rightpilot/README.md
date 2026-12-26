@@ -44,7 +44,7 @@ $$
 
 ## 四線一弧分支目前的結論
 
-[S25 證明與待辦](Arc25.md) 記錄 141 個盒內的條件式上界、座標換算、全方向支撐與三元根系統。此處仍缺根的存在與辨識、轉相和全域下界。
+[S25 證明與待辦](Arc25.md) 已核對 141 個根盒、140 處接縫和連續選根。在 $0.174\le z\le0.238$ 已給出四線一弧的可行路徑與長度。它和三段 Z 在 $0.2377<z<0.238$ 內恰有一個等長點。兩候選的比較尚缺匹配的全域下界，已證最優值的下端仍是 $0.238$。
 
 ## 全域接合與 S29
 
@@ -75,6 +75,6 @@ python -X utf8 rightpilot/verify.py --s26
 
 [上段稽核](AuditUpper.lean) 以第二個 Python 命令執行，包含試作、三個舊入口及新增結果。[重建輸入與摘要](rebuild.json) · [上段回執](upper.json) · [主要定理公理](upper-axioms.txt)。兩次稽核有重疊，數量不可相加。
 
-第三個 Python 命令加入大角證書重建比對、S26 閉區間總定理及下段條件式歸約的[公理檢查](AuditS26.lean)。[回執](s26.json) · [主要定理公理](s26-axioms.txt) · [S26 證書試作](gate/README.md)。三次稽核的涵蓋範圍重疊。
+第三個 Python 命令加入大角證書重建比對、S26 閉區間總定理及S25 根、上界和長度比較的[公理檢查](AuditS26.lean)。[回執](s26.json) · [主要定理公理](s26-axioms.txt) · [S26 證書試作](gate/README.md)。三次稽核的涵蓋範圍重疊。
 
 歷史來源為 Bellman_SO2_Lean_Complete.zip，SHA-256 為 `8c9389edf66bd30281f7a0167f1fc607cd82784f9337f5b8c3d5ca6f6d6650f2`。共用理論以 [95aa927](https://github.com/kumoricc1222/bellman-so2-theory/commit/95aa927ee860dc05b947ec756b371069482395a6) 為基線。共用理論的驗收指令與分支實例分離。
