@@ -6,12 +6,11 @@
     "Bellman.RightPilot.GateGeometry",
     "Bellman.RightPilot.Upper",
     "Bellman.RightPilot.Adaptive",
-    "Bellman.RightPilot.Traversal",
-    "Bellman.RightPilot.Tied",
+    "Bellman.RightPilot.Edge",
     "Bellman.RightPilot.ColumnIdentity"
   ],
-  "imported_Bellman_theorems": 42760,
+  "imported_Bellman_theorems": 42842,
   "axioms": "#[propext, Classical.choice, Quot.sound]",
   "gate_arithmetic": 3872,
-  "audit_sha256": "ace4063ac917497220142973c7ab1023d50b8e2def798a443c825baef4d310be"
+  "audit_sha256": "580a5da85a35e144346b854bfb3c21c167355c8b229dd55de2ec1a4899ad9d09"
 }

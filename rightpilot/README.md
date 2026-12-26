@@ -23,11 +23,12 @@ $$
 
 在 $6/25\leq z\leq z_{\rm event}$，[BandCover](../Bellman/RightPilot/BandCover.lean) 證明 15 個閉區間覆蓋全段，並以 150 組有理權重消去十類非模板走訪。每個區間用兩端根隔離及單調性控制內部，再對整個區間檢查各組前綴。原始提案可用 [bands.py](bands.py) 對歷史檔案重建比對。Lean 直接核對倉庫中的有理數、遮罩和覆蓋，不依賴提案程式或浮點輸出。
 
-剩餘模板的 [Projection](../Bellman/RightPilot/Projection.lean) 把實際時間切點投影到十一個共用標記。同一頂點的所有標記一起到達。[Tied](../Bellman/RightPilot/Tied.lean) 處理法向相同時的切向排序。[solve_of_edge_weights](../Bellman/RightPilot/Traversal.lean) 給出三項仍須證明的條件。
+模板的 [Projection](../Bellman/RightPilot/Projection.lean) 把實際時間切點投影到十一個共用標記。同一頂點的所有標記一起到達。[Tied](../Bellman/RightPilot/Tied.lean) 處理法向相同時的切向排序。[moving_edge](../Bellman/RightPilot/Edge.lean) 由模板自動構造移動支撐邊與十五個標記，包含兩端角度的重合情形。
 
-1. 對每條模板走訪找到符合支撐、時間與次序的移動邊及十五個標記。
-2. 對 $0\leq\sigma\leq 1/100$ 證明 [ValidWeights](../Bellman/RightPilot/Weights.lean)，包括零角度取等情形。
-3. 對 $1/100\leq\sigma\leq 513/1000$ 證明同一規格。角度上限由 theta_cap 證明。
+[solve_of_weights](../Bellman/RightPilot/Edge.lean) 把全域解歸約到兩段角度的 [ValidWeights](../Bellman/RightPilot/Weights.lean)。每個角度都須存在一組非負權重，滿足兩個分割條件、總質量下界和 39 個前綴的範數上界。
+
+1. 小角 $0\leq\sigma\leq 1/100$，包括零角度取等情形。
+2. 大角 $1/100\leq\sigma\leq 513/1000$。角度上限由 [theta_cap](../Bellman/RightPilot/Traversal.lean) 證明。
 
 這些條件一旦成立，結論給出原問題中三線段路徑的可行性、精確長度和對全體可求長曲線的下界。條件式定理尚未擴大上表的精確區間。
 

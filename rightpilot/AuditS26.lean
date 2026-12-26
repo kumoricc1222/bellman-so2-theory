@@ -1,5 +1,4 @@
-import Bellman.RightPilot.Traversal
-import Bellman.RightPilot.Tied
+import Bellman.RightPilot.Edge
 import Bellman.RightPilot.ColumnIdentity
 import Bellman.RightPilot.Upper
 import Bellman.RightPilot.Adaptive
@@ -34,6 +33,11 @@ open Lean Elab Command
 #print axioms Bellman.RightPilot.template_lower_of_edge
 #print axioms Bellman.RightPilot.solve_of_edge_weights
 #print axioms Bellman.RightPilot.tied_traversal
+#print axioms Bellman.RightPilot.Selection.select_template
+#print axioms Bellman.RightPilot.moving_contacts
+#print axioms Bellman.RightPilot.moving_order
+#print axioms Bellman.RightPilot.moving_edge
+#print axioms Bellman.RightPilot.solve_of_weights
 
 set_option maxHeartbeats 0 in
 run_cmd do
