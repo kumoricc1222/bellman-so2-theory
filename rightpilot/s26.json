@@ -6,6 +6,8 @@
     "Bellman.RightPilot.GateGeometry",
     "Bellman.RightPilot.Upper",
     "Bellman.RightPilot.Adaptive",
+    "Bellman.RightPilot.Arc24.Bracket",
+    "Bellman.RightPilot.Arc24.Controls",
     "Bellman.RightPilot.Continue25.ExactContact",
     "Bellman.RightPilot.Arc25.ExactShared",
     "Bellman.RightPilot.Arc25.WideProjection",
@@ -17,11 +19,11 @@
     "Bellman.RightPilot.Arc25.RankedCircle",
     "Bellman.RightPilot.Arc25.PhysicalBlock"
   ],
-  "imported_Bellman_theorems": 54833,
+  "imported_Bellman_theorems": 55060,
   "axioms": "#[propext, Quot.sound, Classical.choice]",
   "gate_arithmetic": 3872,
-  "audit_sha256": "d175dd21843d49b211752726db4146f372acf3f2b383458396c45e6df3543a36",
-  "named_declarations": 222,
+  "audit_sha256": "8d7882d6d780d91514da801c6f13e5673eb7cb2518ea348f5aa89c0c9750fc57",
+  "named_declarations": 260,
   "large_rectangles": 199,
   "masks_per_rectangle": 39,
   "refined_rectangles": 212,
@@ -43,9 +45,14 @@
   "continuation_secant_boxes": 55,
   "continuation_sweep_rectangles": 90,
   "terminal_contact_bracket": [
-    "213/1000",
+    "2130149/10000000",
+    "21301505/100000000"
+  ],
+  "arc24_force_interval": [
+    "21/100",
     "1707/8000"
   ],
+  "arc24_zero_length_event": "Continue25.Contact.threshold",
   "solution_interval": [
     "Continue25.Contact.threshold",
     "1/2"

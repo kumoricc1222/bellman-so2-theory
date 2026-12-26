@@ -1,4 +1,10 @@
 'Bellman.RightPilot.solution_from_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Band.threshold_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Band.original_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Band.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Band.at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Band.length_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Band.unique_event' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Continue25.Contact.unique_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Continue25.Contact.force_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.solution_from_1707_8000' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,6 +15,44 @@
 'Bellman.RightPilot.Arc25.both_at_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.value_not_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.Gap.wide_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+NAMED|Bellman.RightPilot.Arc24.Band.localized
+NAMED|Bellman.RightPilot.Arc24.Band.left_sign
+NAMED|Bellman.RightPilot.Arc24.Band.right_sign
+NAMED|Bellman.RightPilot.Arc24.Band.threshold_bounds
+NAMED|Bellman.RightPilot.Arc24.Band.unit_directions
+NAMED|Bellman.RightPilot.Arc24.contacts_iff
+NAMED|Bellman.RightPilot.Arc24.Band.original_unique
+NAMED|Bellman.RightPilot.Arc24.Band.original_sign
+NAMED|Bellman.RightPilot.Arc24.Equations.system_zero_iff
+NAMED|Bellman.RightPilot.Arc24.Equations.residual_eval
+NAMED|Bellman.RightPilot.Arc24.Box.unique
+NAMED|Bellman.RightPilot.Arc24.Box.continuous_branch
+NAMED|Bellman.RightPilot.Arc24.Band.checked
+NAMED|Bellman.RightPilot.Arc24.Band.reject_singular
+NAMED|Bellman.RightPilot.Arc24.Band.reject_missing_axis
+NAMED|Bellman.RightPilot.Arc24.Band.reject_reversed
+NAMED|Bellman.RightPilot.Arc24.Band.unique
+NAMED|Bellman.RightPilot.Arc24.Band.pair_iff
+NAMED|Bellman.RightPilot.Arc24.Band.continuous
+NAMED|Bellman.RightPilot.Arc24.contact_root
+NAMED|Bellman.RightPilot.Arc24.selected_contact_bounds
+NAMED|Bellman.RightPilot.Arc24.Band.at_threshold
+NAMED|Bellman.RightPilot.Arc24.Band.decreasing_sound
+NAMED|Bellman.RightPilot.Arc24.Band.num_decreases
+NAMED|Bellman.RightPilot.Arc24.Band.den_pos
+NAMED|Bellman.RightPilot.Arc24.Band.det_pos
+NAMED|Bellman.RightPilot.Arc24.Linear.length_equation
+NAMED|Bellman.RightPilot.Arc24.Linear.existsUnique_solves
+NAMED|Bellman.RightPilot.Arc24.Frame.atomic_iff
+NAMED|Bellman.RightPilot.Arc24.Frame.center_eq
+NAMED|Bellman.RightPilot.Arc24.Frame.num_eq
+NAMED|Bellman.RightPilot.Arc24.Frame.den_eq
+NAMED|Bellman.RightPilot.Arc24.collapsed_configuration
+NAMED|Bellman.RightPilot.Arc24.Band.unique_lengths
+NAMED|Bellman.RightPilot.Arc24.Band.length_of_fits
+NAMED|Bellman.RightPilot.Arc24.Band.length_zero
+NAMED|Bellman.RightPilot.Arc24.Band.length_sign
+NAMED|Bellman.RightPilot.Arc24.Band.unique_event
 NAMED|Bellman.RightPilot.Continue25.terminal_disk
 NAMED|Bellman.RightPilot.Continue25.terminal_sound
 NAMED|Bellman.RightPilot.Continue25.checked_terminal
@@ -231,5 +275,5 @@ NAMED|Bellman.RightPilot.Arc25.value_not_differentiable
 NAMED|Bellman.RightPilot.solution_from_237_1000
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_of_refined
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_chord
-NAMED_UNION|222|#[propext, Quot.sound, Classical.choice]
-TOTAL|54833|#[propext, Quot.sound, Classical.choice]
+NAMED_UNION|260|#[propext, Classical.choice, Quot.sound]
+TOTAL|55060|#[propext, Quot.sound, Classical.choice]

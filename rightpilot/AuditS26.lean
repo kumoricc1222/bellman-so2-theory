@@ -1,3 +1,5 @@
+import Bellman.RightPilot.Arc24.Bracket
+import Bellman.RightPilot.Arc24.Controls
 import Bellman.RightPilot.Continue25.ExactContact
 import Bellman.RightPilot.Arc25.ExactShared
 import Bellman.RightPilot.Arc25.WideProjection
@@ -20,6 +22,12 @@ open Lean Elab Command
 -- Use the same Lean collector with a shared visited set for the whole
 -- named list. The all-module check below starts again from empty state.
 #print axioms Bellman.RightPilot.solution_from_contact
+#print axioms Bellman.RightPilot.Arc24.Band.threshold_bounds
+#print axioms Bellman.RightPilot.Arc24.Band.original_sign
+#print axioms Bellman.RightPilot.Arc24.Band.pair_iff
+#print axioms Bellman.RightPilot.Arc24.Band.at_threshold
+#print axioms Bellman.RightPilot.Arc24.Band.length_sign
+#print axioms Bellman.RightPilot.Arc24.Band.unique_event
 #print axioms Bellman.RightPilot.Continue25.Contact.unique_contact
 #print axioms Bellman.RightPilot.Continue25.Contact.force_at_threshold
 #print axioms Bellman.RightPilot.solution_from_1707_8000
@@ -35,6 +43,44 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let names : Array Name := #[
+    ``Bellman.RightPilot.Arc24.Band.localized,
+    ``Bellman.RightPilot.Arc24.Band.left_sign,
+    ``Bellman.RightPilot.Arc24.Band.right_sign,
+    ``Bellman.RightPilot.Arc24.Band.threshold_bounds,
+    ``Bellman.RightPilot.Arc24.Band.unit_directions,
+    ``Bellman.RightPilot.Arc24.contacts_iff,
+    ``Bellman.RightPilot.Arc24.Band.original_unique,
+    ``Bellman.RightPilot.Arc24.Band.original_sign,
+    ``Bellman.RightPilot.Arc24.Equations.system_zero_iff,
+    ``Bellman.RightPilot.Arc24.Equations.residual_eval,
+    ``Bellman.RightPilot.Arc24.Box.unique,
+    ``Bellman.RightPilot.Arc24.Box.continuous_branch,
+    ``Bellman.RightPilot.Arc24.Band.checked,
+    ``Bellman.RightPilot.Arc24.Band.reject_singular,
+    ``Bellman.RightPilot.Arc24.Band.reject_missing_axis,
+    ``Bellman.RightPilot.Arc24.Band.reject_reversed,
+    ``Bellman.RightPilot.Arc24.Band.unique,
+    ``Bellman.RightPilot.Arc24.Band.pair_iff,
+    ``Bellman.RightPilot.Arc24.Band.continuous,
+    ``Bellman.RightPilot.Arc24.contact_root,
+    ``Bellman.RightPilot.Arc24.selected_contact_bounds,
+    ``Bellman.RightPilot.Arc24.Band.at_threshold,
+    ``Bellman.RightPilot.Arc24.Band.decreasing_sound,
+    ``Bellman.RightPilot.Arc24.Band.num_decreases,
+    ``Bellman.RightPilot.Arc24.Band.den_pos,
+    ``Bellman.RightPilot.Arc24.Band.det_pos,
+    ``Bellman.RightPilot.Arc24.Linear.length_equation,
+    ``Bellman.RightPilot.Arc24.Linear.existsUnique_solves,
+    ``Bellman.RightPilot.Arc24.Frame.atomic_iff,
+    ``Bellman.RightPilot.Arc24.Frame.center_eq,
+    ``Bellman.RightPilot.Arc24.Frame.num_eq,
+    ``Bellman.RightPilot.Arc24.Frame.den_eq,
+    ``Bellman.RightPilot.Arc24.collapsed_configuration,
+    ``Bellman.RightPilot.Arc24.Band.unique_lengths,
+    ``Bellman.RightPilot.Arc24.Band.length_of_fits,
+    ``Bellman.RightPilot.Arc24.Band.length_zero,
+    ``Bellman.RightPilot.Arc24.Band.length_sign,
+    ``Bellman.RightPilot.Arc24.Band.unique_event,
     ``Bellman.RightPilot.Continue25.terminal_disk,
     ``Bellman.RightPilot.Continue25.terminal_sound,
     ``Bellman.RightPilot.Continue25.checked_terminal,

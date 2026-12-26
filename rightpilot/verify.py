@@ -80,7 +80,8 @@ def main():
                               ('continuation-sweep', 'continue25_large/generate.py')]:
             print(run('arc25-' + label, sys.executable, '-B', '-E', '-X', 'utf8',
                       'rightpilot/' + script, '--check').strip())
-        targets += ['Bellman.RightPilot.Continue25.ExactContact',
+        targets += ['Bellman.RightPilot.Arc24.Bracket', 'Bellman.RightPilot.Arc24.Controls',
+                    'Bellman.RightPilot.Continue25.ExactContact',
                     'Bellman.RightPilot.Arc25.ExactShared', 'Bellman.RightPilot.Arc25.WideProjection',
                     'Bellman.RightPilot.RefinedFull', 'Bellman.RightPilot.Arc25.Corner',
                     'Bellman.RightPilot.Arc25.MeshLimit', 'Bellman.RightPilot.Arc25.Phase',
@@ -163,6 +164,20 @@ def main():
             'all_good', 'sweep_valid_sum', 'samples_ok',
             'fixed_covered', 'sweep_covered', 'price_bounds', 'finite_gates', 'exact_arc'))
         required.update({'solution_from_contact', 'solution_from_1707_8000'})
+        required.update('Arc24.' + n for n in (
+            'Band.localized', 'Band.left_sign', 'Band.right_sign', 'Band.threshold_bounds',
+            'Band.unit_directions', 'contacts_iff', 'Band.original_unique', 'Band.original_sign',
+            'Equations.system_zero_iff', 'Equations.residual_eval', 'Box.unique',
+            'Box.continuous_branch', 'Band.checked', 'Band.reject_singular',
+            'Band.reject_missing_axis', 'Band.reject_reversed', 'Band.unique',
+            'Band.pair_iff', 'Band.continuous', 'contact_root',
+            'selected_contact_bounds', 'Band.at_threshold', 'Band.decreasing_sound',
+            'Band.num_decreases', 'Band.den_pos', 'Band.det_pos',
+            'Linear.length_equation', 'Linear.existsUnique_solves', 'Frame.atomic_iff',
+            'Frame.center_eq', 'Frame.num_eq', 'Frame.den_eq',
+            'collapsed_configuration', 'Band.unique_lengths', 'Band.length_of_fits',
+            'Band.length_zero', 'Band.length_sign', 'Band.unique_event',
+        ))
         required.update('Continue25.' + n for n in (
             'terminal_disk', 'terminal_sound', 'checked_terminal', 'sign_profiles',
             'edge91', 'profiles_edge', 'arc_to_crossing', 'contact_mem', 'contact_price'))
@@ -184,7 +199,7 @@ def main():
     if args.s26:
         named = re.findall(r'^    ``(Bellman[.\w]+),?$', src, re.M)
         seen = re.findall(r'^NAMED\|(.+)$', text, re.M)
-        if len(named) < 222 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
+        if len(named) < 260 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
             raise SystemExit('incomplete named dependency audit')
         if args.detail:
             detail = OUT / 'AuditDetail.lean'
@@ -211,7 +226,9 @@ def main():
                       arc25_projected_masks=47, arc25_projected_pairs=130,
                       continuation_fixed_windows=sum(fixed_counts), continuation_prices=40+1,
                       continuation_secant_boxes=55, continuation_sweep_rectangles=90,
-                      terminal_contact_bracket=['213/1000', '1707/8000'],
+                      terminal_contact_bracket=['2130149/10000000', '21301505/100000000'],
+                      arc24_force_interval=['21/100', '1707/8000'],
+                      arc24_zero_length_event='Continue25.Contact.threshold',
                       solution_interval=['Continue25.Contact.threshold', '1/2'])
     print(json.dumps(result, indent=2))
     (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')

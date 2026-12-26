@@ -52,4 +52,4 @@ $$
 
 首次建置涉及多個大型 Lean 模組。記憶體有限時可將 `LEAN_NUM_THREADS` 設為 1，並依次建置資料批次。可選的 Windows 分批命令為 `./rightpilot/continue25_large/build_checks.ps1 -Start 0 -End 8`。每批十個矩形，日誌和輸入摘要位於 `.lake/rightpilot/continue25_large/`。來源 `arc_continuation_global_2026-10-21.json` 的 SHA-256 為 `bd08aff17f1fdf2008fc9429d890fd21c87ef84c9e13173b199a04f71657f693`。日常重播只需倉庫內的凍結輸入。
 
-這項結論不分類所有等號者。$0<z<c$ 仍缺完整證明。下一個要處理的是這個零點與 S24 新線段消失條件的等價性，以及五線一弧分支的選根、可行性與匹配下界。
+這項結論不分類所有等號者。$0<z<c$ 仍缺完整證明。[S24](Arc24.md) 已在指定角度盒內選定唯一連續根，並證明新增直段消失恰好對應這個零點。五線一弧的全方向可行性與匹配下界仍待驗證。
