@@ -7,10 +7,10 @@
     "Bellman.RightPilot.Upper",
     "Bellman.RightPilot.Adaptive",
     "Bellman.RightPilot.Edge",
-    "Bellman.RightPilot.ColumnIdentity"
+    "Bellman.RightPilot.SmallAngle"
   ],
-  "imported_Bellman_theorems": 42842,
+  "imported_Bellman_theorems": 43056,
   "axioms": "#[propext, Classical.choice, Quot.sound]",
   "gate_arithmetic": 3872,
-  "audit_sha256": "580a5da85a35e144346b854bfb3c21c167355c8b229dd55de2ec1a4899ad9d09"
+  "audit_sha256": "018e491f83c7e70723d80231341d4573d5e1721d17ddb0aaf0ecfbddb6dfbdcc"
 }

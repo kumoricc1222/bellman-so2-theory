@@ -64,7 +64,7 @@ def main():
     targets = PILOT + FULL if args.upper else PILOT
     source = AUDIT.with_name('AuditUpper.lean') if args.upper else AUDIT
     if args.s26:
-        targets += ['Bellman.RightPilot.Edge', 'Bellman.RightPilot.ColumnIdentity']
+        targets += ['Bellman.RightPilot.Edge', 'Bellman.RightPilot.SmallAngle']
         source = AUDIT.with_name('AuditS26.lean')
     src = source.read_text(encoding='utf8')
     audit = source.relative_to(ROOT)

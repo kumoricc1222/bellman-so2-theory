@@ -1,4 +1,5 @@
 import Bellman.RightPilot.Edge
+import Bellman.RightPilot.SmallAngle
 import Bellman.RightPilot.ColumnIdentity
 import Bellman.RightPilot.Upper
 import Bellman.RightPilot.Adaptive
@@ -38,6 +39,14 @@ open Lean Elab Command
 #print axioms Bellman.RightPilot.moving_order
 #print axioms Bellman.RightPilot.moving_edge
 #print axioms Bellman.RightPilot.solve_of_weights
+#print axioms Bellman.RightPilot.coarse_weights
+#print axioms Bellman.RightPilot.tight_weights
+#print axioms Bellman.RightPilot.Loose.bounds
+#print axioms Bellman.RightPilot.middle_bounds
+#print axioms Bellman.RightPilot.fifteen_bound
+#print axioms Bellman.RightPilot.four_initial
+#print axioms Bellman.RightPilot.SmallDerivative.critical_neg
+#print axioms Bellman.RightPilot.small_valid
 
 set_option maxHeartbeats 0 in
 run_cmd do

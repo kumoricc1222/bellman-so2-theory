@@ -27,8 +27,8 @@ $$
 
 [solve_of_weights](../Bellman/RightPilot/Edge.lean) 把全域解歸約到兩段角度的 [ValidWeights](../Bellman/RightPilot/Weights.lean)。每個角度都須存在一組非負權重，滿足兩個分割條件、總質量下界和 39 個前綴的範數上界。
 
-1. 小角 $0\leq\sigma\leq 1/100$，包括零角度取等情形。
-2. 大角 $1/100\leq\sigma\leq 513/1000$。角度上限由 [theta_cap](../Bellman/RightPilot/Traversal.lean) 證明。
+1. 小角 $0\leq\sigma\leq 1/100$ 已由 [small_valid](../Bellman/RightPilot/SmallAngle.lean) 證明。26 個遮罩共用寬區間，5 個由座標估計處理。其餘 8 個只需 4 個代表，零角處分別證恆等式或上界，再用 5 個參數區間乘 2 個角度區間證平方範數的導數為負。
+2. 待核驗的大角 $1/100\leq\sigma\leq 513/1000$。角度上限由 [theta_cap](../Bellman/RightPilot/Traversal.lean) 證明。
 
 這些條件一旦成立，結論給出原問題中三線段路徑的可行性、精確長度和對全體可求長曲線的下界。條件式定理尚未擴大上表的精確區間。
 
