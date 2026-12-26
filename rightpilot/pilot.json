@@ -1,0 +1,12 @@
+{
+  "mode": "pilot",
+  "targets": [
+    "Bellman.RightPilot.Exact",
+    "Bellman.RightPilot.GateBounds",
+    "Bellman.RightPilot.GateGeometry"
+  ],
+  "imported_Bellman_theorems": 4604,
+  "axioms": "#[propext, Quot.sound, Classical.choice]",
+  "gate_arithmetic": 3872,
+  "audit_sha256": "c6da4b0a939c499cc6ba57eeebecd8072031ae32a7a3767a8e74a80907e54f66"
+}

@@ -1,0 +1,67 @@
+"""Build the right-triangle modules and audit their transitive theorem dependencies."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / '.lake' / 'rightpilot'
+ENV = dict(os.environ, LEAN_NUM_THREADS=os.environ.get('LEAN_NUM_THREADS', '2'))
+PILOT = ['Bellman.RightPilot.Exact', 'Bellman.RightPilot.GateBounds',
+         'Bellman.RightPilot.GateGeometry']
+FULL = ['Bellman.RightPilot.Upper', 'Bellman.RightPilot.Adaptive']
+AUDIT = ROOT / 'rightpilot/Audit.lean'
+
+
+def run(label, *cmd):
+    print('+', *cmd, flush=True)
+    start = time.monotonic()
+    log = OUT / (label + '.log')
+    with log.open('wb') as f:
+        p = subprocess.run(cmd, cwd=ROOT, env=ENV, stdout=f, stderr=subprocess.STDOUT)
+    text = log.read_text(encoding='utf8', errors='replace')
+    print(f'{label}: {time.monotonic()-start:.1f}s, exit {p.returncode}', flush=True)
+    if p.returncode:
+        print(text[-4000:])
+        raise SystemExit(p.returncode)
+    return text
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--upper', action='store_true', help='Include S26–S28 if the upper interval extension is installed')
+    args = parser.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    run('common', sys.executable, '-X', 'utf8', 'verify_common.py', '--source-only')
+    for name, extra in [('check', []), ('generate', ['--check'])]:
+        print(run(name, sys.executable, '-X', 'utf8', f'rightpilot/gate/{name}.py', *extra).strip())
+    targets = PILOT + FULL if args.upper else PILOT
+    source = AUDIT.with_name('AuditUpper.lean') if args.upper else AUDIT
+    src = source.read_text(encoding='utf8')
+    audit = source.relative_to(ROOT)
+    mode = 'upper' if args.upper else 'pilot'
+    run(mode + '-build', 'lake', 'build', *targets)
+    text = run(mode + '-axioms', 'lake', 'env', 'lean', '-j1', str(audit))
+    counts = re.findall(r'^TOTAL\|(\d+)\|(.+)$', text, re.M)
+    passed = set(re.findall(r'^PASS\|[^|]+\|(.+)$', text, re.M))
+    bounds = (ROOT / 'Bellman/RightPilot/GateBounds.lean').read_text(encoding='utf8')
+    facts = {'Bellman.RightPilot.Gate.' + n for n in re.findall(r'^theorem (\w+)', bounds, re.M)}
+    if len(facts) != 3872 or not facts <= passed or len(counts) != 1:
+        raise SystemExit('incomplete Lean audit')
+    for name in re.findall(r'^#print axioms (\S+)', src, re.M):
+        if f"'{name}' depends on axioms:" not in text and f"'{name}' does not depend on any axioms" not in text:
+            raise SystemExit('missing audit: ' + name)
+    result = dict(mode=mode, targets=targets, imported_Bellman_theorems=int(counts[0][0]),
+                  axioms=counts[0][1], gate_arithmetic=len(facts),
+                  audit_sha256=hashlib.sha256(src.encode('utf8')).hexdigest())
+    print(json.dumps(result, indent=2))
+    (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
+
+
+if __name__ == '__main__':
+    main()
