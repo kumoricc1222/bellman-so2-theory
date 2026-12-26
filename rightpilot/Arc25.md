@@ -7,12 +7,13 @@
 | $z$ 的區間 | Lean 結論 |
 |---|---|
 | $[0.1709,0.238]$ | [branch_existsUnique](../Bellman/RightPilot/Arc25/Joined.lean) 在指定父盒聯集內給出唯一的 $(p,q,r)$。[selected_continuous](../Bellman/RightPilot/Arc25/GlobalContinuity.lean) 及同檔的 arcLength_continuous 證明選根與長度公式連續。 |
-| $[0.174,0.238]$ | [selected_upper](../Bellman/RightPilot/Arc25/Joined.lean) 給出可求長的逃逸曲線 arcPath，並證明其物理長度恰為 $L_A=ab(\lambda+\nu+(r-s)/a)$。 |
+| $[0.1709,0.238]$ | [unique_onset 和 leg3_sign](../Bellman/RightPilot/Arc25/Phase.lean) 確定第三直段有向長度的唯一零點 $z_0$，並給出兩側嚴格符號。 |
+| $[z_0,0.238]$ | [arc_from_onset](../Bellman/RightPilot/Arc25/Phase.lean) 給出可求長的逃逸曲線 arcPath，並證明其物理長度恰為 $L_A=ab(\lambda+\nu+(r-s)/a)$。 |
 | $[0.2,0.238]$ | [shorter_upper](../Bellman/RightPilot/Arc25/Minimum.lean) 取此曲線和三段 Z 中較短的一條，得到 $\mathrm{value}(z)\le\min(L_A,L_Z)$。兩者等長時選四線一弧。 |
 | $[0.237,0.238]$ | [selected_profiles](../Bellman/RightPilot/Arc25/SharedProfiles.lean) 驗證兩條累積力輪廓的單位盤界和權重非負，selected_window 給 $0\le s<7/100<r$。[arc_lower_secant](../Bellman/RightPilot/Arc25/ArcSlope.lean) 給 $L_A$ 的割線下界。 |
-| $[0.2377,0.238]$ | [unique_crossing](../Bellman/RightPilot/Arc25/Event.lean) 證明兩個長度公式在開區間內恰有一個等長點，並判別兩側的嚴格次序。 |
+| $[0.2377,0.238]$ | [unique_crossing](../Bellman/RightPilot/Arc25/Event.lean) 證明兩個長度公式在開區間內恰有一個等長點，[shared_crossing](../Bellman/RightPilot/Arc25/SharedEvent.lean) 將兩側嚴格次序及唯一性擴至 $[0.237,0.238]$。 |
 
-以上唯一根只在指定根盒內選取。第三直段在 $0.174$ 以下的符號仍待核對。上界加上 [solves_of_min_lower](../Bellman/RightPilot/Arc25/Minimum.lean) 還需要對所有可求長逃逸曲線證明共同下界，才能判定最短路徑。
+以上唯一根只在指定根盒內選取。零點滿足 $0.1709<z_0<0.171$，此處尚未證明它與 S24 另一構造的零點相同。上界加上 [solves_of_min_lower](../Bellman/RightPilot/Arc25/Minimum.lean) 還需要對所有可求長逃逸曲線證明共同下界，才能判定最短路徑。
 
 ## 座標、接觸與全方向可行性
 
@@ -32,6 +33,16 @@
 
 [Joining](../Bellman/RightPilot/Arc25/Joining.lean) 在兩盒的參數交集及根座標包絡上核對收縮界。兩個根共用同一參數，故距離至多為自身的 $9/10$。140 處接縫逐一驗證，非相鄰盒則由嚴格分離的投影排除。每盒的根圖形在緊緻座標盒中閉合，結合唯一性與有限閉集上的接合得到連續性。這裡沒有假設解析延拓。
 
+## 第三直段的過零點
+
+直接在根盒上估計第三直段有向長度 $g$，在零點附近會跨過零。為了證明單調性，令 $F_0,F_1,F_2$ 為 [scalarF](../Bellman/RightPilot/Arc25/System.lean) 三個殘差，改估計
+
+$$
+g+0.23F_0-0.51F_1-0.49F_2.
+$$
+
+在根上修正項恆為零。[ThirdSpeed](../Bellman/RightPilot/Arc25/ThirdSpeed.lean) 結合已驗證的根座標變化界，以割線直接估計這個式子。[InitialGrowth](../Bellman/RightPilot/Arc25/InitialGrowth.lean) 逐一接合前 13 盒，證明 $0.1709\le x<y\le0.174025$ 時，$g(y)-g(x)\ge y-x$。[ThirdPoints](../Bellman/RightPilot/Arc25/ThirdPoints.lean) 在首盒內另驗兩個窄根盒，得到 $g(0.1709)<0<g(0.171)$。[StrictTail](../Bellman/RightPilot/Arc25/StrictTail.lean) 給出 $0.174$ 至 $0.238$ 的嚴格正性。連續性與這些界一起保證唯一零點，並使四線一弧路徑在零長段端點也成立。
+
 ## 兩個可行長度的比較
 
 [EndpointBounds](../Bellman/RightPilot/Arc25/EndpointBounds.lean) 在第 140 盒內另驗兩個半徑 $10^{-7}$ 的小盒。用 $\sin s\le s\le\tan s$ 夾住弧長中的角度項，權重保留真實的正弦和餘弦。[ZCompare](../Bellman/RightPilot/Arc25/ZCompare.lean) 以嚴格單調的標量方程夾住 Z 根。結果為
@@ -41,13 +52,13 @@ L_A(0.2377)<0.89273<L_Z(0.2377),\qquad
 L_Z(0.238)<0.8929<L_A(0.238).
 $$
 
-[RootSlope](../Bellman/RightPilot/Arc25/RootSlope.lean) 給同胞兩根的逐軸變化上界 $(1,2,17/5)|\Delta z|$。[Advance](../Bellman/RightPilot/Arc25/Advance.lean) 先把 $s$ 換成 $\sin s$ 並證此公式割線至少 $43/100$。[AngleError](../Bellman/RightPilot/Arc25/AngleError.lean) 核對修正項的割線絕對值至多 $1/50$，所以 $L_A$ 的割線至少 $41/100$。[ZSlope](../Bellman/RightPilot/Arc25/ZSlope.lean) 先以根的支撐直線證明固定參數的標量最小性，再固定舊根比較兩個參數，給 $L_Z$ 的割線上界 $2/5$。因此在兩者的共同驗證區間內，長度差嚴格遞增。此論證未重現歷史文件的高精度隔離區間或導數常數。
+[RootSlope](../Bellman/RightPilot/Arc25/RootSlope.lean) 給同胞兩根的逐軸變化上界 $(1,2,17/5)|\Delta z|$。[Advance](../Bellman/RightPilot/Arc25/Advance.lean) 先把 $s$ 換成 $\sin s$ 並證此公式割線至少 $43/100$。[AngleError](../Bellman/RightPilot/Arc25/AngleError.lean) 核對修正項的割線絕對值至多 $1/50$，所以 $L_A$ 的割線至少 $41/100$。[ZSlope](../Bellman/RightPilot/Arc25/ZSlope.lean) 先以根的支撐直線證明固定參數的標量最小性，再固定舊根比較兩個參數，給 $L_Z$ 的割線上界 $2/5$。[ZShared](../Bellman/RightPilot/Arc25/ZShared.lean) 用較寬的標量根盒把割線界擴到 $[0.237,0.238]$。因此在這個共同驗證區間內，長度差每增加一單位參數至少增加 $1/100$。此論證未重現歷史文件的高精度隔離區間或導數常數。
 
 [Corner](../Bellman/RightPilot/Arc25/Corner.lean) 用左右割線證明 $\min(L_A,L_Z)$ 在等長點不可微。若最優值在此點等於這個共同長度，則最優值函數也不可微。後一命題保留該點取等的假設。
 
 ## 共同下界的未閉義務
 
-[MeshLower](../Bellman/RightPilot/Arc25/MeshLower.lean) 與 [MeshLimit](../Bellman/RightPilot/Arc25/MeshLimit.lean) 接受弱序訪問、逐胞平衡、支撐功及趨零的前綴誤差，推出固定鏈的極限長度界。實際走訪還需對應到這些假設。特別是兩個累積力都在單位盤內，僅能單獨控制它們與原點的距離。非零切口之間的弦長、選邊與次序、其他有限組、移動模板及任意可求長曲線的下界仍須另證。更小參數還需第三段過零和 S24 以下的各分支。
+[MeshLower](../Bellman/RightPilot/Arc25/MeshLower.lean) 與 [MeshLimit](../Bellman/RightPilot/Arc25/MeshLimit.lean) 接受弱序訪問、逐胞平衡、支撐功及趨零的前綴誤差，推出固定鏈的極限長度界。實際走訪還需對應到這些假設。特別是兩個累積力都在單位盤內，僅能單獨控制它們與原點的距離。非零切口之間的弦長、選邊與次序、其他有限組、移動模板及任意可求長曲線的下界仍須另證。更小參數還需處理 S24 接合與後續各分支。尚未證明 $z_0$ 至 $0.237$ 的整段嚴格長度比較。
 
 ## 來源重建
 

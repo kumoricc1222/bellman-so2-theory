@@ -1,5 +1,6 @@
 import Bellman.RightPilot.RefinedFull
 import Bellman.RightPilot.Arc25.Corner
+import Bellman.RightPilot.Arc25.Phase
 import Bellman.RightPilot.Arc25.MeshLimit
 import Bellman.RightPilot.ColumnIdentity
 import Bellman.RightPilot.Upper
@@ -126,6 +127,23 @@ open Lean Elab Command
 #print axioms Bellman.RightPilot.Arc25.Atlas.strict_comparison
 #print axioms Bellman.RightPilot.Arc25.min_lengths_not_differentiable
 #print axioms Bellman.RightPilot.Arc25.value_not_differentiable_of_eq
+#print axioms Bellman.RightPilot.Arc25.totalLength_shared_upper_secant
+#print axioms Bellman.RightPilot.Arc25.Atlas.gap_growth
+#print axioms Bellman.RightPilot.Arc25.Atlas.shared_crossing
+#print axioms Bellman.RightPilot.Arc25.Atlas.shared_exclusions
+#print axioms Bellman.RightPilot.Arc25.thirdForm_eval
+#print axioms Bellman.RightPilot.Arc25.third_increase
+#print axioms Bellman.RightPilot.Arc25.Atlas.leg3_strict
+#print axioms Bellman.RightPilot.Arc25.Atlas.third_continuous
+#print axioms Bellman.RightPilot.Arc25.Atlas.third_left_negative
+#print axioms Bellman.RightPilot.Arc25.Atlas.third_right_positive
+#print axioms Bellman.RightPilot.Arc25.Atlas.third_tail_pos
+#print axioms Bellman.RightPilot.Arc25.Atlas.unique_onset
+#print axioms Bellman.RightPilot.Arc25.Atlas.onset_spec
+#print axioms Bellman.RightPilot.Arc25.Atlas.leg3_sign
+#print axioms Bellman.RightPilot.Arc25.Atlas.arc_from_onset
+#print axioms Bellman.RightPilot.Arc25.Atlas.arc_to_crossing
+#print axioms Bellman.RightPilot.Arc25.Atlas.value_le_arc
 
 set_option maxHeartbeats 0 in
 run_cmd do

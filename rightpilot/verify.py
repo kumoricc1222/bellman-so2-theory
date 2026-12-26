@@ -69,7 +69,7 @@ def main():
         print(run('coefficient-check', sys.executable, '-E', '-X', 'utf8',
                   'rightpilot/RefinedCoefficientsGenerate.py', '--check').strip())
         targets += ['Bellman.RightPilot.RefinedFull', 'Bellman.RightPilot.Arc25.Corner',
-                    'Bellman.RightPilot.Arc25.MeshLimit']
+                    'Bellman.RightPilot.Arc25.MeshLimit', 'Bellman.RightPilot.Arc25.Phase']
         source = AUDIT.with_name('AuditS26.lean')
     src = source.read_text(encoding='utf8')
     audit = source.relative_to(ROOT)
@@ -105,6 +105,9 @@ def main():
         required.update({'Arc25.Atlas.branch_existsUnique', 'Arc25.Atlas.selected_upper'})
         required.update({'Arc25.Atlas.unique_crossing', 'Arc25.Atlas.strict_comparison',
                          'Arc25.min_lengths_not_differentiable', 'Arc25.window_chain_lower'})
+        required.update(f'Arc25.Atlas.{kind}{i}' for kind in ('rises', 'slope') for i in range(13))
+        required.update({'Arc25.Atlas.unique_onset', 'Arc25.Atlas.leg3_sign',
+                         'Arc25.Atlas.arc_from_onset', 'Arc25.Atlas.shared_crossing'})
         missing = {'Bellman.RightPilot.' + n for n in required} - passed
         if missing:
             raise SystemExit('missing refined declarations: ' + str(sorted(missing)[:5]))
@@ -117,7 +120,8 @@ def main():
     if args.s26:
         result.update(large_rectangles=len(large)//3, masks_per_rectangle=39,
                       refined_rectangles=len(refined), refined_fixed_groups=12,
-                      arc25_geometry_boxes=141, arc25_root_boxes=141, arc25_seams=140)
+                      arc25_geometry_boxes=141, arc25_root_boxes=141, arc25_seams=140,
+                      arc25_initial_secant_boxes=13)
     print(json.dumps(result, indent=2))
     (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
 
