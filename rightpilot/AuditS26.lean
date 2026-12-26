@@ -1,6 +1,8 @@
-import Bellman.RightPilot.Slab
-import Bellman.RightPilot.RefinedMass
-import Bellman.RightPilot.RefinedSolution
+import Bellman.RightPilot.RefinedFull
+import Bellman.RightPilot.Arc25.Atlas
+import Bellman.RightPilot.Arc25.System
+import Bellman.RightPilot.Arc25.RootCriterion
+import Bellman.RightPilot.Arc25.SlopeTrig
 import Bellman.RightPilot.ColumnIdentity
 import Bellman.RightPilot.Upper
 import Bellman.RightPilot.Adaptive
@@ -62,6 +64,39 @@ open Lean Elab Command
 #print axioms Bellman.RightPilot.Refined.contacts
 #print axioms Bellman.RightPilot.Refined.mass_cap
 #print axioms Bellman.RightPilot.Refined.solve_of_certificates
+#print axioms Bellman.RightPilot.Refined.certified
+#print axioms Bellman.RightPilot.Refined.solve_of_angles
+#print axioms Bellman.RightPilot.Refined.coeff_boxes
+#print axioms Bellman.RightPilot.Refined.bounds
+#print axioms Bellman.RightPilot.RefinedSmallDerivative.critical_neg
+#print axioms Bellman.RightPilot.Refined.small_valid
+#print axioms Bellman.RightPilot.RefinedLarge.refined_large_exists
+#print axioms Bellman.RightPilot.exact_refined
+#print axioms Bellman.RightPilot.exact26_from_119_500
+#print axioms Bellman.RightPilot.solution_from_119_500
+
+#print axioms Bellman.RightPilot.Arc25.path_length
+#print axioms Bellman.RightPilot.Arc25.visited
+#print axioms Bellman.RightPilot.Arc25.escapes_of_cover
+#print axioms Bellman.RightPilot.Arc25.arc_score
+#print axioms Bellman.RightPilot.Arc25.all_angles
+#print axioms Bellman.RightPilot.Arc25.endAngle_spec
+#print axioms Bellman.RightPilot.Arc25.coordinates_contacts
+#print axioms Bellman.RightPilot.Arc25.balance
+#print axioms Bellman.RightPilot.Arc25.length_pairing
+#print axioms Bellman.RightPilot.Arc25.len_eq_mass
+#print axioms Bellman.RightPilot.Arc25.candidate_upper
+#print axioms Bellman.RightPilot.Arc25.GeoBox.geometry_sound
+#print axioms Bellman.RightPilot.Arc25.Geo.sound
+#print axioms Bellman.RightPilot.Arc25.Cell.upper
+#print axioms Bellman.RightPilot.Arc25.Atlas.checked
+#print axioms Bellman.RightPilot.Arc25.Atlas.covers
+#print axioms Bellman.RightPilot.Arc25.Atlas.upper
+#print axioms Bellman.RightPilot.Arc25.scalar_iff
+#print axioms Bellman.RightPilot.Arc25.SlopeBox.sin_sound
+#print axioms Bellman.RightPilot.Arc25.SlopeBox.sqrt_checked
+#print axioms Bellman.RightPilot.Arc25.newton_secant
+#print axioms Bellman.RightPilot.Arc25.root_criterion
 
 set_option maxHeartbeats 0 in
 run_cmd do

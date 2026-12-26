@@ -6,14 +6,19 @@
     "Bellman.RightPilot.GateGeometry",
     "Bellman.RightPilot.Upper",
     "Bellman.RightPilot.Adaptive",
-    "Bellman.RightPilot.Slab",
-    "Bellman.RightPilot.RefinedMass",
-    "Bellman.RightPilot.RefinedSolution"
+    "Bellman.RightPilot.RefinedFull",
+    "Bellman.RightPilot.Arc25.Atlas",
+    "Bellman.RightPilot.Arc25.System",
+    "Bellman.RightPilot.Arc25.RootCriterion",
+    "Bellman.RightPilot.Arc25.SlopeTrig"
   ],
-  "imported_Bellman_theorems": 45423,
-  "axioms": "#[propext, Classical.choice, Quot.sound]",
+  "imported_Bellman_theorems": 48859,
+  "axioms": "#[propext, Quot.sound, Classical.choice]",
   "gate_arithmetic": 3872,
-  "audit_sha256": "b5a4eb5ab6ff83dde06ea70a02095e6b85f72d68208179d5662145c8fed0caec",
+  "audit_sha256": "c09a2e699acada670caf6dc69e57180757883386cfae2f29a2bbe18ea1ac06ae",
   "large_rectangles": 199,
-  "masks_per_rectangle": 39
+  "masks_per_rectangle": 39,
+  "refined_rectangles": 212,
+  "refined_fixed_groups": 12,
+  "arc25_conditional_upper_boxes": 141
 }
