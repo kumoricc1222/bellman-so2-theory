@@ -6,11 +6,14 @@
     "Bellman.RightPilot.GateGeometry",
     "Bellman.RightPilot.Upper",
     "Bellman.RightPilot.Adaptive",
-    "Bellman.RightPilot.Edge",
-    "Bellman.RightPilot.SmallAngle"
+    "Bellman.RightPilot.Slab",
+    "Bellman.RightPilot.RefinedMass",
+    "Bellman.RightPilot.RefinedSolution"
   ],
-  "imported_Bellman_theorems": 43056,
+  "imported_Bellman_theorems": 45423,
   "axioms": "#[propext, Classical.choice, Quot.sound]",
   "gate_arithmetic": 3872,
-  "audit_sha256": "018e491f83c7e70723d80231341d4573d5e1721d17ddb0aaf0ecfbddb6dfbdcc"
+  "audit_sha256": "b5a4eb5ab6ff83dde06ea70a02095e6b85f72d68208179d5662145c8fed0caec",
+  "large_rectangles": 199,
+  "masks_per_rectangle": 39
 }

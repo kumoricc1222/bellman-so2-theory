@@ -1,5 +1,6 @@
-import Bellman.RightPilot.Edge
-import Bellman.RightPilot.SmallAngle
+import Bellman.RightPilot.Slab
+import Bellman.RightPilot.RefinedMass
+import Bellman.RightPilot.RefinedSolution
 import Bellman.RightPilot.ColumnIdentity
 import Bellman.RightPilot.Upper
 import Bellman.RightPilot.Adaptive
@@ -47,6 +48,20 @@ open Lean Elab Command
 #print axioms Bellman.RightPilot.four_initial
 #print axioms Bellman.RightPilot.SmallDerivative.critical_neg
 #print axioms Bellman.RightPilot.small_valid
+#print axioms Bellman.RightPilot.Large.large_exists
+#print axioms Bellman.RightPilot.exact_below_event
+#print axioms Bellman.RightPilot.exact26_from_six_25
+#print axioms Bellman.RightPilot.solution_from_six_25
+
+#print axioms Bellman.RightPilot.ExtensionDeriv.yRoot_strictAntiOn
+#print axioms Bellman.RightPilot.Extension.bounds
+#print axioms Bellman.RightPilot.Extension.root_bounds
+#print axioms Bellman.RightPilot.Extension.lam2_nonpos_extended
+#print axioms Bellman.RightPilot.Refined.checked
+#print axioms Bellman.RightPilot.Refined.covered
+#print axioms Bellman.RightPilot.Refined.contacts
+#print axioms Bellman.RightPilot.Refined.mass_cap
+#print axioms Bellman.RightPilot.Refined.solve_of_certificates
 
 set_option maxHeartbeats 0 in
 run_cmd do

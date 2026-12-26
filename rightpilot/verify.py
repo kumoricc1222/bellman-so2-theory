@@ -52,7 +52,7 @@ def check_rebuild():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--upper', action='store_true', help='Include S26–S28 if the upper interval extension is installed')
-    parser.add_argument('--s26', action='store_true', help='Also check the non-template reduction and adaptive cut lemmas')
+    parser.add_argument('--s26', action='store_true', help='Check the closed interval from 6/25 and the refined reduction')
     args = parser.parse_args()
     args.upper |= args.s26
     OUT.mkdir(parents=True, exist_ok=True)
@@ -64,7 +64,10 @@ def main():
     targets = PILOT + FULL if args.upper else PILOT
     source = AUDIT.with_name('AuditUpper.lean') if args.upper else AUDIT
     if args.s26:
-        targets += ['Bellman.RightPilot.Edge', 'Bellman.RightPilot.SmallAngle']
+        print(run('large-check', sys.executable, '-E', '-X', 'utf8',
+                  'rightpilot/large/generate.py', '--all', '--check').strip())
+        targets += ['Bellman.RightPilot.Slab', 'Bellman.RightPilot.RefinedMass',
+                    'Bellman.RightPilot.RefinedSolution']
         source = AUDIT.with_name('AuditS26.lean')
     src = source.read_text(encoding='utf8')
     audit = source.relative_to(ROOT)
@@ -77,12 +80,19 @@ def main():
     facts = {'Bellman.RightPilot.Gate.' + n for n in re.findall(r'^theorem (\w+)', bounds, re.M)}
     if len(facts) != 3872 or not facts <= passed or len(counts) != 1:
         raise SystemExit('incomplete Lean audit')
+    if args.s26:
+        large = {f'Bellman.RightPilot.Large.Data.{kind}_r{i}_0'
+                 for kind in ('bounds', 'weights', 'sound') for i in range(199)}
+        if not large <= passed:
+            raise SystemExit('incomplete large-angle audit: ' + str(sorted(large - passed)[:3]))
     for name in re.findall(r'^#print axioms (\S+)', src, re.M):
         if f"'{name}' depends on axioms:" not in text and f"'{name}' does not depend on any axioms" not in text:
             raise SystemExit('missing audit: ' + name)
     result = dict(mode=mode, targets=targets, imported_Bellman_theorems=int(counts[0][0]),
                   axioms=counts[0][1], gate_arithmetic=len(facts),
                   audit_sha256=hashlib.sha256(src.encode('utf8')).hexdigest())
+    if args.s26:
+        result.update(large_rectangles=len(large)//3, masks_per_rectangle=39)
     print(json.dumps(result, indent=2))
     (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
 
