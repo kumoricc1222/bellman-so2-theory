@@ -52,7 +52,9 @@ def check_rebuild():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--upper', action='store_true', help='Include S26–S28 if the upper interval extension is installed')
+    parser.add_argument('--s26', action='store_true', help='Also check the non-template reduction and adaptive cut lemmas')
     args = parser.parse_args()
+    args.upper |= args.s26
     OUT.mkdir(parents=True, exist_ok=True)
     run('common', sys.executable, '-X', 'utf8', 'verify_common.py', '--source-only')
     if args.upper:
@@ -61,9 +63,13 @@ def main():
         print(run(name, sys.executable, '-X', 'utf8', f'rightpilot/gate/{name}.py', *extra).strip())
     targets = PILOT + FULL if args.upper else PILOT
     source = AUDIT.with_name('AuditUpper.lean') if args.upper else AUDIT
+    if args.s26:
+        targets += ['Bellman.RightPilot.Traversal', 'Bellman.RightPilot.Tied',
+                    'Bellman.RightPilot.ColumnIdentity']
+        source = AUDIT.with_name('AuditS26.lean')
     src = source.read_text(encoding='utf8')
     audit = source.relative_to(ROOT)
-    mode = 'upper' if args.upper else 'pilot'
+    mode = 's26' if args.s26 else ('upper' if args.upper else 'pilot')
     run(mode + '-build', 'lake', 'build', *targets)
     text = run(mode + '-axioms', 'lake', 'env', 'lean', '-j1', str(audit))
     counts = re.findall(r'^TOTAL\|(\d+)\|(.+)$', text, re.M)

@@ -19,6 +19,18 @@ $$
 
 這一輪只證到權重零點，尚無 $0<z<z_{\rm event}$ 的統一精確解。[後續工作與實測工時](Assessment.md) · [公開發表評估](Publication.md) · [獨立語義審閱](Review.md)
 
+## 事件點下方的條件式歸約
+
+在 $6/25\leq z\leq z_{\rm event}$，[BandCover](../Bellman/RightPilot/BandCover.lean) 證明 15 個閉區間覆蓋全段，並以 150 組有理權重消去十類非模板走訪。每個區間用兩端根隔離及單調性控制內部，再對整個區間檢查各組前綴。原始提案可用 [bands.py](bands.py) 對歷史檔案重建比對。Lean 直接核對倉庫中的有理數、遮罩和覆蓋，不依賴提案程式或浮點輸出。
+
+剩餘模板的 [Projection](../Bellman/RightPilot/Projection.lean) 把實際時間切點投影到十一個共用標記。同一頂點的所有標記一起到達。[Tied](../Bellman/RightPilot/Tied.lean) 處理法向相同時的切向排序。[solve_of_edge_weights](../Bellman/RightPilot/Traversal.lean) 給出三項仍須證明的條件。
+
+1. 對每條模板走訪找到符合支撐、時間與次序的移動邊及十五個標記。
+2. 對 $0\leq\sigma\leq 1/100$ 證明 [ValidWeights](../Bellman/RightPilot/Weights.lean)，包括零角度取等情形。
+3. 對 $1/100\leq\sigma\leq 513/1000$ 證明同一規格。角度上限由 theta_cap 證明。
+
+這些條件一旦成立，結論給出原問題中三線段路徑的可行性、精確長度和對全體可求長曲線的下界。條件式定理尚未擴大上表的精確區間。
+
 ## 全域接合與 S29
 
 斜邊固定為 1，短直角邊為 $\sqrt z$，長直角邊為 $\sqrt{1-z}$。允許任意平移及正旋轉，碰邊算逃逸。競爭者為所有連續可求長曲線，無段數限制。三角形頂點、內部及矩陣作用的對照見 [escapesAt_iff_matrix_triangle](../Bellman/SO2/S29/Solution.lean)。
@@ -41,12 +53,13 @@ $$
 lake exe cache get
 python -X utf8 rightpilot/verify.py
 python -X utf8 rightpilot/verify.py --upper
+python -X utf8 rightpilot/verify.py --s26
 ```
 
 程式檢查共用層來源、檢查歷史資料、逐項對照生成的 Lean 宣告、建置並以 [Audit.lean](Audit.lean) 核對匯入的 Bellman 定理公理依賴。接受 propext、Classical.choice、Quot.sound。保存本次[摘要](pilot.json)，重跑日誌在 `.lake/rightpilot/`。定理數包含私有宣告與數值比較，不宜當作數學進度。
 
 [上段稽核](AuditUpper.lean) 以第二個 Python 命令執行，包含試作、三個舊入口及新增結果。[重建輸入與摘要](rebuild.json) · [上段回執](upper.json) · [主要定理公理](upper-axioms.txt)。兩次稽核有重疊，數量不可相加。
 
-[S26 證書試作](gate/README.md) 另列涵蓋範圍。尚未由試作取得 $[6/25,z_{\mathrm{event}}]$ 的全域下界。整個直角族仍待完成。
+第三個 Python 命令加入 S26 歸約與實際時間切點的[公理檢查](AuditS26.lean)。[回執](s26.json) · [主要定理公理](s26-axioms.txt) · [S26 證書試作](gate/README.md)。三次稽核的涵蓋範圍重疊。
 
 歷史來源為 Bellman_SO2_Lean_Complete.zip，SHA-256 為 `8c9389edf66bd30281f7a0167f1fc607cd82784f9337f5b8c3d5ca6f6d6650f2`。共用理論以 [95aa927](https://github.com/kumoricc1222/bellman-so2-theory/commit/95aa927ee860dc05b947ec756b371069482395a6) 為基線。共用理論的驗收指令與分支實例分離。
