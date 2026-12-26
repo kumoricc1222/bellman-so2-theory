@@ -1,6 +1,25 @@
 # 直角三角形 SO(2) 精確解的形式化
 
-## 第一個可獨立查驗的結果
+## 目前已完成的精確區間
+
+[upper_solution](../Bellman/RightPilot/Upper.lean) 在 $z_{\rm event}\le z\le 1/2$ 同時給出最優值與一條最短曲線。[權重零點](../Bellman/SO2/S26/WeightEvent.lean) 由嚴格單調性唯一決定，滿足
+
+$$
+0.24055292425199 < z_{\rm event} < 0.24055292425202.
+$$
+
+| 閉區間 | 根與構造 | 已證定理 |
+|---|---|---|
+| $[z_{\rm event},1/4]$ | [唯一標量根](../Bellman/SO2/S26/Parameters.lean)，[三線段](../Bellman/SO2/S26/ZPath.lean) | exact26 |
+| $[1/4,e_{27}]$ | [根的唯一性](../Bellman/SO2/S27/RootEndpoints.lean)，[七線二弧](../Bellman/SO2/S27/Candidate.lean) | exact27 |
+| $[e_{27},e_{28}]$ | [扇區唯一根](../Bellman/SO2/S28/Branch.lean)，[五線二弧](../Bellman/SO2/S28/Geometry.lean) | exact28 |
+| $[e_{28},1/2]$ | [三次式的隔離根](../Bellman/SO2/S29/Parameters.lean)，三線段 | exact29 |
+
+界點 $e_{27}$ 是 [slotResidual 的唯一根](../Bellman/SO2/S28/SlotEvent.lean)，介於 0.3103 和 0.3104。各支定理包含兩個端點，故交界處兩個長度公式都等於同一實數值。段數按構造計，允許退化。選路函數於交界取左支，使用非計算性實數和唯一根選取，不提供可執行數值求解器或所有取等者分類。
+
+這一輪只證到權重零點，尚無 $0<z<z_{\rm event}$ 的統一精確解。[後續工作與實測工時](Assessment.md) · [公開發表評估](Publication.md) · [獨立語義審閱](Review.md)
+
+## 全域接合與 S29
 
 斜邊固定為 1，短直角邊為 $\sqrt z$，長直角邊為 $\sqrt{1-z}$。允許任意平移及正旋轉，碰邊算逃逸。競爭者為所有連續可求長曲線，無段數限制。三角形頂點、內部及矩陣作用的對照見 [escapesAt_iff_matrix_triangle](../Bellman/SO2/S29/Solution.lean)。
 
@@ -21,9 +40,12 @@ $$
 ```sh
 lake exe cache get
 python -X utf8 rightpilot/verify.py
+python -X utf8 rightpilot/verify.py --upper
 ```
 
 程式檢查共用層來源、檢查歷史資料、逐項對照生成的 Lean 宣告、建置並以 [Audit.lean](Audit.lean) 核對匯入的 Bellman 定理公理依賴。接受 propext、Classical.choice、Quot.sound。保存本次[摘要](pilot.json)，重跑日誌在 `.lake/rightpilot/`。定理數包含私有宣告與數值比較，不宜當作數學進度。
+
+[上段稽核](AuditUpper.lean) 以第二個 Python 命令執行，包含試作、三個舊入口及新增結果。[重建輸入與摘要](rebuild.json) · [上段回執](upper.json) · [主要定理公理](upper-axioms.txt)。兩次稽核有重疊，數量不可相加。
 
 [S26 證書試作](gate/README.md) 另列涵蓋範圍。尚未由試作取得 $[6/25,z_{\mathrm{event}}]$ 的全域下界。整個直角族仍待完成。
 

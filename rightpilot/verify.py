@@ -32,12 +32,31 @@ def run(label, *cmd):
     return text
 
 
+def check_rebuild():
+    record = json.loads((ROOT / 'rightpilot/rebuild.json').read_text(encoding='utf8'))
+    pending = ['Bellman.SO2.MasterTheorem', 'Bellman.SO2.S26.ToEventExact',
+               'Bellman.SO2.S26.AdaptiveEdgeGeometry']
+    sources = {}
+    while pending:
+        name = pending.pop().replace('.', '/') + '.lean'
+        if name in sources:
+            continue
+        raw = (ROOT / name).read_bytes()
+        sources[name] = hashlib.sha256(raw).hexdigest()
+        pending.extend(re.findall(r'^[ \t]*import[ \t]+(Bellman[\w.]*)', raw.decode('utf-8-sig'), re.M))
+    if len(sources) != 649 or sources != record['source_sha256']:
+        raise SystemExit('legacy import closure or digest mismatch')
+    print('PASS 649 historical module paths and integrated source digests')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--upper', action='store_true', help='Include S26–S28 if the upper interval extension is installed')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     run('common', sys.executable, '-X', 'utf8', 'verify_common.py', '--source-only')
+    if args.upper:
+        check_rebuild()
     for name, extra in [('check', []), ('generate', ['--check'])]:
         print(run(name, sys.executable, '-X', 'utf8', f'rightpilot/gate/{name}.py', *extra).strip())
     targets = PILOT + FULL if args.upper else PILOT
