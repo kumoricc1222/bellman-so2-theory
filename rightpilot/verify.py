@@ -69,7 +69,9 @@ def main():
         print(run('coefficient-check', sys.executable, '-E', '-X', 'utf8',
                   'rightpilot/RefinedCoefficientsGenerate.py', '--check').strip())
         targets += ['Bellman.RightPilot.RefinedFull', 'Bellman.RightPilot.Arc25.Corner',
-                    'Bellman.RightPilot.Arc25.MeshLimit', 'Bellman.RightPilot.Arc25.Phase']
+                    'Bellman.RightPilot.Arc25.MeshLimit', 'Bellman.RightPilot.Arc25.Phase',
+                    'Bellman.RightPilot.Arc25.OrderWitness', 'Bellman.RightPilot.Arc25.RankedCircle',
+                    'Bellman.RightPilot.Arc25.PhysicalBlock']
         source = AUDIT.with_name('AuditS26.lean')
     src = source.read_text(encoding='utf8')
     audit = source.relative_to(ROOT)
@@ -108,6 +110,12 @@ def main():
         required.update(f'Arc25.Atlas.{kind}{i}' for kind in ('rises', 'slope') for i in range(13))
         required.update({'Arc25.Atlas.unique_onset', 'Arc25.Atlas.leg3_sign',
                          'Arc25.Atlas.arc_from_onset', 'Arc25.Atlas.shared_crossing'})
+        required.update({'Arc25.allowedPairs_counts', 'Arc25.Order.prefix_mask',
+                         'Arc25.Order.historical_mask_witness', 'Arc25.Gap.shared_chord',
+                         'Arc25.Gap.before_enclosed', 'Arc25.Gap.block_lower',
+                         'Arc25.cyclic_rank_cut', 'Arc25.Gap.chronology_cut',
+                         'Arc25.Gap.atomic_bounds_of_support', 'Arc25.Gap.score_of_support',
+                         'Arc25.Gap.ranked_circle', 'Arc25.Gap.physical_block_lower'})
         missing = {'Bellman.RightPilot.' + n for n in required} - passed
         if missing:
             raise SystemExit('missing refined declarations: ' + str(sorted(missing)[:5]))
@@ -121,7 +129,7 @@ def main():
         result.update(large_rectangles=len(large)//3, masks_per_rectangle=39,
                       refined_rectangles=len(refined), refined_fixed_groups=12,
                       arc25_geometry_boxes=141, arc25_root_boxes=141, arc25_seams=140,
-                      arc25_initial_secant_boxes=13)
+                      arc25_initial_secant_boxes=13, arc25_order_masks=57, arc25_cut_pairs=102)
     print(json.dumps(result, indent=2))
     (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
 

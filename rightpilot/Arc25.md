@@ -56,9 +56,25 @@ $$
 
 [Corner](../Bellman/RightPilot/Arc25/Corner.lean) 用左右割線證明 $\min(L_A,L_Z)$ 在等長點不可微。若最優值在此點等於這個共同長度，則最優值函數也不可微。後一命題保留該點取等的假設。
 
+## 圓弧組的有限鏈下界
+
+以下結果適用於 $0.237\le z\le0.238$。設 $m$ 為物理平面中所有方向支撐代價的下界。對滿足指定走訪條件的有限鏈，[physical_block_lower](../Bellman/RightPilot/Arc25/PhysicalBlock.lean) 給出
+
+$$
+\left(\lambda+\nu+\frac{r-s}{a}\right)m\ \le\ \sum_{j=0}^{N-1}\|p_{j+1}-p_j\|.
+$$
+
+其中 $p_j=\operatorname{physical}(z,x_j)$。所需條件是每一層網格都能選取索引在 $0$ 至 $N$ 的支撐點，且每個時刻已完成的來源符合下述區塊條件。不同層可以使用不同索引。支撐最大值允許並列。
+
+- [SupportWitness](../Bellman/RightPilot/Arc25/SupportWitness.lean) 將物理支撐界換成規範座標下的 $m/(ab)$。[Atoms](../Bellman/RightPilot/Arc25/Atoms.lean) 把共同支撐邊的正實作用力分給 T、F，對兩個端點投影取較小值仍可控制總功。
+- [WindowForces](../Bellman/RightPilot/Arc25/WindowForces.lean) 用每胞弦長作權重，三個移動源的前綴和恰為對應輪廓的端點差。取 $\gamma=7/100$ 作公共節點。固定源在 `TAdpoWBvqJkMertCUysHhF` 的第 1、9、10、14、17、22 個標記，三對移動窗在第 1、2、6、7、15、16 個標記之後。[Trace](../Bellman/RightPilot/Arc25/Trace.lean) 和 [CyclicPrefix](../Bellman/RightPilot/Arc25/CyclicPrefix.lean) 逐項消去中間端點，控制任意網格精度的累積力。
+- [GapMasks](../Bellman/RightPilot/Arc25/GapMasks.lean) 核對 57 個非平凡遮罩及 102 對切口，其中 45 對至少有一端在起點或終點。對 $0\le i\le j\le22$，接受條件恰為 $i=0$、$j=22$、$i=j$、$1\le i\le j\le6$ 或 $15\le i\le j\le21$。[Chords](../Bellman/RightPilot/Arc25/Chords.lean) 證每對切口的弦長至多 1。同一空隙內可有兩個不同切點，證明使用直徑界。
+- [OrderMasks](../Bellman/RightPilot/Arc25/OrderMasks.lean) 的有限狀態轉移檢查循環相鄰性、19 標記的先後條件、允許的較大遮罩集，並記錄有無離開第一組。成功走訪的非平凡前綴都在上述 57 個遮罩中。[OrderWitness](../Bellman/RightPilot/Arc25/OrderWitness.lean) 為每個遮罩給出成功走訪的見證。這兩個方向均由 Lean 核對。
+- [CyclicTime](../Bellman/RightPilot/Arc25/CyclicTime.lean) 證明對循環端點刪除的弱時間序，每個時刻的已訪點形成一段排名區間或其補集。[Chronology](../Bellman/RightPilot/Arc25/Chronology.lean) 讓固定標記和移動源共用這對切口。[MarkedBlocks](../Bellman/RightPilot/Arc25/MarkedBlocks.lean) 將具有合格遮罩的排名切口轉成來源區塊。[MeshLimit](../Bellman/RightPilot/Arc25/MeshLimit.lean) 取網格極限。
+
 ## 共同下界的未閉義務
 
-[MeshLower](../Bellman/RightPilot/Arc25/MeshLower.lean) 與 [MeshLimit](../Bellman/RightPilot/Arc25/MeshLimit.lean) 接受弱序訪問、逐胞平衡、支撐功及趨零的前綴誤差，推出固定鏈的極限長度界。實際走訪還需對應到這些假設。特別是兩個累積力都在單位盤內，僅能單獨控制它們與原點的距離。非零切口之間的弦長、選邊與次序、其他有限組、移動模板及任意可求長曲線的下界仍須另證。更小參數還需處理 S24 接合與後續各分支。尚未證明 $z_0$ 至 $0.237$ 的整段嚴格長度比較。
+仍須把幾何走訪完整分派到各組，處理其他有限組和移動模板，再把共同下界傳到任意可求長曲線。更小參數還需處理 S24 接合與後續各分支。尚未證明 $z_0$ 至 $0.237$ 的整段嚴格長度比較。
 
 ## 來源重建
 
@@ -69,3 +85,5 @@ python -X utf8 rightpilot/arc25.py /path/to/arc_branch_resume_certificate_2026-1
 ```
 
 原始 JSON 的 SHA-256 為 `655b9da995018129f6f3962d3983de6f591821f6d0fab11a6b935c650c114228`。歷史證書的收縮結果和狀態文字未被當作公理。
+
+若另有歷史研究目錄，執行 `python -B rightpilot/arc25_masks.py --history /path/to/research` 可比對四個來源檔的 SHA-256，重建 1,024 個母序和 8,192 個細序，按歷史規則分成 6,144 與 2,048 序，核對後一組的 57 個遮罩。一般 Lean 核驗不需要這些外部檔案。

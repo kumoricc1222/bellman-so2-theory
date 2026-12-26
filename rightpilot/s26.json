@@ -9,12 +9,15 @@
     "Bellman.RightPilot.RefinedFull",
     "Bellman.RightPilot.Arc25.Corner",
     "Bellman.RightPilot.Arc25.MeshLimit",
-    "Bellman.RightPilot.Arc25.Phase"
+    "Bellman.RightPilot.Arc25.Phase",
+    "Bellman.RightPilot.Arc25.OrderWitness",
+    "Bellman.RightPilot.Arc25.RankedCircle",
+    "Bellman.RightPilot.Arc25.PhysicalBlock"
   ],
-  "imported_Bellman_theorems": 50212,
+  "imported_Bellman_theorems": 50482,
   "axioms": "#[propext, Quot.sound, Classical.choice]",
   "gate_arithmetic": 3872,
-  "audit_sha256": "174e2a5de5b79ffe1cc4332bd378ee160b4ebe76d11e91d33dc058bd90124b1d",
+  "audit_sha256": "35c94aab5581a21fd5b56acccd89b13e3d34525dbabcd1e84cc675bc06948c63",
   "large_rectangles": 199,
   "masks_per_rectangle": 39,
   "refined_rectangles": 212,
@@ -22,5 +25,7 @@
   "arc25_geometry_boxes": 141,
   "arc25_root_boxes": 141,
   "arc25_seams": 140,
-  "arc25_initial_secant_boxes": 13
+  "arc25_initial_secant_boxes": 13,
+  "arc25_order_masks": 57,
+  "arc25_cut_pairs": 102
 }

@@ -2,6 +2,9 @@ import Bellman.RightPilot.RefinedFull
 import Bellman.RightPilot.Arc25.Corner
 import Bellman.RightPilot.Arc25.Phase
 import Bellman.RightPilot.Arc25.MeshLimit
+import Bellman.RightPilot.Arc25.OrderWitness
+import Bellman.RightPilot.Arc25.RankedCircle
+import Bellman.RightPilot.Arc25.PhysicalBlock
 import Bellman.RightPilot.ColumnIdentity
 import Bellman.RightPilot.Upper
 import Bellman.RightPilot.Adaptive
@@ -144,6 +147,35 @@ open Lean Elab Command
 #print axioms Bellman.RightPilot.Arc25.Atlas.arc_from_onset
 #print axioms Bellman.RightPilot.Arc25.Atlas.arc_to_crossing
 #print axioms Bellman.RightPilot.Arc25.Atlas.value_le_arc
+#print axioms Bellman.RightPilot.Arc25.historicalMasks_count
+#print axioms Bellman.RightPilot.Arc25.allowedPairs_counts
+#print axioms Bellman.RightPilot.Arc25.allowedPair_iff
+#print axioms Bellman.RightPilot.Arc25.Order.prefix_mask
+#print axioms Bellman.RightPilot.Arc25.Order.historical_mask_witness
+#print axioms Bellman.RightPilot.Arc25.Gap.shared_chord
+#print axioms Bellman.RightPilot.Arc25.Gap.shared_cut
+#print axioms Bellman.RightPilot.Arc25.selected_cumulative
+#print axioms Bellman.RightPilot.Arc25.selected_atoms
+#print axioms Bellman.RightPilot.Arc25.Gap.atoms_balance
+#print axioms Bellman.RightPilot.Arc25.Gap.atoms_work
+#print axioms Bellman.RightPilot.Arc25.windowForce_score
+#print axioms Bellman.RightPilot.Arc25.selected_windowForce_prefix
+#print axioms Bellman.RightPilot.Arc25.Gap.chain_lower
+#print axioms Bellman.RightPilot.Arc25.cutPrefix_nested
+#print axioms Bellman.RightPilot.Arc25.cutPrefix_nested_compl
+#print axioms Bellman.RightPilot.Arc25.Gap.sum_before
+#print axioms Bellman.RightPilot.Arc25.Gap.trace_eval
+#print axioms Bellman.RightPilot.Arc25.Gap.before_enclosed
+#print axioms Bellman.RightPilot.Arc25.Gap.block_lower
+#print axioms Bellman.RightPilot.Arc25.cyclic_time_strip
+#print axioms Bellman.RightPilot.Arc25.cyclic_rank_cut
+#print axioms Bellman.RightPilot.Arc25.Gap.rank_before_iff
+#print axioms Bellman.RightPilot.Arc25.Gap.blockAt_of_rank
+#print axioms Bellman.RightPilot.Arc25.Gap.chronology_cut
+#print axioms Bellman.RightPilot.Arc25.Gap.atomic_bounds_of_support
+#print axioms Bellman.RightPilot.Arc25.Gap.score_of_support
+#print axioms Bellman.RightPilot.Arc25.Gap.ranked_circle
+#print axioms Bellman.RightPilot.Arc25.Gap.physical_block_lower
 
 set_option maxHeartbeats 0 in
 run_cmd do
