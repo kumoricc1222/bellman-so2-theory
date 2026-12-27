@@ -80,7 +80,12 @@ def main():
                               ('continuation-sweep', 'continue25_large/generate.py')]:
             print(run('arc25-' + label, sys.executable, '-B', '-E', '-X', 'utf8',
                       'rightpilot/' + script, '--check').strip())
-        targets += ['Bellman.RightPilot.Arc24.Bracket', 'Bellman.RightPilot.Arc24.Controls',
+        targets += ['Bellman.RightPilot.Arc24.Gates',
+                    'Bellman.RightPilot.Arc24.PrefixEvent',
+                    'Bellman.RightPilot.Arc24.NormalDisk',
+                    'Bellman.RightPilot.Arc24.OtherDisk',
+                    'Bellman.RightPilot.Arc24.SplitPairing',
+                    'Bellman.RightPilot.Arc24.Bracket', 'Bellman.RightPilot.Arc24.Controls',
                     'Bellman.RightPilot.Continue25.ExactContact',
                     'Bellman.RightPilot.Arc25.ExactShared', 'Bellman.RightPilot.Arc25.WideProjection',
                     'Bellman.RightPilot.RefinedFull', 'Bellman.RightPilot.Arc25.Corner',
@@ -165,6 +170,32 @@ def main():
             'fixed_covered', 'sweep_covered', 'price_bounds', 'finite_gates', 'exact_arc'))
         required.update({'solution_from_contact', 'solution_from_1707_8000'})
         required.update('Arc24.' + n for n in (
+            'MassCap.term_eval', 'MassCap.term_upper', 'MassCap.left_checked',
+            'MassCap.right_checked', 'MassCap.joint_check', 'MassCap.joint_bound',
+            'MassCap.price', 'Joined.prices', 'Joined.moving',
+            'Joined.solves_of_direct',
+            'Left.checked', 'Left.unique', 'Left.at_junction',
+            'Left.length_pos', 'Left.original_unique', 'Left.cover',
+            'Left.other_positive', 'Joined.continuous', 'Joined.forces',
+            'Joined.original_unique', 'Joined.original_sign', 'Joined.arc_order',
+            'Frame.jumps', 'Band.front_positive', 'Segments.cover',
+            'Segments.tail_positive', 'actual_tangents', 'Joined.other_positive',
+            'Joined.straight_lengths', 'path_length', 'path_variation',
+            'pairing', 'signed_sum', 'Joined.lengths_spec',
+            'Joined.normalized_length', 'Joined.candidate_length', 'Joined.candidate_real_length',
+            'Joined.candidate_rectifiable', 'Joined.at_threshold_points', 'Joined.length_at_threshold',
+            'contacts24_of_contacts', 'escapes_of_cover', 'all_angles',
+            'escapes', 'Joined.contacts_geometry', 'Joined.escape_of_margins',
+            'Coordinates.values', 'Score.term_eval', 'Centered.bound_sound',
+            'Angular.cover', 'Angular.good_sound', 'Angular.sound',
+            'Angular.checked', 'Angular.margins', 'Joined.candidate_escapes',
+            'Joined.upper', 'Joined.solves_at_threshold', 'NormalDisk.joined_bound',
+            'OtherDisk.joined_x', 'OtherDisk.unit_u', 'Prefix.term_eval',
+            'Prefix.gap_le_iff', 'Prefix.force_eq', 'Prefix.strict_decrease',
+            'PrefixPoints.left_sign', 'PrefixPoints.right_sign', 'Prefix.G_continuous',
+            'Prefix.event_exists', 'Prefix.event_spec', 'Prefix.event_lt_contact',
+            'Prefix.disk_iff', 'Prefix.unit_iff', 'SplitPairing.pairing',
+            'SplitPairing.length_difference', 'SplitPairing.equal_length_of_zero', 'SplitPairing.equal_length_of_unit',
             'Band.localized', 'Band.left_sign', 'Band.right_sign', 'Band.threshold_bounds',
             'Band.unit_directions', 'contacts_iff', 'Band.original_unique', 'Band.original_sign',
             'Equations.system_zero_iff', 'Equations.residual_eval', 'Box.unique',
@@ -199,7 +230,7 @@ def main():
     if args.s26:
         named = re.findall(r'^    ``(Bellman[.\w]+),?$', src, re.M)
         seen = re.findall(r'^NAMED\|(.+)$', text, re.M)
-        if len(named) < 260 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
+        if len(named) < 336 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
             raise SystemExit('incomplete named dependency audit')
         if args.detail:
             detail = OUT / 'AuditDetail.lean'
@@ -227,7 +258,12 @@ def main():
                       continuation_fixed_windows=sum(fixed_counts), continuation_prices=40+1,
                       continuation_secant_boxes=55, continuation_sweep_rectangles=90,
                       terminal_contact_bracket=['2130149/10000000', '21301505/100000000'],
-                      arc24_force_interval=['21/100', '1707/8000'],
+                      arc24_force_interval=['207/1000', '1707/8000'],
+                      arc24_geometric_interval=['207/1000', 'Continue25.Contact.threshold'],
+                      arc24_fixed_and_moving_interval=['21/100', 'Continue25.Contact.threshold'],
+                      arc24_remaining_direct_groups=[8, 9, 10, 11],
+                      arc24_root_subcells=12, arc24_angular_tests_per_cell=12,
+                      arc24_prefix_event_bracket=['207269/1000000', '207270/1000000'],
                       arc24_zero_length_event='Continue25.Contact.threshold',
                       solution_interval=['Continue25.Contact.threshold', '1/2'])
     print(json.dumps(result, indent=2))

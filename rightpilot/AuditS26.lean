@@ -1,3 +1,8 @@
+import Bellman.RightPilot.Arc24.Gates
+import Bellman.RightPilot.Arc24.PrefixEvent
+import Bellman.RightPilot.Arc24.NormalDisk
+import Bellman.RightPilot.Arc24.OtherDisk
+import Bellman.RightPilot.Arc24.SplitPairing
 import Bellman.RightPilot.Arc24.Bracket
 import Bellman.RightPilot.Arc24.Controls
 import Bellman.RightPilot.Continue25.ExactContact
@@ -22,6 +27,17 @@ open Lean Elab Command
 -- Use the same Lean collector with a shared visited set for the whole
 -- named list. The all-module check below starts again from empty state.
 #print axioms Bellman.RightPilot.solution_from_contact
+#print axioms Bellman.RightPilot.Arc24.Joined.solves_of_direct
+#print axioms Bellman.RightPilot.Arc24.MassCap.price
+#print axioms Bellman.RightPilot.Arc24.Joined.upper
+#print axioms Bellman.RightPilot.Arc24.Joined.solves_at_threshold
+#print axioms Bellman.RightPilot.Arc24.Joined.candidate_escapes
+#print axioms Bellman.RightPilot.Arc24.Joined.candidate_length
+#print axioms Bellman.RightPilot.Arc24.Prefix.event_spec
+#print axioms Bellman.RightPilot.Arc24.Prefix.disk_iff
+#print axioms Bellman.RightPilot.Arc24.OtherDisk.joined_x
+#print axioms Bellman.RightPilot.Arc24.NormalDisk.joined_bound
+#print axioms Bellman.RightPilot.Arc24.SplitPairing.pairing
 #print axioms Bellman.RightPilot.Arc24.Band.threshold_bounds
 #print axioms Bellman.RightPilot.Arc24.Band.original_sign
 #print axioms Bellman.RightPilot.Arc24.Band.pair_iff
@@ -43,6 +59,82 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let names : Array Name := #[
+    ``Bellman.RightPilot.Arc24.MassCap.term_eval,
+    ``Bellman.RightPilot.Arc24.MassCap.term_upper,
+    ``Bellman.RightPilot.Arc24.MassCap.left_checked,
+    ``Bellman.RightPilot.Arc24.MassCap.right_checked,
+    ``Bellman.RightPilot.Arc24.MassCap.joint_check,
+    ``Bellman.RightPilot.Arc24.MassCap.joint_bound,
+    ``Bellman.RightPilot.Arc24.MassCap.price,
+    ``Bellman.RightPilot.Arc24.Joined.prices,
+    ``Bellman.RightPilot.Arc24.Joined.moving,
+    ``Bellman.RightPilot.Arc24.Joined.solves_of_direct,
+    ``Bellman.RightPilot.Arc24.Left.checked,
+    ``Bellman.RightPilot.Arc24.Left.unique,
+    ``Bellman.RightPilot.Arc24.Left.at_junction,
+    ``Bellman.RightPilot.Arc24.Left.length_pos,
+    ``Bellman.RightPilot.Arc24.Left.original_unique,
+    ``Bellman.RightPilot.Arc24.Left.cover,
+    ``Bellman.RightPilot.Arc24.Left.other_positive,
+    ``Bellman.RightPilot.Arc24.Joined.continuous,
+    ``Bellman.RightPilot.Arc24.Joined.forces,
+    ``Bellman.RightPilot.Arc24.Joined.original_unique,
+    ``Bellman.RightPilot.Arc24.Joined.original_sign,
+    ``Bellman.RightPilot.Arc24.Joined.arc_order,
+    ``Bellman.RightPilot.Arc24.Frame.jumps,
+    ``Bellman.RightPilot.Arc24.Band.front_positive,
+    ``Bellman.RightPilot.Arc24.Segments.cover,
+    ``Bellman.RightPilot.Arc24.Segments.tail_positive,
+    ``Bellman.RightPilot.Arc24.actual_tangents,
+    ``Bellman.RightPilot.Arc24.Joined.other_positive,
+    ``Bellman.RightPilot.Arc24.Joined.straight_lengths,
+    ``Bellman.RightPilot.Arc24.path_length,
+    ``Bellman.RightPilot.Arc24.path_variation,
+    ``Bellman.RightPilot.Arc24.pairing,
+    ``Bellman.RightPilot.Arc24.signed_sum,
+    ``Bellman.RightPilot.Arc24.Joined.lengths_spec,
+    ``Bellman.RightPilot.Arc24.Joined.normalized_length,
+    ``Bellman.RightPilot.Arc24.Joined.candidate_length,
+    ``Bellman.RightPilot.Arc24.Joined.candidate_real_length,
+    ``Bellman.RightPilot.Arc24.Joined.candidate_rectifiable,
+    ``Bellman.RightPilot.Arc24.Joined.at_threshold_points,
+    ``Bellman.RightPilot.Arc24.Joined.length_at_threshold,
+    ``Bellman.RightPilot.Arc24.contacts24_of_contacts,
+    ``Bellman.RightPilot.Arc24.escapes_of_cover,
+    ``Bellman.RightPilot.Arc24.all_angles,
+    ``Bellman.RightPilot.Arc24.escapes,
+    ``Bellman.RightPilot.Arc24.Joined.contacts_geometry,
+    ``Bellman.RightPilot.Arc24.Joined.escape_of_margins,
+    ``Bellman.RightPilot.Arc24.Coordinates.values,
+    ``Bellman.RightPilot.Arc24.Score.term_eval,
+    ``Bellman.RightPilot.Arc24.Centered.bound_sound,
+    ``Bellman.RightPilot.Arc24.Angular.cover,
+    ``Bellman.RightPilot.Arc24.Angular.good_sound,
+    ``Bellman.RightPilot.Arc24.Angular.sound,
+    ``Bellman.RightPilot.Arc24.Angular.checked,
+    ``Bellman.RightPilot.Arc24.Angular.margins,
+    ``Bellman.RightPilot.Arc24.Joined.candidate_escapes,
+    ``Bellman.RightPilot.Arc24.Joined.upper,
+    ``Bellman.RightPilot.Arc24.Joined.solves_at_threshold,
+    ``Bellman.RightPilot.Arc24.NormalDisk.joined_bound,
+    ``Bellman.RightPilot.Arc24.OtherDisk.joined_x,
+    ``Bellman.RightPilot.Arc24.OtherDisk.unit_u,
+    ``Bellman.RightPilot.Arc24.Prefix.term_eval,
+    ``Bellman.RightPilot.Arc24.Prefix.gap_le_iff,
+    ``Bellman.RightPilot.Arc24.Prefix.force_eq,
+    ``Bellman.RightPilot.Arc24.Prefix.strict_decrease,
+    ``Bellman.RightPilot.Arc24.PrefixPoints.left_sign,
+    ``Bellman.RightPilot.Arc24.PrefixPoints.right_sign,
+    ``Bellman.RightPilot.Arc24.Prefix.G_continuous,
+    ``Bellman.RightPilot.Arc24.Prefix.event_exists,
+    ``Bellman.RightPilot.Arc24.Prefix.event_spec,
+    ``Bellman.RightPilot.Arc24.Prefix.event_lt_contact,
+    ``Bellman.RightPilot.Arc24.Prefix.disk_iff,
+    ``Bellman.RightPilot.Arc24.Prefix.unit_iff,
+    ``Bellman.RightPilot.Arc24.SplitPairing.pairing,
+    ``Bellman.RightPilot.Arc24.SplitPairing.length_difference,
+    ``Bellman.RightPilot.Arc24.SplitPairing.equal_length_of_zero,
+    ``Bellman.RightPilot.Arc24.SplitPairing.equal_length_of_unit,
     ``Bellman.RightPilot.Arc24.Band.localized,
     ``Bellman.RightPilot.Arc24.Band.left_sign,
     ``Bellman.RightPilot.Arc24.Band.right_sign,

@@ -1,99 +1,133 @@
-# S24 的選根和新增線段的消失條件
+# S24 的選根、候選路徑與事件
 
-本頁使用斜邊為一、固定手性的 SO(2) 模型。最優解定理仍為
-[solution_from_contact](../Bellman/RightPilot/Continue25/ExactContact.lean)，範圍是 $c\le z\le 1/2$。
-以下結論識別 S24 的力方程、線性接觸解和退化事件。$z<c$ 的全域最優性仍待證明。
+本頁採斜邊為 1 的固定手性 SO(2) 模型。令 $a=\sqrt{1-z}$、$b=\sqrt z$、$t=b/a$，實際尺度為 $R=ab$。角度以弧度計。以下在 $[0.207,c]$ 給出可行路徑及最優值上界，並在接合點 $c$ 證明最優。區間內其他參數的全域最優下界仍待證。
 
-## 一個盒子上的唯一連續根
+## 接合選根
 
-令 $I=[21/100,1707/8000]$，角度用弧度。令 $a=\sqrt{1-z}$，$b=\sqrt z$，
-$t=b/a$，$u_\delta=(\cos\delta,-\sin\delta)$，$J(x,y)=(-y,x)$。
-令 $H=\sqrt{1-z\cos^2 r}$，$\sin s=bH-ab\cos r$，$\cos s=aH+z\cos r$。
-角度 $s$ 使用 S25 的 $s\in[0,r]$ 選擇。取
+令 $u_\delta=(\cos\delta,-\sin\delta)$、$J(x,y)=(-y,x)$，
+$U=(-\cos\chi,-\sin\chi)$，$s=\operatorname{endAngle}(z,r)\in[0,r]$。
+其中 $H=\sqrt{1-z\cos^2r}$、$\sin s=bH-ab\cos r$、$\cos s=aH+z\cos r$。
+力方程為 $\|W\|=\|V\|=1$，其中
 
 $$
-U=(-\cos\chi,-\sin\chi),\quad W=U+(I_2+tJ)(u_r-u_s),\quad
-V=u_r-\lambda(z,ab)-\nu(a,b),
+W=U+(I+tJ)(u_r-u_s),\qquad
+V=u_r-\lambda(z,ab)-\nu(a,b).
 $$
 
-其中 $\nu=\sin\chi/b$，$\lambda=\cos s-t(\sin r-\sin s)+\cos\chi-a\nu$。
-對每個 $z\in I$，兩個殘差 $\|W\|^2-1,\|V\|^2-1$ 在
+$\nu=\sin\chi/b$，$\lambda=\cos s-t(\sin r-\sin s)+\cos\chi-a\nu$。
+[Left](../Bellman/RightPilot/Arc24/Left/Root.lean) 與
+[Band](../Bellman/RightPilot/Arc24/Band.lean) 分別在
+$[0.207,0.21]$、$[0.21,1707/8000]$ 的母盒選根。
+左母盒的 $(\chi,r)$ 範圍為
+$[0.289758296,0.302742874]\times[0.164614236,0.171278296]$，
+右母盒為 $[0.296,0.3145]\times[0.158,0.168]$。
+[Joined](../Bellman/RightPilot/Arc24/Joined.lean) 用共同端點的小盒與母盒唯一性接合兩根支，得到閉區間上的連續選根。唯一性限於各指定盒。
+
+[Checker](../Bellman/RightPilot/Arc24/Checker.lean) 以 $10^{-14}$ 格距向外核算座標割線、參數割線與中心殘差。第三式 $e=0$ 的區間為單點零。驗收要求預條件矩陣可逆、半徑非負、各行收縮界至多 $9/10$，並滿足自映射不等式。[Controls](../Bellman/RightPilot/Arc24/Controls.lean) 檢查錯誤輸入遭拒。
+
+[Contact](../Bellman/RightPilot/Arc24/Contact.lean)、[ContactBounds](../Bellman/RightPilot/Arc24/ContactBounds.lean) 與 [Junction](../Bellman/RightPilot/Arc24/Junction.lean) 核對 S25 末端力接觸點 $c$ 的入射角及起弧角。兩條根支在這裡選取相同的方向。
+
+## 長度與實際路徑
+
+寫 $P=vU$、$Q=P+hW$、$B=Q+\ell V$，並由接觸方程得到 $C=C_0+vC_1$、$D=(0,d_0+vd_1)$。[Linear](../Bellman/RightPilot/Arc24/Linear.lean)、
+[Atomic](../Bellman/RightPilot/Arc24/Atomic.lean) 和 [Physical](../Bellman/RightPilot/Arc24/Physical.lean) 核對線性消去與原始接觸式的雙向關係。令 $n=-Ju_r$、$\rho=1/a$。以 $Q=Z_0+\ell Z_1$ 消去後，$hD_{\rm den}=N$，其中
 
 $$
-(\chi,r)\in[0.296,0.3145]\times[0.158,0.168]
+D_{\rm den}=[U,W](Z_1+V)\cdot n-[Z_1,W]C_1\cdot n,
+$$
+$$
+N=[U,Z_0]V\cdot n+[U,Z_1](\rho+C_0\cdot n)+[Z_0,Z_1](C_1-U)\cdot n.
 $$
 
-有且僅有一組共同零點。[Branch](../Bellman/RightPilot/Arc24/Branch.lean) 的
-`Band.pair_iff` 直接給出雙向命題，`Band.continuous` 給出選根的連續性。唯一性限於上列角度盒。
+$[x,y]$ 為二維行列式。[Secants](../Bellman/RightPilot/Arc24/Secants.lean) 和
+[Signs](../Bellman/RightPilot/Arc24/Signs.lean) 對右母盒核驗分母正及分子嚴格遞減；左側見
+[Left/Signs](../Bellman/RightPilot/Arc24/Left/Signs.lean)。
+[PointChecks](../Bellman/RightPilot/Arc24/PointChecks.lean) 的兩個小盒給出右側精確夾界
+$0.2130149<c<0.21301505$，寬 $1.5\times10^{-7}$。
+$h>0\iff z<c$、$h=0\iff z=c$、$h<0\iff z>c$。
+負長度延拓不作為實際路徑。左段 [Left/Original](../Bellman/RightPilot/Arc24/Left/Original.lean) 保證原始解的 $h>0$。
 
-[Band](../Bellman/RightPilot/Arc24/Band.lean) 只保存整數格端點及有理預條件矩陣。
-[Checker](../Bellman/RightPilot/Arc24/Checker.lean) 用格距 $10^{-14}$ 的向外區間核算座標割線、參數割線和中心殘差。
-加上的第三式為 $e=0$，其區間只有零。驗收同時要求預條件矩陣可逆、非負半徑、每一行的收縮界至多 $9/10$，以及每個座標滿足自映射不等式。
-[Controls](../Bellman/RightPilot/Arc24/Controls.lean) 驗證奇異矩陣、漏掉第三式及顛倒端點均會遭拒。
-
-## 力的臨界點和線段消失是同一事件
-
-[Continue25](Continue25.md) 的 $c\in(213/1000,1707/8000)$ 由末端力的模等於一選定。
-在 $c$ 令 $(p,q,r)$ 為 S25 已選定的根。[Contact](../Bellman/RightPilot/Arc24/Contact.lean)
-核實 $\chi=\arccos(-p/\sqrt{p^2+q^2})$ 和 $r$ 解 S24 方程。
-[ContactBounds](../Bellman/RightPilot/Arc24/ContactBounds.lean) 核實
-$\chi\in[0.30,0.313]$，$r\in[0.1591,0.1627]$。
-由盒內唯一性，[Junction](../Bellman/RightPilot/Arc24/Junction.lean) 識別出同一根。
-
-寫 $P=vU$，$Q=P+hW$，$B=Q+\ell V$，$\rho=1/a$，$n=-Ju_r$。
-兩個原子接觸方程給 $Q=Z_0+\ell Z_1$，末端切線的消去給 $C=C_0+vC_1$。
-精確座標見 [Atomic](../Bellman/RightPilot/Arc24/Atomic.lean) 和
-[Center](../Bellman/RightPilot/Arc24/Center.lean)。對起端切線 $(B-C)\cdot n=\rho$，
-[Linear](../Bellman/RightPilot/Arc24/Linear.lean) 證得 $hD=N$，其中 $[x,y]$ 表示二維行列式，
+在兩個根之間取力方程的割線行 $A,B'$ 和分子 $N$ 的割線行 $G_N$。欄序為 $z,\chi,r$。兩個殘差的差均為零，故
 
 $$
-D=[U,W]\,(Z_1+V)\cdot n-[Z_1,W]C_1\cdot n,
+(A\times B')_z\,\Delta N=((A\times B')\cdot G_N)\,\Delta z.
 $$
 
-$$
-N=[U,Z_0] V\cdot n+[U,Z_1]\,(\rho+C_0\cdot n)+[Z_0,Z_1]\,(C_1-U)\cdot n.
-$$
+兩個係數分別嚴格為正及嚴格為負。這只需要 $N$ 的單調性。[JoinedContact](../Bellman/RightPilot/Arc24/JoinedContact.lean) 給出原四元組 $((v,h,\ell),d)$ 的唯一性和 $h$ 符號的三個等價式。
 
-[Secants](../Bellman/RightPilot/Arc24/Secants.lean) 同時取兩個力方程和 $N$ 的三元割線。
-令 $A,B'$ 為前兩行，$G$ 為第三行，欄序為 $z,\chi,r$。
-在兩個根之間，前兩個殘差的差均為零，因此
-
-$$
-(A\times B')_z\,\Delta N=((A\times B')\cdot G)\,\Delta z.
-$$
-
-[Signs](../Bellman/RightPilot/Arc24/Signs.lean) 在整個盒子上證明左係數嚴格為正、右係數嚴格為負，並核實 $D>0$ 和 $[U,W]>0$。
-由此得到 $N$ 在根支上嚴格遞減。此處不需要 $h$ 的導數界。
-
-[Configuration](../Bellman/RightPilot/Arc24/Configuration.lean) 將 S25 的實際點代回 S24 的線性系統，得到 $v,\ell>0$、$h=0$。
-[Event](../Bellman/RightPilot/Arc24/Event.lean) 證明每個 $z\in I$ 有唯一的三元有向長度解，且
+在 $[0.207,c]$，[Candidate](../Bellman/RightPilot/Arc24/Candidate.lean) 和
+[Path](../Bellman/RightPilot/Arc24/Path.lean) 組成五段直線
+$0P,PQ,QB,B\to\operatorname{arc}(r),\operatorname{arc}(s)\to D$，
+以及以 $C$ 為中心、半徑 $\rho$ 的弧。物理半徑為 $R\rho$，總長為 $R\,\mathrm{len}$，其中
 
 $$
-h>0\iff z<c,\qquad h=0\iff z=c,\qquad h<0\iff c<z.
+\mathrm{len}=\|P\|+\|Q-P\|+\|B-Q\|+
+\|\operatorname{arc}(r)-B\|+\rho(r-s)+\|D-\operatorname{arc}(s)\|.
 $$
 
-[Unit](../Bellman/RightPilot/Arc24/Unit.lean) 證明三個方向均為單位向量。[Physical](../Bellman/RightPilot/Arc24/Physical.lean) 將原始四個接觸方程與消去後的系統及末端座標作雙向核對。[Original](../Bellman/RightPilot/Arc24/Original.lean) 的 `original_unique` 和 `original_sign` 直接對原始四元組 $((v,h,\ell),d)$ 給出唯一性與上述三個等價式。
-
-整個推導沒有把 $z>c$ 的負長度延拓視為實際路徑。仍須檢查活動側的其餘段長、弧與全方向支撐，證明長度及任意可求長競爭者的匹配下界，並延向 $21/100$ 以下的事件。單憑上述消失條件不能判定最優解的型態必定在 $c$ 改變。
-
-## 更窄的精確夾界
-
-[PointChecks](../Bellman/RightPilot/Arc24/PointChecks.lean) 在兩個有理參數各自驗證一個小盒。每個小盒有自己的存在性證明，並由母盒的唯一性確定與原選根相同。左點的 $N$ 嚴格為正，右點嚴格為負。[Bracket](../Bellman/RightPilot/Arc24/Bracket.lean) 因而得到
+[Straight](../Bellman/RightPilot/Arc24/Straight.lean) 結合左 4 個與右 8 個子盒，核驗其餘四段為正。[Pairing](../Bellman/RightPilot/Arc24/Pairing.lean) 推出五個直段的規範長度和為 $\lambda+\nu$，故
 
 $$
-0.2130149 < c < 0.21301505.
+L_B=ab\left(\lambda+\nu+\frac{r-s}{a}\right).
 $$
 
-這個有理開區間寬度為 $1.5\times 10^{-7}$。歷史資料中更細的十四位小數區間未在此認證。
+[AtThreshold](../Bellman/RightPilot/Arc24/AtThreshold.lean) 核對 $c$ 處 $P=Q$ 及兩個參數化的長度相等。[Upper](../Bellman/RightPilot/Arc24/Upper.lean) 給出全方向逃逸、長度上界，並在 $c$ 證明候選路徑最優。
+
+## 全方向覆蓋
+
+[Coordinates](../Bellman/RightPilot/Arc24/Coordinates.lean) 將座標接到精確殘差與長度公式。
+分數定義為 $b\,u_\delta\cdot(X-H)+a\,n_\delta\cdot(Y-H)$，
+其中 $n_\delta=-Ju_\delta$，點積採實平面座標。
+[Angular](../Bellman/RightPilot/Arc24/Angular.lean) 在 4+8 子盒以
+**Centered.bound_sound** 核驗 12 個分數下界，直接使用原分數公式，沒有殘差校正項。
+下表每列的兩個 $(X,Y,H)$ 均滿足 **score z δ X Y H ≥ 1**。
+
+| $\delta$ | 第一組 | 第二組 |
+| --- | --- | --- |
+| $-21/20$ | $(0,D,B)$ | $(0,D,P)$ |
+| $-21/100$ | $(0,D,P)$ | $(D,D,P)$ |
+| $13/50$ | $(D,B,P)$ | $(D,B,0)$ |
+| $7/5$ | $(D,B,0)$ | $(B,Q,0)$ |
+| $74/25$ | $(B,Q,D)$ | $(Q,0,D)$ |
+| $39/10$ | $(Q,0,D)$ | $(0,0,B)$ |
+
+[Harmonic](../Bellman/RightPilot/Arc24/Harmonic.lean) 用調和插值連接這些見證、接觸點與弧上各點，得到所有方向的覆蓋。這裡包含接觸端點與退化的零長度段。
+
+## 左側事件與尚待證明的下界
+
+[PrefixEvent](../Bellman/RightPilot/Arc24/PrefixEvent.lean) 對
+$G(z)=\|p_*(z)\|^2-1$ 證明嚴格遞減，且在
+$(0.207269,0.207270)$ 有唯一零點 $e_{23}$。
+此處 $p_*=u_r-\lambda(b^2,ab)$ 使用接合後的選根。
+[PrefixPoints](../Bellman/RightPilot/Arc24/PrefixPoints.lean) 核驗兩端異號；
+在接合域上，$\|p_*\|\le1\iff e_{23}\le z$。
+[NormalDisk](../Bellman/RightPilot/Arc24/NormalDisk.lean) 與
+[OtherDisk](../Bellman/RightPilot/Arc24/OtherDisk.lean) 給出分段累積力的單位盤界。
+[SplitPairing](../Bellman/RightPilot/Arc24/SplitPairing.lean) 證明分開接觸點的抽象配對等式。若位移為 $kg$、$k\ge0$、$\|g\|=1$ 且 $p_*\cdot g=\|p_*\|$，則長度差的代數式為 $k(1-\|p_*\|)$，前提是其餘各段的有向功與目標符合配對等式。
+
+這些結果尚未給出對任意可求長競爭曲線的匹配下界。$e_{23}$ 是指定力的單位模事件，$c$ 是接觸事件，兩者的全域換相意義仍須另證。候選上界本身無法推出整段全域最優。
+
+## 固定權重與移動支撐邊
+
+在 $[0.21,c]$，用 $s\ge\sin s$ 得到規範長度的上界
+
+$$
+\frac{L_B}{ab}\le\lambda+\nu+\frac{r-\sin s}{a}\le\frac{424807}{200000}.
+$$
+
+[MassTerm](../Bellman/RightPilot/Arc24/MassTerm.lean) 驗收中間式在右母盒的嚴格遞減性。[MassPoint](../Bellman/RightPilot/Arc24/MassPoint.lean) 在接點 $0.21$ 減去兩個力殘差的有理線性組合再取中心界。選根處兩項修正都為零。這裡的判定不需要質量本身的導數界。
+
+[Gates](../Bellman/RightPilot/Arc24/Gates.lean) 由此沿用八組固定權重及 90 個移動矩形，覆蓋 $0\le\sigma\le0.513$。在 $[0.21,c]$，要用此法完成任意可求長曲線的下界，尚須證明第 8 至 11 組的 DirectAt。solves_of_direct 的假設明列這四組。$[e_{23},0.21)$ 另需低端資料。
 
 ## 核驗
 
-在子倉根目錄執行以下命令。
+在子倉根目錄執行
 
-```powershell
+~~~powershell
 $env:LEAN_NUM_THREADS=1
-lake build Bellman.RightPilot.Arc24.Bracket Bellman.RightPilot.Arc24.Controls
+lake build Bellman.RightPilot.Arc24.Bracket Bellman.RightPilot.Arc24.Controls Bellman.RightPilot.Arc24.Gates
+lake build Bellman.RightPilot.Arc24.PrefixEvent Bellman.RightPilot.Arc24.NormalDisk Bellman.RightPilot.Arc24.OtherDisk Bellman.RightPilot.Arc24.SplitPairing
 python -X utf8 rightpilot/verify.py --s26
-```
+~~~
 
-原稿 S24.md 的 SHA-256 為 `5943f2f6e24c1eedaea58c792686944ffe01890dbce26235faa7d8d34cc31be4`。定理重播只使用倉庫中的 Lean 原始檔及其固定依賴。歷史數值事件括區和探索用浮點微分均不作為驗收輸入。
+原稿 S24.md 的 SHA-256 為 5943f2f6e24c1eedaea58c792686944ffe01890dbce26235faa7d8d34cc31be4。歷史數值括區與浮點探索不作為 Lean 驗收輸入。

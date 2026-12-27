@@ -1,4 +1,15 @@
 'Bellman.RightPilot.solution_from_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Joined.solves_of_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.MassCap.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Joined.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Joined.solves_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Joined.candidate_escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Joined.candidate_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Prefix.event_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Prefix.disk_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.OtherDisk.joined_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.NormalDisk.joined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.SplitPairing.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.Band.threshold_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.Band.original_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.Band.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -15,6 +26,82 @@
 'Bellman.RightPilot.Arc25.both_at_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.value_not_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.Gap.wide_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+NAMED|Bellman.RightPilot.Arc24.MassCap.term_eval
+NAMED|Bellman.RightPilot.Arc24.MassCap.term_upper
+NAMED|Bellman.RightPilot.Arc24.MassCap.left_checked
+NAMED|Bellman.RightPilot.Arc24.MassCap.right_checked
+NAMED|Bellman.RightPilot.Arc24.MassCap.joint_check
+NAMED|Bellman.RightPilot.Arc24.MassCap.joint_bound
+NAMED|Bellman.RightPilot.Arc24.MassCap.price
+NAMED|Bellman.RightPilot.Arc24.Joined.prices
+NAMED|Bellman.RightPilot.Arc24.Joined.moving
+NAMED|Bellman.RightPilot.Arc24.Joined.solves_of_direct
+NAMED|Bellman.RightPilot.Arc24.Left.checked
+NAMED|Bellman.RightPilot.Arc24.Left.unique
+NAMED|Bellman.RightPilot.Arc24.Left.at_junction
+NAMED|Bellman.RightPilot.Arc24.Left.length_pos
+NAMED|Bellman.RightPilot.Arc24.Left.original_unique
+NAMED|Bellman.RightPilot.Arc24.Left.cover
+NAMED|Bellman.RightPilot.Arc24.Left.other_positive
+NAMED|Bellman.RightPilot.Arc24.Joined.continuous
+NAMED|Bellman.RightPilot.Arc24.Joined.forces
+NAMED|Bellman.RightPilot.Arc24.Joined.original_unique
+NAMED|Bellman.RightPilot.Arc24.Joined.original_sign
+NAMED|Bellman.RightPilot.Arc24.Joined.arc_order
+NAMED|Bellman.RightPilot.Arc24.Frame.jumps
+NAMED|Bellman.RightPilot.Arc24.Band.front_positive
+NAMED|Bellman.RightPilot.Arc24.Segments.cover
+NAMED|Bellman.RightPilot.Arc24.Segments.tail_positive
+NAMED|Bellman.RightPilot.Arc24.actual_tangents
+NAMED|Bellman.RightPilot.Arc24.Joined.other_positive
+NAMED|Bellman.RightPilot.Arc24.Joined.straight_lengths
+NAMED|Bellman.RightPilot.Arc24.path_length
+NAMED|Bellman.RightPilot.Arc24.path_variation
+NAMED|Bellman.RightPilot.Arc24.pairing
+NAMED|Bellman.RightPilot.Arc24.signed_sum
+NAMED|Bellman.RightPilot.Arc24.Joined.lengths_spec
+NAMED|Bellman.RightPilot.Arc24.Joined.normalized_length
+NAMED|Bellman.RightPilot.Arc24.Joined.candidate_length
+NAMED|Bellman.RightPilot.Arc24.Joined.candidate_real_length
+NAMED|Bellman.RightPilot.Arc24.Joined.candidate_rectifiable
+NAMED|Bellman.RightPilot.Arc24.Joined.at_threshold_points
+NAMED|Bellman.RightPilot.Arc24.Joined.length_at_threshold
+NAMED|Bellman.RightPilot.Arc24.contacts24_of_contacts
+NAMED|Bellman.RightPilot.Arc24.escapes_of_cover
+NAMED|Bellman.RightPilot.Arc24.all_angles
+NAMED|Bellman.RightPilot.Arc24.escapes
+NAMED|Bellman.RightPilot.Arc24.Joined.contacts_geometry
+NAMED|Bellman.RightPilot.Arc24.Joined.escape_of_margins
+NAMED|Bellman.RightPilot.Arc24.Coordinates.values
+NAMED|Bellman.RightPilot.Arc24.Score.term_eval
+NAMED|Bellman.RightPilot.Arc24.Centered.bound_sound
+NAMED|Bellman.RightPilot.Arc24.Angular.cover
+NAMED|Bellman.RightPilot.Arc24.Angular.good_sound
+NAMED|Bellman.RightPilot.Arc24.Angular.sound
+NAMED|Bellman.RightPilot.Arc24.Angular.checked
+NAMED|Bellman.RightPilot.Arc24.Angular.margins
+NAMED|Bellman.RightPilot.Arc24.Joined.candidate_escapes
+NAMED|Bellman.RightPilot.Arc24.Joined.upper
+NAMED|Bellman.RightPilot.Arc24.Joined.solves_at_threshold
+NAMED|Bellman.RightPilot.Arc24.NormalDisk.joined_bound
+NAMED|Bellman.RightPilot.Arc24.OtherDisk.joined_x
+NAMED|Bellman.RightPilot.Arc24.OtherDisk.unit_u
+NAMED|Bellman.RightPilot.Arc24.Prefix.term_eval
+NAMED|Bellman.RightPilot.Arc24.Prefix.gap_le_iff
+NAMED|Bellman.RightPilot.Arc24.Prefix.force_eq
+NAMED|Bellman.RightPilot.Arc24.Prefix.strict_decrease
+NAMED|Bellman.RightPilot.Arc24.PrefixPoints.left_sign
+NAMED|Bellman.RightPilot.Arc24.PrefixPoints.right_sign
+NAMED|Bellman.RightPilot.Arc24.Prefix.G_continuous
+NAMED|Bellman.RightPilot.Arc24.Prefix.event_exists
+NAMED|Bellman.RightPilot.Arc24.Prefix.event_spec
+NAMED|Bellman.RightPilot.Arc24.Prefix.event_lt_contact
+NAMED|Bellman.RightPilot.Arc24.Prefix.disk_iff
+NAMED|Bellman.RightPilot.Arc24.Prefix.unit_iff
+NAMED|Bellman.RightPilot.Arc24.SplitPairing.pairing
+NAMED|Bellman.RightPilot.Arc24.SplitPairing.length_difference
+NAMED|Bellman.RightPilot.Arc24.SplitPairing.equal_length_of_zero
+NAMED|Bellman.RightPilot.Arc24.SplitPairing.equal_length_of_unit
 NAMED|Bellman.RightPilot.Arc24.Band.localized
 NAMED|Bellman.RightPilot.Arc24.Band.left_sign
 NAMED|Bellman.RightPilot.Arc24.Band.right_sign
@@ -275,5 +362,5 @@ NAMED|Bellman.RightPilot.Arc25.value_not_differentiable
 NAMED|Bellman.RightPilot.solution_from_237_1000
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_of_refined
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_chord
-NAMED_UNION|260|#[propext, Classical.choice, Quot.sound]
-TOTAL|55060|#[propext, Quot.sound, Classical.choice]
+NAMED_UNION|336|#[propext, Quot.sound, Classical.choice]
+TOTAL|55460|#[propext, Quot.sound, Classical.choice]
