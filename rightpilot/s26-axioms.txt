@@ -1,4 +1,13 @@
 'Bellman.RightPilot.solution_from_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc23.Events.Frame.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc23.solves_at_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc23.event_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc23.prefix_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc23.mu_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc23.Events.disk_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc23.Events.Frame.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc23.Events.Frame.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc23.Contacts.existsUnique_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.solution_from_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.Joined.optimal_from_event' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.Tail.direct_from_event' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -38,6 +47,81 @@
 'Bellman.RightPilot.Arc25.both_at_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.value_not_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.Gap.wide_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+NAMED|Bellman.RightPilot.Arc23.Reflection.refl_adjoint
+NAMED|Bellman.RightPilot.Arc23.Reflection.refl_twice
+NAMED|Bellman.RightPilot.Arc23.Reflection.norm_refl
+NAMED|Bellman.RightPilot.Arc23.Reflection.reflection_identity
+NAMED|Bellman.RightPilot.Arc23.Reflection.ur_quadrant
+NAMED|Bellman.RightPilot.Arc23.Reflection.force_jumps
+NAMED|Bellman.RightPilot.Arc23.Reflection.force_units
+NAMED|Bellman.RightPilot.Arc23.Reflection.n0_factor
+NAMED|Bellman.RightPilot.Arc23.Reflection.lambda_balance
+NAMED|Bellman.RightPilot.Arc23.Reflection.n0_eq
+NAMED|Bellman.RightPilot.Arc23.Reflection.d_lam
+NAMED|Bellman.RightPilot.Arc23.Reflection.d_nu
+NAMED|Bellman.RightPilot.Arc23.Reflection.d_dot_w_nt
+NAMED|Bellman.RightPilot.Arc23.Reflection.reverse
+NAMED|Bellman.RightPilot.Arc23.Events.lower_decreases
+NAMED|Bellman.RightPilot.Arc23.Events.upper_decreases
+NAMED|Bellman.RightPilot.Arc23.Events.left_spec
+NAMED|Bellman.RightPilot.Arc23.Events.right_spec
+NAMED|Bellman.RightPilot.Arc23.Events.left_lt_right
+NAMED|Bellman.RightPilot.Arc23.Events.active_iff
+NAMED|Bellman.RightPilot.Arc23.Events.bounds
+NAMED|Bellman.RightPilot.Arc23.Events.upper_gap
+NAMED|Bellman.RightPilot.Arc23.Events.lower_gap
+NAMED|Bellman.RightPilot.Arc23.Events.radicand_pos
+NAMED|Bellman.RightPilot.Arc23.Events.signal_upper
+NAMED|Bellman.RightPilot.Arc23.Events.signal_lower
+NAMED|Bellman.RightPilot.Arc23.Events.disk_iff
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.d_eta
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.d_cs
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.d_ss
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.mu_scaled
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.dn_scaled
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.mu_sign
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.dn_sign
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.root_of_angle
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.mu_zero
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.dn_zero
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.signs
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.factor
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.disk
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.unit_iff
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.exterior
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.quadrant
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.nu_pos
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.lambda_pos
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.vertical
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.kappa_pos
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.entry
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.determinant
+NAMED|Bellman.RightPilot.Arc23.Events.Frame.nonsingular
+NAMED|Bellman.RightPilot.Arc23.EndGeometry.contact
+NAMED|Bellman.RightPilot.Arc23.EndGeometry.cy
+NAMED|Bellman.RightPilot.Arc23.EndGeometry.cx
+NAMED|Bellman.RightPilot.Arc23.EndGeometry.tangent_eq
+NAMED|Bellman.RightPilot.Arc23.EndGeometry.tail_length
+NAMED|Bellman.RightPilot.Arc23.EndGeometry.unique_position
+NAMED|Bellman.RightPilot.Arc23.Contacts.contact_iff
+NAMED|Bellman.RightPilot.Arc23.Contacts.contactSolution_spec
+NAMED|Bellman.RightPilot.Arc23.Contacts.contactSolution_unique
+NAMED|Bellman.RightPilot.Arc23.Contacts.existsUnique_contact
+NAMED|Bellman.RightPilot.Arc23.Contacts.start_tangent_unit
+NAMED|Bellman.RightPilot.Arc23.Contacts.start_segment
+NAMED|Bellman.RightPilot.Arc23.Contacts.start_length
+NAMED|Bellman.RightPilot.Arc23.PrefixAngle.cos_eq
+NAMED|Bellman.RightPilot.Arc23.PrefixAngle.sin_eq
+NAMED|Bellman.RightPilot.Arc23.mass_at_event
+NAMED|Bellman.RightPilot.Arc23.start_at_event
+NAMED|Bellman.RightPilot.Arc23.finish_at_event
+NAMED|Bellman.RightPilot.Arc23.expression_eq
+NAMED|Bellman.RightPilot.Arc23.solves_at_event
+NAMED|Bellman.RightPilot.Arc23.identified
+NAMED|Bellman.RightPilot.Arc23.event_eq
+NAMED|Bellman.RightPilot.Arc23.prefix_bracket
+NAMED|Bellman.RightPilot.Arc23.mu_vanishes
+NAMED|Bellman.RightPilot.Arc23.active_range
 NAMED|Bellman.RightPilot.solution_from_prefix
 NAMED|Bellman.RightPilot.Arc24.Joined.optimal_from_event
 NAMED|Bellman.RightPilot.Arc24.Joined.optimal_low_of_certificates
@@ -424,5 +508,5 @@ NAMED|Bellman.RightPilot.Arc25.value_not_differentiable
 NAMED|Bellman.RightPilot.solution_from_237_1000
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_of_refined
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_chord
-NAMED_UNION|386|#[propext, Quot.sound, Classical.choice]
-TOTAL|55648|#[propext, Quot.sound, Classical.choice]
+NAMED_UNION|461|#[propext, Quot.sound, Classical.choice]
+TOTAL|55933|#[propext, Quot.sound, Classical.choice]

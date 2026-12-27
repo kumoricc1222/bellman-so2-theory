@@ -1,3 +1,6 @@
+import Bellman.RightPilot.Arc23.Angles
+import Bellman.RightPilot.Arc23.Sector
+import Bellman.RightPilot.Arc23.Determinant
 import Bellman.RightPilot.Arc24.ExactLow
 import Bellman.RightPilot.Arc24.PrefixEvent
 import Bellman.RightPilot.Arc24.NormalDisk
@@ -27,6 +30,15 @@ open Lean Elab Command
 -- Use the same Lean collector with a shared visited set for the whole
 -- named list. The all-module check below starts again from empty state.
 #print axioms Bellman.RightPilot.solution_from_contact
+#print axioms Bellman.RightPilot.Arc23.Events.Frame.nonsingular
+#print axioms Bellman.RightPilot.Arc23.solves_at_event
+#print axioms Bellman.RightPilot.Arc23.event_eq
+#print axioms Bellman.RightPilot.Arc23.prefix_bracket
+#print axioms Bellman.RightPilot.Arc23.mu_vanishes
+#print axioms Bellman.RightPilot.Arc23.Events.disk_iff
+#print axioms Bellman.RightPilot.Arc23.Events.Frame.signs
+#print axioms Bellman.RightPilot.Arc23.Events.Frame.entry
+#print axioms Bellman.RightPilot.Arc23.Contacts.existsUnique_contact
 #print axioms Bellman.RightPilot.solution_from_prefix
 #print axioms Bellman.RightPilot.Arc24.Joined.optimal_from_event
 #print axioms Bellman.RightPilot.Arc24.Tail.direct_from_event
@@ -71,6 +83,81 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let names : Array Name := #[
+    ``Bellman.RightPilot.Arc23.Reflection.refl_adjoint,
+    ``Bellman.RightPilot.Arc23.Reflection.refl_twice,
+    ``Bellman.RightPilot.Arc23.Reflection.norm_refl,
+    ``Bellman.RightPilot.Arc23.Reflection.reflection_identity,
+    ``Bellman.RightPilot.Arc23.Reflection.ur_quadrant,
+    ``Bellman.RightPilot.Arc23.Reflection.force_jumps,
+    ``Bellman.RightPilot.Arc23.Reflection.force_units,
+    ``Bellman.RightPilot.Arc23.Reflection.n0_factor,
+    ``Bellman.RightPilot.Arc23.Reflection.lambda_balance,
+    ``Bellman.RightPilot.Arc23.Reflection.n0_eq,
+    ``Bellman.RightPilot.Arc23.Reflection.d_lam,
+    ``Bellman.RightPilot.Arc23.Reflection.d_nu,
+    ``Bellman.RightPilot.Arc23.Reflection.d_dot_w_nt,
+    ``Bellman.RightPilot.Arc23.Reflection.reverse,
+    ``Bellman.RightPilot.Arc23.Events.lower_decreases,
+    ``Bellman.RightPilot.Arc23.Events.upper_decreases,
+    ``Bellman.RightPilot.Arc23.Events.left_spec,
+    ``Bellman.RightPilot.Arc23.Events.right_spec,
+    ``Bellman.RightPilot.Arc23.Events.left_lt_right,
+    ``Bellman.RightPilot.Arc23.Events.active_iff,
+    ``Bellman.RightPilot.Arc23.Events.bounds,
+    ``Bellman.RightPilot.Arc23.Events.upper_gap,
+    ``Bellman.RightPilot.Arc23.Events.lower_gap,
+    ``Bellman.RightPilot.Arc23.Events.radicand_pos,
+    ``Bellman.RightPilot.Arc23.Events.signal_upper,
+    ``Bellman.RightPilot.Arc23.Events.signal_lower,
+    ``Bellman.RightPilot.Arc23.Events.disk_iff,
+    ``Bellman.RightPilot.Arc23.Events.Frame.d_eta,
+    ``Bellman.RightPilot.Arc23.Events.Frame.d_cs,
+    ``Bellman.RightPilot.Arc23.Events.Frame.d_ss,
+    ``Bellman.RightPilot.Arc23.Events.Frame.mu_scaled,
+    ``Bellman.RightPilot.Arc23.Events.Frame.dn_scaled,
+    ``Bellman.RightPilot.Arc23.Events.Frame.mu_sign,
+    ``Bellman.RightPilot.Arc23.Events.Frame.dn_sign,
+    ``Bellman.RightPilot.Arc23.Events.Frame.root_of_angle,
+    ``Bellman.RightPilot.Arc23.Events.Frame.mu_zero,
+    ``Bellman.RightPilot.Arc23.Events.Frame.dn_zero,
+    ``Bellman.RightPilot.Arc23.Events.Frame.signs,
+    ``Bellman.RightPilot.Arc23.Events.Frame.factor,
+    ``Bellman.RightPilot.Arc23.Events.Frame.disk,
+    ``Bellman.RightPilot.Arc23.Events.Frame.unit_iff,
+    ``Bellman.RightPilot.Arc23.Events.Frame.exterior,
+    ``Bellman.RightPilot.Arc23.Events.Frame.quadrant,
+    ``Bellman.RightPilot.Arc23.Events.Frame.nu_pos,
+    ``Bellman.RightPilot.Arc23.Events.Frame.lambda_pos,
+    ``Bellman.RightPilot.Arc23.Events.Frame.vertical,
+    ``Bellman.RightPilot.Arc23.Events.Frame.kappa_pos,
+    ``Bellman.RightPilot.Arc23.Events.Frame.entry,
+    ``Bellman.RightPilot.Arc23.Events.Frame.determinant,
+    ``Bellman.RightPilot.Arc23.Events.Frame.nonsingular,
+    ``Bellman.RightPilot.Arc23.EndGeometry.contact,
+    ``Bellman.RightPilot.Arc23.EndGeometry.cy,
+    ``Bellman.RightPilot.Arc23.EndGeometry.cx,
+    ``Bellman.RightPilot.Arc23.EndGeometry.tangent_eq,
+    ``Bellman.RightPilot.Arc23.EndGeometry.tail_length,
+    ``Bellman.RightPilot.Arc23.EndGeometry.unique_position,
+    ``Bellman.RightPilot.Arc23.Contacts.contact_iff,
+    ``Bellman.RightPilot.Arc23.Contacts.contactSolution_spec,
+    ``Bellman.RightPilot.Arc23.Contacts.contactSolution_unique,
+    ``Bellman.RightPilot.Arc23.Contacts.existsUnique_contact,
+    ``Bellman.RightPilot.Arc23.Contacts.start_tangent_unit,
+    ``Bellman.RightPilot.Arc23.Contacts.start_segment,
+    ``Bellman.RightPilot.Arc23.Contacts.start_length,
+    ``Bellman.RightPilot.Arc23.PrefixAngle.cos_eq,
+    ``Bellman.RightPilot.Arc23.PrefixAngle.sin_eq,
+    ``Bellman.RightPilot.Arc23.mass_at_event,
+    ``Bellman.RightPilot.Arc23.start_at_event,
+    ``Bellman.RightPilot.Arc23.finish_at_event,
+    ``Bellman.RightPilot.Arc23.expression_eq,
+    ``Bellman.RightPilot.Arc23.solves_at_event,
+    ``Bellman.RightPilot.Arc23.identified,
+    ``Bellman.RightPilot.Arc23.event_eq,
+    ``Bellman.RightPilot.Arc23.prefix_bracket,
+    ``Bellman.RightPilot.Arc23.mu_vanishes,
+    ``Bellman.RightPilot.Arc23.active_range,
     ``Bellman.RightPilot.solution_from_prefix,
     ``Bellman.RightPilot.Arc24.Joined.optimal_from_event,
     ``Bellman.RightPilot.Arc24.Joined.optimal_low_of_certificates,

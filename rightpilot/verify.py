@@ -82,7 +82,8 @@ def main():
                               ('low-sweep', 'arc24_low_sweep/generate.py')]:
             print(run('arc25-' + label, sys.executable, '-B', '-E', '-X', 'utf8',
                       'rightpilot/' + script, '--check').strip())
-        targets += ['Bellman.RightPilot.Arc24.ExactLow',
+        targets += ['Bellman.RightPilot.Arc23.Angles', 'Bellman.RightPilot.Arc23.Sector',
+                    'Bellman.RightPilot.Arc23.Determinant', 'Bellman.RightPilot.Arc24.ExactLow',
                     'Bellman.RightPilot.Arc24.PrefixEvent',
                     'Bellman.RightPilot.Arc24.NormalDisk',
                     'Bellman.RightPilot.Arc24.OtherDisk',
@@ -190,6 +191,35 @@ def main():
         ))
         required.update(f'Arc24.LowFixed.group{i}' for i in range(8))
         required.update(f'Arc24.LowSweep.good{i}' for i in range(5))
+        required.update(('Arc23.start_at_event', 'Arc23.finish_at_event',
+                         'Arc23.expression_eq', 'Arc23.solves_at_event'))
+        required.update(('Arc23.mass_at_event', 'Arc23.Events.Frame.determinant',
+                         'Arc23.Events.Frame.nonsingular'))
+        required.update('Arc23.' + n for n in (
+            'Reflection.refl_adjoint', 'Reflection.refl_twice', 'Reflection.norm_refl',
+            'Reflection.reflection_identity', 'Reflection.ur_quadrant', 'Reflection.force_jumps',
+            'Reflection.force_units', 'Reflection.n0_factor', 'Reflection.lambda_balance',
+            'Reflection.n0_eq', 'Reflection.d_lam', 'Reflection.d_nu',
+            'Reflection.d_dot_w_nt', 'Reflection.reverse', 'Events.lower_decreases',
+            'Events.upper_decreases', 'Events.left_spec', 'Events.right_spec',
+            'Events.left_lt_right', 'Events.active_iff', 'Events.bounds',
+            'Events.upper_gap', 'Events.lower_gap', 'Events.radicand_pos',
+            'Events.signal_upper', 'Events.signal_lower', 'Events.disk_iff',
+            'Events.Frame.d_eta', 'Events.Frame.d_cs', 'Events.Frame.d_ss',
+            'Events.Frame.mu_scaled', 'Events.Frame.dn_scaled', 'Events.Frame.mu_sign',
+            'Events.Frame.dn_sign', 'Events.Frame.root_of_angle', 'Events.Frame.mu_zero',
+            'Events.Frame.dn_zero', 'Events.Frame.signs', 'Events.Frame.factor',
+            'Events.Frame.disk', 'Events.Frame.unit_iff', 'Events.Frame.exterior',
+            'Events.Frame.quadrant', 'Events.Frame.nu_pos', 'Events.Frame.lambda_pos',
+            'Events.Frame.vertical', 'Events.Frame.kappa_pos', 'Events.Frame.entry',
+            'EndGeometry.contact', 'EndGeometry.cy', 'EndGeometry.cx',
+            'EndGeometry.tangent_eq', 'EndGeometry.tail_length', 'EndGeometry.unique_position',
+            'Contacts.contact_iff', 'Contacts.contactSolution_spec', 'Contacts.contactSolution_unique',
+            'Contacts.existsUnique_contact', 'Contacts.start_tangent_unit', 'Contacts.start_segment',
+            'Contacts.start_length', 'PrefixAngle.cos_eq', 'PrefixAngle.sin_eq',
+            'identified', 'event_eq', 'prefix_bracket',
+            'mu_vanishes', 'active_range',
+        ))
         required.update('Arc24.' + n for n in (
             'MassCap.term_eval', 'MassCap.term_upper', 'MassCap.left_checked',
             'MassCap.right_checked', 'MassCap.joint_check', 'MassCap.joint_bound',
@@ -251,7 +281,7 @@ def main():
     if args.s26:
         named = re.findall(r'^    ``(Bellman[.\w]+),?$', src, re.M)
         seen = re.findall(r'^NAMED\|(.+)$', text, re.M)
-        if len(named) < 386 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
+        if len(named) < 461 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
             raise SystemExit('incomplete named dependency audit')
         if args.detail:
             detail = OUT / 'AuditDetail.lean'
@@ -287,7 +317,9 @@ def main():
                       arc24_direct_groups=[8, 9, 10, 11],
                       arc24_optimal_interval=['Arc24.Prefix.event', 'Continue25.Contact.threshold'],
                       arc24_root_subcells=12, arc24_angular_tests_per_cell=12,
-                      arc24_prefix_event_bracket=['207269/1000000', '207270/1000000'],
+                      arc24_prefix_event_bracket=['20726964769546/10^14', '20726964769547/10^14'],
+                      arc23_normal_event_bracket=['20724201573709/10^14', '20724201573712/10^14'],
+                      arc23_prefix_identification='Arc23.event_eq',
                       arc24_zero_length_event='Continue25.Contact.threshold',
                       solution_interval=['Arc24.Prefix.event', '1/2'])
     print(json.dumps(result, indent=2))
