@@ -1,4 +1,5 @@
-import Bellman.RightPilot.Arc24.Gates
+import Bellman.RightPilot.Arc24.Exact
+import Bellman.RightPilot.Arc24.LeftPrice
 import Bellman.RightPilot.Arc24.PrefixEvent
 import Bellman.RightPilot.Arc24.NormalDisk
 import Bellman.RightPilot.Arc24.OtherDisk
@@ -27,6 +28,13 @@ open Lean Elab Command
 -- Use the same Lean collector with a shared visited set for the whole
 -- named list. The all-module check below starts again from empty state.
 #print axioms Bellman.RightPilot.solution_from_contact
+#print axioms Bellman.RightPilot.solution_from_21_100
+#print axioms Bellman.RightPilot.Arc24.Joined.optimal
+#print axioms Bellman.RightPilot.Arc24.Tail.direct
+#print axioms Bellman.RightPilot.Arc24.Tail.geometric_visits
+#print axioms Bellman.RightPilot.Arc24.Tail.before_enclosed
+#print axioms Bellman.RightPilot.Arc24.Tail.chord
+#print axioms Bellman.RightPilot.Arc24.MassCap.left_price
 #print axioms Bellman.RightPilot.Arc24.Joined.solves_of_direct
 #print axioms Bellman.RightPilot.Arc24.MassCap.price
 #print axioms Bellman.RightPilot.Arc24.Joined.upper
@@ -59,6 +67,35 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let names : Array Name := #[
+    ``Bellman.RightPilot.solution_from_21_100,
+    ``Bellman.RightPilot.Arc24.Joined.optimal,
+    ``Bellman.RightPilot.Arc24.MassCap.left_price_of_bound,
+    ``Bellman.RightPilot.Arc24.MassCap.left_price,
+    ``Bellman.RightPilot.Arc24.Tail.signs,
+    ``Bellman.RightPilot.Arc24.Tail.bounds,
+    ``Bellman.RightPilot.Arc24.Tail.Bounds.unit,
+    ``Bellman.RightPilot.Arc24.Tail.Bounds.diameter,
+    ``Bellman.RightPilot.Arc24.Tail.first_to_post,
+    ``Bellman.RightPilot.Arc24.Tail.wide_chord,
+    ``Bellman.RightPilot.Arc24.Tail.chord,
+    ``Bellman.RightPilot.Arc24.Tail.radius21,
+    ``Bellman.RightPilot.Arc24.Tail.window,
+    ``Bellman.RightPilot.Arc24.Tail.split_weight,
+    ``Bellman.RightPilot.Arc24.Tail.atoms_balance,
+    ``Bellman.RightPilot.Arc24.Tail.atoms_work,
+    ``Bellman.RightPilot.Arc24.Tail.trace_atoms,
+    ``Bellman.RightPilot.Arc24.Tail.chain_of_cuts,
+    ``Bellman.RightPilot.Arc24.Tail.sum_before,
+    ``Bellman.RightPilot.Arc24.Tail.before_enclosed,
+    ``Bellman.RightPilot.Arc24.Tail.cut_of_rank,
+    ``Bellman.RightPilot.Arc24.Tail.physical_of_cuts,
+    ``Bellman.RightPilot.Arc24.Tail.supportsVisits_of_marked_max,
+    ``Bellman.RightPilot.Arc24.Tail.movingAngle_between,
+    ``Bellman.RightPilot.Arc24.Tail.phase_between,
+    ``Bellman.RightPilot.Arc24.Tail.movingAngle_phase_sorted,
+    ``Bellman.RightPilot.Arc24.Tail.angleAt_mono,
+    ``Bellman.RightPilot.Arc24.Tail.geometric_visits,
+    ``Bellman.RightPilot.Arc24.Tail.direct,
     ``Bellman.RightPilot.Arc24.MassCap.term_eval,
     ``Bellman.RightPilot.Arc24.MassCap.term_upper,
     ``Bellman.RightPilot.Arc24.MassCap.left_checked,

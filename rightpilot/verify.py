@@ -80,7 +80,7 @@ def main():
                               ('continuation-sweep', 'continue25_large/generate.py')]:
             print(run('arc25-' + label, sys.executable, '-B', '-E', '-X', 'utf8',
                       'rightpilot/' + script, '--check').strip())
-        targets += ['Bellman.RightPilot.Arc24.Gates',
+        targets += ['Bellman.RightPilot.Arc24.Exact', 'Bellman.RightPilot.Arc24.LeftPrice',
                     'Bellman.RightPilot.Arc24.PrefixEvent',
                     'Bellman.RightPilot.Arc24.NormalDisk',
                     'Bellman.RightPilot.Arc24.OtherDisk',
@@ -169,6 +169,18 @@ def main():
             'all_good', 'sweep_valid_sum', 'samples_ok',
             'fixed_covered', 'sweep_covered', 'price_bounds', 'finite_gates', 'exact_arc'))
         required.update({'solution_from_contact', 'solution_from_1707_8000'})
+        required.update((
+            'solution_from_21_100', 'Arc24.Joined.optimal', 'Arc24.MassCap.left_price_of_bound',
+            'Arc24.MassCap.left_price', 'Arc24.Tail.signs', 'Arc24.Tail.bounds',
+            'Arc24.Tail.Bounds.unit', 'Arc24.Tail.Bounds.diameter', 'Arc24.Tail.first_to_post',
+            'Arc24.Tail.wide_chord', 'Arc24.Tail.chord', 'Arc24.Tail.radius21',
+            'Arc24.Tail.window', 'Arc24.Tail.split_weight', 'Arc24.Tail.atoms_balance',
+            'Arc24.Tail.atoms_work', 'Arc24.Tail.trace_atoms', 'Arc24.Tail.chain_of_cuts',
+            'Arc24.Tail.sum_before', 'Arc24.Tail.before_enclosed', 'Arc24.Tail.cut_of_rank',
+            'Arc24.Tail.physical_of_cuts', 'Arc24.Tail.supportsVisits_of_marked_max', 'Arc24.Tail.movingAngle_between',
+            'Arc24.Tail.phase_between', 'Arc24.Tail.movingAngle_phase_sorted', 'Arc24.Tail.angleAt_mono',
+            'Arc24.Tail.geometric_visits', 'Arc24.Tail.direct',
+        ))
         required.update('Arc24.' + n for n in (
             'MassCap.term_eval', 'MassCap.term_upper', 'MassCap.left_checked',
             'MassCap.right_checked', 'MassCap.joint_check', 'MassCap.joint_bound',
@@ -230,7 +242,7 @@ def main():
     if args.s26:
         named = re.findall(r'^    ``(Bellman[.\w]+),?$', src, re.M)
         seen = re.findall(r'^NAMED\|(.+)$', text, re.M)
-        if len(named) < 336 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
+        if len(named) < 365 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
             raise SystemExit('incomplete named dependency audit')
         if args.detail:
             detail = OUT / 'AuditDetail.lean'
@@ -261,11 +273,12 @@ def main():
                       arc24_force_interval=['207/1000', '1707/8000'],
                       arc24_geometric_interval=['207/1000', 'Continue25.Contact.threshold'],
                       arc24_fixed_and_moving_interval=['21/100', 'Continue25.Contact.threshold'],
-                      arc24_remaining_direct_groups=[8, 9, 10, 11],
+                      arc24_direct_groups=[8, 9, 10, 11],
+                      arc24_optimal_interval=['21/100', 'Continue25.Contact.threshold'],
                       arc24_root_subcells=12, arc24_angular_tests_per_cell=12,
                       arc24_prefix_event_bracket=['207269/1000000', '207270/1000000'],
                       arc24_zero_length_event='Continue25.Contact.threshold',
-                      solution_interval=['Continue25.Contact.threshold', '1/2'])
+                      solution_interval=['21/100', '1/2'])
     print(json.dumps(result, indent=2))
     (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
 

@@ -1,6 +1,6 @@
-# S24 的選根、候選路徑與事件
+# S24 五線一弧的最優解與前綴事件
 
-本頁採斜邊為 1 的固定手性 SO(2) 模型。令 $a=\sqrt{1-z}$、$b=\sqrt z$、$t=b/a$，實際尺度為 $R=ab$。角度以弧度計。以下在 $[0.207,c]$ 給出可行路徑及最優值上界，並在接合點 $c$ 證明最優。區間內其他參數的全域最優下界仍待證。
+本頁採斜邊為 1 的固定手性 SO(2) 模型。令 $a=\sqrt{1-z}$、$b=\sqrt z$、$t=b/a$，實際尺度為 $R=ab$。角度以弧度計。[Joined.optimal](../Bellman/RightPilot/Arc24/Exact.lean) 在 $[0.21,c]$ 給出最短路徑、精確值與對任意連續可求長逃逸曲線的下界。[solution_from_21_100](../Bellman/RightPilot/Arc24/Exact.lean) 再與 S25 以上的解接合。在 $[0.207,0.21)$ 已驗證這條路徑的可行性及長度。
 
 ## 接合選根
 
@@ -93,7 +93,7 @@ $$
 
 [Harmonic](../Bellman/RightPilot/Arc24/Harmonic.lean) 用調和插值連接這些見證、接觸點與弧上各點，得到所有方向的覆蓋。這裡包含接觸端點與退化的零長度段。
 
-## 左側事件與尚待證明的下界
+## 左側事件與分裂配對
 
 [PrefixEvent](../Bellman/RightPilot/Arc24/PrefixEvent.lean) 對
 $G(z)=\|p_*(z)\|^2-1$ 證明嚴格遞減，且在
@@ -105,7 +105,7 @@ $(0.207269,0.207270)$ 有唯一零點 $e_{23}$。
 [OtherDisk](../Bellman/RightPilot/Arc24/OtherDisk.lean) 給出分段累積力的單位盤界。
 [SplitPairing](../Bellman/RightPilot/Arc24/SplitPairing.lean) 證明分開接觸點的抽象配對等式。若位移為 $kg$、$k\ge0$、$\|g\|=1$ 且 $p_*\cdot g=\|p_*\|$，則長度差的代數式為 $k(1-\|p_*\|)$，前提是其餘各段的有向功與目標符合配對等式。
 
-這些結果尚未給出對任意可求長競爭曲線的匹配下界。$e_{23}$ 是指定力的單位模事件，$c$ 是接觸事件，兩者的全域換相意義仍須另證。候選上界本身無法推出整段全域最優。
+$e_{23}$ 是指定力的單位模事件，$c$ 是接觸事件，兩者的全域換相意義仍須另證。候選上界本身無法推出整段全域最優。
 
 ## 固定權重與移動支撐邊
 
@@ -117,7 +117,16 @@ $$
 
 [MassTerm](../Bellman/RightPilot/Arc24/MassTerm.lean) 驗收中間式在右母盒的嚴格遞減性。[MassPoint](../Bellman/RightPilot/Arc24/MassPoint.lean) 在接點 $0.21$ 減去兩個力殘差的有理線性組合再取中心界。選根處兩項修正都為零。這裡的判定不需要質量本身的導數界。
 
-[Gates](../Bellman/RightPilot/Arc24/Gates.lean) 由此沿用八組固定權重及 90 個移動矩形，覆蓋 $0\le\sigma\le0.513$。在 $[0.21,c]$，要用此法完成任意可求長曲線的下界，尚須證明第 8 至 11 組的 DirectAt。solves_of_direct 的假設明列這四組。$[e_{23},0.21)$ 另需低端資料。
+[Gates](../Bellman/RightPilot/Arc24/Gates.lean) 由此沿用八組固定權重及 90 個移動矩形，覆蓋 $0\le\sigma\le0.513$。這一步的條件定理 solves_of_direct 仍有第 8 至 11 組的 DirectAt 前提。下節解除這四個前提。
+
+## 第 8 至 11 組的下界
+
+1. [Window](../Bellman/RightPilot/Arc24/Tail/Window.lean) 把連續角窗在 $\gamma=7/100$ 分成兩段，並證 $s<\gamma<r$。[Atoms](../Bellman/RightPilot/Arc24/Tail/Atoms.lean) 和 [Trace](../Bellman/RightPilot/Arc24/Tail/Trace.lean) 驗證六個原子的平衡、支撐功及相鄰力的跳躍。中間常力使用 $V$，即 $B-Q$ 的方向。在 $P\ne Q$ 時不能直接取 $B-P$ 的方向。
+2. [Sum](../Bellman/RightPilot/Arc24/Tail/Sum.lean) 對任意網格精度和任意前綴，把有限和表示成原子與角窗端點差，再映到 22 個標記形成的 23 個空隙。[Chord](../Bellman/RightPilot/Arc24/Tail/Chord.lean) 控制允許的兩端切口，包含同一空隙的兩個不同點。[Cuts](../Bellman/RightPilot/Arc24/Tail/Cuts.lean) 處理正向、補集與同時訪問。
+3. [幾何走訪](../Bellman/RightPilot/Arc24/Tail/Geometry/Complete.lean) 在每個極點集合的最短排列上構造支撐點。由嚴格角序、兩個有序邊端和弱循環走訪得到切口的時序，不需要各次支撐落在不同頂點。
+4. [Chain](../Bellman/RightPilot/Arc24/Tail/Chain.lean) 用兩個角窗的任意細網格及極限取得總質量。[Physical](../Bellman/RightPilot/Arc24/Tail/Physical.lean) 恢復物理尺度。[Direct](../Bellman/RightPilot/Arc24/Tail/Direct.lean) 由 17 個共用標記的遮罩推出四組所需的全部切口，因而可套用 [任意曲線歸約](../Bellman/RightPilot/RefinedSolution.lean)。
+
+在 $[e_{23},0.21]$，[LeftPrice](../Bellman/RightPilot/Arc24/LeftPrice.lean) 已證規範質量不超過 $2.126747$。下界所需的固定權重、移動支撐邊及角序仍須獨立延伸。$0.21$ 是目前證書的覆蓋端點。
 
 ## 核驗
 
@@ -125,7 +134,7 @@ $$
 
 ~~~powershell
 $env:LEAN_NUM_THREADS=1
-lake build Bellman.RightPilot.Arc24.Bracket Bellman.RightPilot.Arc24.Controls Bellman.RightPilot.Arc24.Gates
+lake build Bellman.RightPilot.Arc24.Bracket Bellman.RightPilot.Arc24.Controls Bellman.RightPilot.Arc24.Exact Bellman.RightPilot.Arc24.LeftPrice
 lake build Bellman.RightPilot.Arc24.PrefixEvent Bellman.RightPilot.Arc24.NormalDisk Bellman.RightPilot.Arc24.OtherDisk Bellman.RightPilot.Arc24.SplitPairing
 python -X utf8 rightpilot/verify.py --s26
 ~~~

@@ -15,7 +15,7 @@
 
 [exact_shared](../Bellman/RightPilot/Arc25/ExactShared.lean) 在整個 $[0.237,0.238]$ 上證明 $\mathrm{value}(z)=\min(L_A,L_Z)$，並給出一條達到此長度的可求長逃逸曲線。設 $e_{25}=\mathtt{crossing}$，取左支的選路函數見 [solution25](../Bellman/RightPilot/Arc25/SharedTransition.lean)。在 $[0.237,e_{25}]$ 可取四線一弧，在 $[e_{25},1/4]$ 可取三段 Z。兩個閉區間都含交點。這裡沒有斷言已分類所有取等曲線。
 
-以上唯一根只在指定根盒內選取。零點滿足 $0.1709<z_0<0.171$，它描述四線一弧原有第三段的符號。S24 的接合條件是五線一弧新增那一段的長度 $h=0$。原稿將後者定位在約 $0.213015$，仍待 Lean 核驗。[末端力零點 $c$ 以上的下界](Continue25.md) 已接到任意可求長曲線。在 $z_0\le z<c$，本構造的可行性只給出上界。
+以上唯一根只在指定根盒內選取。零點滿足 $0.1709<z_0<0.171$，它描述四線一弧原有第三段的符號。S24 的接合條件是五線一弧新增那一段的長度 $h=0$。[S24](Arc24.md) 已證後者恰在 $c$ 發生。[末端力零點 $c$ 以上的下界](Continue25.md) 已接到任意可求長曲線。在 $z_0\le z<c$，本構造的可行性只給出上界。
 
 ## 座標、接觸與全方向可行性
 
@@ -84,7 +84,7 @@ $$
 
 ## 往較小參數的工具與限制
 
-[WideProjection](../Bellman/RightPilot/Arc25/WideProjection.lean) 把組 8 至 11 放寬到共同的 17 個標記。這個放寬保留未指定字母的全部可能位置，包含零遮罩的 47 種投影匹配 130 對切口。跨第 9 空隙時，[WideChord](../Bellman/RightPilot/Arc25/WideChord.lean) 從單位盤界推得跳躍長度的限制。[Continue25](Continue25.md) 在 $[c,0.237]$ 驗證所需輪廓、角度、支撐順序、權重和質量條件。S24 接合仍待處理。尚未證明從 $z_0$ 到 $0.237$ 的整段嚴格長度比較。
+[WideProjection](../Bellman/RightPilot/Arc25/WideProjection.lean) 把組 8 至 11 放寬到共同的 17 個標記。這個放寬保留未指定字母的全部可能位置，包含零遮罩的 47 種投影匹配 130 對切口。跨第 9 空隙時，[WideChord](../Bellman/RightPilot/Arc25/WideChord.lean) 從單位盤界推得跳躍長度的限制。[Continue25](Continue25.md) 在 $[c,0.237]$ 驗證所需輪廓、角度、支撐順序、權重和質量條件。[S24](Arc24.md) 已在 $c$ 接合並證出 $[0.21,c]$ 的全域最優解。尚未證明從 $z_0$ 到 $0.237$ 的整段嚴格長度比較。
 
 ## 來源重建
 

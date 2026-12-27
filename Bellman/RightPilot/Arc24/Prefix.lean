@@ -72,4 +72,3 @@ theorem force_eq (z χ r : ℝ) :
 
 end
 end Bellman.RightPilot.Arc24.Prefix
-

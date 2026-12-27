@@ -1,4 +1,11 @@
 'Bellman.RightPilot.solution_from_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.solution_from_21_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Joined.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Tail.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Tail.geometric_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Tail.before_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Tail.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.MassCap.left_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.Joined.solves_of_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.MassCap.price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.Joined.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,6 +33,35 @@
 'Bellman.RightPilot.Arc25.both_at_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.value_not_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.Gap.wide_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+NAMED|Bellman.RightPilot.solution_from_21_100
+NAMED|Bellman.RightPilot.Arc24.Joined.optimal
+NAMED|Bellman.RightPilot.Arc24.MassCap.left_price_of_bound
+NAMED|Bellman.RightPilot.Arc24.MassCap.left_price
+NAMED|Bellman.RightPilot.Arc24.Tail.signs
+NAMED|Bellman.RightPilot.Arc24.Tail.bounds
+NAMED|Bellman.RightPilot.Arc24.Tail.Bounds.unit
+NAMED|Bellman.RightPilot.Arc24.Tail.Bounds.diameter
+NAMED|Bellman.RightPilot.Arc24.Tail.first_to_post
+NAMED|Bellman.RightPilot.Arc24.Tail.wide_chord
+NAMED|Bellman.RightPilot.Arc24.Tail.chord
+NAMED|Bellman.RightPilot.Arc24.Tail.radius21
+NAMED|Bellman.RightPilot.Arc24.Tail.window
+NAMED|Bellman.RightPilot.Arc24.Tail.split_weight
+NAMED|Bellman.RightPilot.Arc24.Tail.atoms_balance
+NAMED|Bellman.RightPilot.Arc24.Tail.atoms_work
+NAMED|Bellman.RightPilot.Arc24.Tail.trace_atoms
+NAMED|Bellman.RightPilot.Arc24.Tail.chain_of_cuts
+NAMED|Bellman.RightPilot.Arc24.Tail.sum_before
+NAMED|Bellman.RightPilot.Arc24.Tail.before_enclosed
+NAMED|Bellman.RightPilot.Arc24.Tail.cut_of_rank
+NAMED|Bellman.RightPilot.Arc24.Tail.physical_of_cuts
+NAMED|Bellman.RightPilot.Arc24.Tail.supportsVisits_of_marked_max
+NAMED|Bellman.RightPilot.Arc24.Tail.movingAngle_between
+NAMED|Bellman.RightPilot.Arc24.Tail.phase_between
+NAMED|Bellman.RightPilot.Arc24.Tail.movingAngle_phase_sorted
+NAMED|Bellman.RightPilot.Arc24.Tail.angleAt_mono
+NAMED|Bellman.RightPilot.Arc24.Tail.geometric_visits
+NAMED|Bellman.RightPilot.Arc24.Tail.direct
 NAMED|Bellman.RightPilot.Arc24.MassCap.term_eval
 NAMED|Bellman.RightPilot.Arc24.MassCap.term_upper
 NAMED|Bellman.RightPilot.Arc24.MassCap.left_checked
@@ -362,5 +398,5 @@ NAMED|Bellman.RightPilot.Arc25.value_not_differentiable
 NAMED|Bellman.RightPilot.solution_from_237_1000
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_of_refined
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_chord
-NAMED_UNION|336|#[propext, Quot.sound, Classical.choice]
-TOTAL|55460|#[propext, Quot.sound, Classical.choice]
+NAMED_UNION|365|#[propext, Quot.sound, Classical.choice]
+TOTAL|55566|#[propext, Quot.sound, Classical.choice]

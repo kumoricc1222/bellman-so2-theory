@@ -84,5 +84,3 @@ theorem joined_bound {z δ : ℝ} (hz : z ∈ Joined.interval)
 
 end
 end Bellman.RightPilot.Arc24.NormalDisk
-
-

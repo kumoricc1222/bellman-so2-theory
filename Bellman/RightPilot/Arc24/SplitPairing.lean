@@ -53,4 +53,3 @@ theorem equal_length_of_unit {A k M : ℝ} {p : ℂ}
 
 end
 end Bellman.RightPilot.Arc24.SplitPairing
-
