@@ -7,7 +7,7 @@ noncomputable section
 
 /-- Each retained mark is a genuine contact of one of the refined forests.
 The last label is the other end of the common supporting face. -/
-theorem refined_mark_support {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
+theorem refined_mark_support_of_mem {z : ℝ} (hz : z ∈ Ioo (0:ℝ) 1)
     {xs : List ℂ} (A : S28.Anchors xs) {pt : Fin 25 → ℂ}
     (hc : S27.AtomicContacts z (Refined.parameter z) S26.q0
       (cis A.angle) {x | x ∈ xs} pt)
@@ -15,7 +15,6 @@ theorem refined_mark_support {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
     (hlast : pt 0 = xs.get A.last) :
     MarkSupport z A.angle xs (fun i => pt (Refined.atPos (keptIndex i))) := by
   classical
-  have hz : z ∈ Ioo (0:ℝ) 1 := ⟨by linarith only [lo],by linarith only [hi]⟩
   have hcover : ∀ i : Fin 25, i ≠ 24 → ∃ f : Fin 10, ∃ j : Fin 3, S27.labelOf f j = i := by
     decide +kernel
   have hmax (i : Fin 25) (hi' : i ≠ 24) :
@@ -67,6 +66,15 @@ theorem refined_mark_support {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
       dot (Complex.I * cis A.angle) (pt 0)
     rw [hfirst,hlast]
     exact A.tangential_lt
+
+theorem refined_mark_support {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ 119/500)
+    {xs : List ℂ} (A : S28.Anchors xs) {pt : Fin 25 → ℂ}
+    (hc : S27.AtomicContacts z (Refined.parameter z) S26.q0
+      (cis A.angle) {x | x ∈ xs} pt)
+    (hm : ∀ i, pt i ∈ xs) (hfirst : pt 24 = xs.get A.first)
+    (hlast : pt 0 = xs.get A.last) :
+    MarkSupport z A.angle xs (fun i => pt (Refined.atPos (keptIndex i))) :=
+  refined_mark_support_of_mem ⟨by linarith only [lo],by linarith only [hi]⟩ A hc hm hfirst hlast
 
 end
 end Bellman.RightPilot.Arc25.Gap

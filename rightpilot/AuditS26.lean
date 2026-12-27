@@ -1,5 +1,4 @@
-import Bellman.RightPilot.Arc24.Exact
-import Bellman.RightPilot.Arc24.LeftPrice
+import Bellman.RightPilot.Arc24.ExactLow
 import Bellman.RightPilot.Arc24.PrefixEvent
 import Bellman.RightPilot.Arc24.NormalDisk
 import Bellman.RightPilot.Arc24.OtherDisk
@@ -28,6 +27,11 @@ open Lean Elab Command
 -- Use the same Lean collector with a shared visited set for the whole
 -- named list. The all-module check below starts again from empty state.
 #print axioms Bellman.RightPilot.solution_from_contact
+#print axioms Bellman.RightPilot.solution_from_prefix
+#print axioms Bellman.RightPilot.Arc24.Joined.optimal_from_event
+#print axioms Bellman.RightPilot.Arc24.Tail.direct_from_event
+#print axioms Bellman.RightPilot.Arc24.LowFixed.fixed_all
+#print axioms Bellman.RightPilot.Arc24.LowSweep.sweep_valid
 #print axioms Bellman.RightPilot.solution_from_21_100
 #print axioms Bellman.RightPilot.Arc24.Joined.optimal
 #print axioms Bellman.RightPilot.Arc24.Tail.direct
@@ -67,6 +71,27 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let names : Array Name := #[
+    ``Bellman.RightPilot.solution_from_prefix,
+    ``Bellman.RightPilot.Arc24.Joined.optimal_from_event,
+    ``Bellman.RightPilot.Arc24.Joined.optimal_low_of_certificates,
+    ``Bellman.RightPilot.Arc24.Joined.flat_low,
+    ``Bellman.RightPilot.Arc24.Tail.direct_from_event,
+    ``Bellman.RightPilot.Arc25.Gap.refined_mark_support_of_mem,
+    ``Bellman.RightPilot.Arc24.LowFixed.fixed_all,
+    ``Bellman.RightPilot.Arc24.LowSweep.sweep_valid,
+    ``Bellman.RightPilot.Arc24.LowFixed.group0,
+    ``Bellman.RightPilot.Arc24.LowFixed.group1,
+    ``Bellman.RightPilot.Arc24.LowFixed.group2,
+    ``Bellman.RightPilot.Arc24.LowFixed.group3,
+    ``Bellman.RightPilot.Arc24.LowFixed.group4,
+    ``Bellman.RightPilot.Arc24.LowFixed.group5,
+    ``Bellman.RightPilot.Arc24.LowFixed.group6,
+    ``Bellman.RightPilot.Arc24.LowFixed.group7,
+    ``Bellman.RightPilot.Arc24.LowSweep.good0,
+    ``Bellman.RightPilot.Arc24.LowSweep.good1,
+    ``Bellman.RightPilot.Arc24.LowSweep.good2,
+    ``Bellman.RightPilot.Arc24.LowSweep.good3,
+    ``Bellman.RightPilot.Arc24.LowSweep.good4,
     ``Bellman.RightPilot.solution_from_21_100,
     ``Bellman.RightPilot.Arc24.Joined.optimal,
     ``Bellman.RightPilot.Arc24.MassCap.left_price_of_bound,

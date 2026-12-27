@@ -6,8 +6,7 @@
     "Bellman.RightPilot.GateGeometry",
     "Bellman.RightPilot.Upper",
     "Bellman.RightPilot.Adaptive",
-    "Bellman.RightPilot.Arc24.Exact",
-    "Bellman.RightPilot.Arc24.LeftPrice",
+    "Bellman.RightPilot.Arc24.ExactLow",
     "Bellman.RightPilot.Arc24.PrefixEvent",
     "Bellman.RightPilot.Arc24.NormalDisk",
     "Bellman.RightPilot.Arc24.OtherDisk",
@@ -25,11 +24,11 @@
     "Bellman.RightPilot.Arc25.RankedCircle",
     "Bellman.RightPilot.Arc25.PhysicalBlock"
   ],
-  "imported_Bellman_theorems": 55566,
+  "imported_Bellman_theorems": 55648,
   "axioms": "#[propext, Quot.sound, Classical.choice]",
   "gate_arithmetic": 3872,
-  "audit_sha256": "1d0a86d9f484414538857058cd609b8e3144594b57d406bafbed7b3df26d019d",
-  "named_declarations": 365,
+  "audit_sha256": "a9a2a735b6cfd4654ca2c3f2c08509f89138be707b14774d22968c3ca2cf9855",
+  "named_declarations": 386,
   "large_rectangles": 199,
   "masks_per_rectangle": 39,
   "refined_rectangles": 212,
@@ -63,9 +62,12 @@
     "Continue25.Contact.threshold"
   ],
   "arc24_fixed_and_moving_interval": [
-    "21/100",
+    "207269/1000000",
     "Continue25.Contact.threshold"
   ],
+  "arc24_low_fixed_groups": 8,
+  "arc24_low_moving_rectangles": 5,
+  "arc24_low_mass_cap": "2126747/1000000",
   "arc24_direct_groups": [
     8,
     9,
@@ -73,7 +75,7 @@
     11
   ],
   "arc24_optimal_interval": [
-    "21/100",
+    "Arc24.Prefix.event",
     "Continue25.Contact.threshold"
   ],
   "arc24_root_subcells": 12,
@@ -84,7 +86,7 @@
   ],
   "arc24_zero_length_event": "Continue25.Contact.threshold",
   "solution_interval": [
-    "21/100",
+    "Arc24.Prefix.event",
     "1/2"
   ]
 }

@@ -18,7 +18,7 @@ private theorem extend_tail_marks {z cut : ℝ} {xs : List ℂ} {v : Fin 22 → 
   · exact h.point a
   · exact hw (.inr t)
 
-private theorem tail_chronology {z cut : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ threshold)
+private theorem tail_chronology {z cut : ℝ} (lo : 207/1000 ≤ z) (hi : z ≤ threshold)
     {xs : List ℂ} (hn : xs.Nodup)
     (he : ∀ x ∈ xs, x ∈ (convexHull ℝ {x | x ∈ xs}).extremePoints ℝ)
     (hmin : ∀ ys, ys.Perm xs → chainLength xs ≤ chainLength ys)
@@ -50,7 +50,7 @@ private theorem tail_chronology {z cut : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ th
 
 /-- Every mesh uses the same extreme-vertex chain, with support visits in
 the order required by the split S24 windows. -/
-theorem geometric_visits {z cut : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ threshold)
+theorem geometric_visits {z cut : ℝ} (lo : 207/1000 ≤ z) (hi : z ≤ threshold)
     {xs : List ℂ} (hn : xs.Nodup)
     (he : ∀ x ∈ xs, x ∈ (convexHull ℝ {x | x ∈ xs}).extremePoints ℝ)
     (hmin : ∀ ys, ys.Perm xs → chainLength xs ≤ chainLength ys)

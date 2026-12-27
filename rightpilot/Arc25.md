@@ -84,7 +84,7 @@ $$
 
 ## 往較小參數的工具與限制
 
-[WideProjection](../Bellman/RightPilot/Arc25/WideProjection.lean) 把組 8 至 11 放寬到共同的 17 個標記。這個放寬保留未指定字母的全部可能位置，包含零遮罩的 47 種投影匹配 130 對切口。跨第 9 空隙時，[WideChord](../Bellman/RightPilot/Arc25/WideChord.lean) 從單位盤界推得跳躍長度的限制。[Continue25](Continue25.md) 在 $[c,0.237]$ 驗證所需輪廓、角度、支撐順序、權重和質量條件。[S24](Arc24.md) 已在 $c$ 接合並證出 $[0.21,c]$ 的全域最優解。尚未證明從 $z_0$ 到 $0.237$ 的整段嚴格長度比較。
+[WideProjection](../Bellman/RightPilot/Arc25/WideProjection.lean) 把組 8 至 11 放寬到共同的 17 個標記。這個放寬保留未指定字母的全部可能位置，包含零遮罩的 47 種投影匹配 130 對切口。跨第 9 空隙時，[WideChord](../Bellman/RightPilot/Arc25/WideChord.lean) 從單位盤界推得跳躍長度的限制。[Continue25](Continue25.md) 在 $[c,0.237]$ 驗證所需輪廓、角度、支撐順序、權重和質量條件。[S24](Arc24.md) 已在 $c$ 接合並證出 $[e_{23},c]$ 的全域最優解。尚未證明從 $z_0$ 到 $0.237$ 的整段嚴格長度比較。
 
 ## 來源重建
 

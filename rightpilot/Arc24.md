@@ -1,6 +1,6 @@
 # S24 五線一弧的最優解與前綴事件
 
-本頁採斜邊為 1 的固定手性 SO(2) 模型。令 $a=\sqrt{1-z}$、$b=\sqrt z$、$t=b/a$，實際尺度為 $R=ab$。角度以弧度計。[Joined.optimal](../Bellman/RightPilot/Arc24/Exact.lean) 在 $[0.21,c]$ 給出最短路徑、精確值與對任意連續可求長逃逸曲線的下界。[solution_from_21_100](../Bellman/RightPilot/Arc24/Exact.lean) 再與 S25 以上的解接合。在 $[0.207,0.21)$ 已驗證這條路徑的可行性及長度。
+本頁採斜邊為 1 的固定手性 SO(2) 模型。令 $a=\sqrt{1-z}$、$b=\sqrt z$、$t=b/a$，實際尺度為 $R=ab$。角度以弧度計。[Joined.optimal_from_event](../Bellman/RightPilot/Arc24/ExactLow.lean) 在 $[e_{23},c]$ 給出最短路徑、精確值與對任意連續可求長逃逸曲線的下界。[solution_from_prefix](../Bellman/RightPilot/Arc24/ExactLow.lean) 再與 S25 以上的解接合。在 $[0.207,e_{23})$ 已驗證這條路徑的可行性及長度。
 
 ## 接合選根
 
@@ -126,7 +126,11 @@ $$
 3. [幾何走訪](../Bellman/RightPilot/Arc24/Tail/Geometry/Complete.lean) 在每個極點集合的最短排列上構造支撐點。由嚴格角序、兩個有序邊端和弱循環走訪得到切口的時序，不需要各次支撐落在不同頂點。
 4. [Chain](../Bellman/RightPilot/Arc24/Tail/Chain.lean) 用兩個角窗的任意細網格及極限取得總質量。[Physical](../Bellman/RightPilot/Arc24/Tail/Physical.lean) 恢復物理尺度。[Direct](../Bellman/RightPilot/Arc24/Tail/Direct.lean) 由 17 個共用標記的遮罩推出四組所需的全部切口，因而可套用 [任意曲線歸約](../Bellman/RightPilot/RefinedSolution.lean)。
 
-在 $[e_{23},0.21]$，[LeftPrice](../Bellman/RightPilot/Arc24/LeftPrice.lean) 已證規範質量不超過 $2.126747$。下界所需的固定權重、移動支撐邊及角序仍須獨立延伸。$0.21$ 是目前證書的覆蓋端點。
+在 $[e_{23},0.21]$，[LeftPrice](../Bellman/RightPilot/Arc24/LeftPrice.lean) 已證規範質量不超過 $2.126747$。以下證書以 $207269/10^6$ 為左端，覆蓋整個事件夾界。兩組證書在 $0.21$ 接合。
+
+- [八組固定權重](../Bellman/RightPilot/Arc24/LowFixed/All.lean) 各用一個閉窗。組別從 0 起算，遮罩直接取自原歸約。每組完整核對非負性、質量、分割及前綴範數。
+- [五個移動矩形](../Bellman/RightPilot/Arc24/LowSweep/All.lean) 沿 $\sigma$ 在 $0,513/8000,513/4000,513/2000,1539/4000,513/1000$ 切分。歷史提案乘 $4999/5000$，第 4、5 項另按 $a$ 的有理下界截小。每張矩形由 Lean 驗證 39 個遮罩及線性限制。兩組提案來自歷史 arc_prefix_endpoint_2026-10-21.json，SHA-256 為 df8514fcf807e033c65542c59ddbdd1641351ee44947b974d594ae4fdcc44fb7。[固定權重](arc24_low_fixed/weights.json) 與[移動權重](arc24_low_sweep/input.json) 可在子倉獨立重建 Lean 輸入。
+- [角序](../Bellman/RightPilot/Arc24/Tail/Geometry/Angles.lean) 使用兩個母盒分別給界。第 8 至 11 組須另有 $z\ge e_{23}$，等號時允許前綴力恰在單位圓上。[左段歸約](../Bellman/RightPilot/Arc24/LowReduction.lean) 也檢查凸包退化成線段的情況。[主定理](../Bellman/RightPilot/Arc24/ExactLow.lean) 只有 $e_{23}\le z\le1/2$ 兩個輸入條件。
 
 ## 核驗
 
@@ -134,7 +138,7 @@ $$
 
 ~~~powershell
 $env:LEAN_NUM_THREADS=1
-lake build Bellman.RightPilot.Arc24.Bracket Bellman.RightPilot.Arc24.Controls Bellman.RightPilot.Arc24.Exact Bellman.RightPilot.Arc24.LeftPrice
+lake build Bellman.RightPilot.Arc24.Bracket Bellman.RightPilot.Arc24.Controls Bellman.RightPilot.Arc24.ExactLow
 lake build Bellman.RightPilot.Arc24.PrefixEvent Bellman.RightPilot.Arc24.NormalDisk Bellman.RightPilot.Arc24.OtherDisk Bellman.RightPilot.Arc24.SplitPairing
 python -X utf8 rightpilot/verify.py --s26
 ~~~

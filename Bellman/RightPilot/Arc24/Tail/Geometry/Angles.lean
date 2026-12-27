@@ -9,16 +9,35 @@ noncomputable section
 private theorem high {z : ℝ} (hi : z ≤ threshold) : z ≤ 119/500 := by
   linarith only [hi,threshold_spec.1.2]
 
-open private theta_lower from Bellman.RightPilot.Arc25.MarkAngles in
-theorem movingAngle_between {z δ : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ threshold)
+private theorem theta_lower_left {z : ℝ} (lo : 207/1000 ≤ z) (hi : z ≤ 119/500) :
+    (44/100:ℝ) < S28.theta z := by
+  have hz : z ∈ Ioo (0:ℝ) 1 := ⟨by linarith,by linarith⟩
+  have hb : (44/100:ℝ) < legB z := by
+    nlinarith only [legB_sq hz.1.le,legB_pos hz.1,lo]
+  exact hb.trans_le ((S28.theta_sin hz).symm.le.trans (Real.sin_le (S28.theta_mem hz).1.le))
+
+private theorem radius_upper {z : ℝ} (hz : z ∈ Joined.interval) : Joined.r z ≤ 172/1000 := by
+  by_cases h : z ≤ 21/100
+  · have hl : z ∈ Left.interval := ⟨hz.1,h⟩
+    rw [Joined.r,Joined.of_left hl]
+    have hh := (Cell.domain_iff.mp (Left.spec hl).1) 1
+    change Left.cell.Q.Contains (Left.selected z 1) at hh
+    have hh' := GridInterval.contains_iff.mp hh
+    norm_num [Left.cell,GridInterval.scale] at hh'
+    linarith only [hh'.2]
+  · have hb : z ∈ Band.interval := ⟨le_of_lt (lt_of_not_ge h),hz.2⟩
+    rw [Joined.r,Joined.of_right hb]
+    have hh := (Band.domain.mp (Band.spec hb).1).2.1
+    linarith only [hh.2]
+
+theorem movingAngle_between {z δ : ℝ} (lo : 207/1000 ≤ z) (hi : z ≤ threshold)
     (d : Fin 2) (j : Fin 3) (hd : δ ∈ Ioo (starts z d) (ends z d)) :
     markAngle z (gapLeft d j) < movingAngle z j δ ∧
       movingAngle z j δ < markAngle z (gapRight d j) := by
-  have hz : z ∈ Band.interval := ⟨lo,hi.trans threshold_spec.1.2.le⟩
-  have hw := window (z := z) (show z ∈ Joined.interval from
-    ⟨by linarith only [lo],hi.trans threshold_spec.1.2.le⟩)
-  have hr := (radius21 hz).2
-  have ht := theta_lower lo (high hi)
+  have hj : z ∈ Joined.interval := ⟨lo,hi.trans threshold_spec.1.2.le⟩
+  have hw := window hj
+  have hr := radius_upper hj
+  have ht := theta_lower_left lo (high hi)
   fin_cases d
   · change Joined.s z < δ ∧ δ < gamma25 at hd
     fin_cases j
@@ -44,7 +63,7 @@ theorem movingAngle_between {z δ : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ thresho
         (3*Real.pi/2-S28.theta z)+δ < 3*Real.pi/2
       constructor <;> linarith only [hd.1,hd.2,hr,ht]
 
-theorem phase_between {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ threshold)
+theorem phase_between {z : ℝ} (lo : 207/1000 ≤ z) (hi : z ≤ threshold)
     (k : ℕ) (d : Fin 2) (i : Fin (k+1)) (j : Fin 3) :
     markAngle z (gapLeft d j) < movingAngle z j (Tail.phase z k d i) ∧
       movingAngle z j (Tail.phase z k d i) < markAngle z (gapRight d j) := by
@@ -55,7 +74,7 @@ theorem phase_between {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ threshold)
   · exact hw.2.1
   · exact hw.2.2
 
-theorem movingAngle_phase_sorted {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ threshold)
+theorem movingAngle_phase_sorted {z : ℝ} (lo : 207/1000 ≤ z) (hi : z ≤ threshold)
     (k : ℕ) (d : Fin 2) (j : Fin 3) :
     StrictMono (fun n : Fin (k+1) => movingAngle z j (Tail.phase z k d n)) := by
   have hw := window (z := z) ⟨by linarith only [lo],hi.trans threshold_spec.1.2.le⟩
@@ -76,12 +95,14 @@ def angleAt (z : ℝ) (k : ℕ) : Whole k → ℝ
   | .inl a => markAngle z a
   | .inr (d,i,j) => movingAngle z j (Tail.phase z k d i)
 
-theorem angleAt_mono {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ threshold)
+theorem angleAt_mono {z : ℝ} (lo : 207/1000 ≤ z) (hi : z ≤ threshold)
     {k : ℕ} {x y : Whole k} (h : mergedRank k x < mergedRank k y) :
     angleAt z k x < angleAt z k y := by
   have hc := cell_le h.le
   rw [merged_eq,merged_eq] at h
-  have hs := markAngle_sorted lo (high hi)
+  have hs : StrictMono (markAngle z) :=
+    (Refined.turn_sorted (by linarith only [lo] : 1/5 ≤ z)
+      (by linarith only [high hi] : z ≤ 1/4)).comp keptIndex_sorted
   rcases x with a|⟨d,i,j⟩ <;> rcases y with b|⟨e,n,l⟩
   · apply hs (show a < b from ?_)
     change a.val+1 ≤ b.val+1 at hc

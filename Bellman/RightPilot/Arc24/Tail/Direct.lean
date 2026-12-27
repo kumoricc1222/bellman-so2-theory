@@ -10,16 +10,16 @@ open Arc25 Arc25.Gap
 
 /-- On a shortest ordering of extreme points, all four groups are handled
 by the same six atoms and the same two mesh windows. -/
-theorem direct {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ Continue25.Contact.threshold)
+theorem direct_from_event {z : ℝ} (ep : Prefix.event ≤ z) (hi : z ≤ Continue25.Contact.threshold)
     (g : ℕ) (hg : g ∈ [8,9,10,11]) :
     Refined.DirectAt z (Joined.mass z) g := by
+  have lo := Prefix.event_mem.1.trans ep
   have hb := hi.trans_lt Continue25.Contact.threshold_spec.1.2
   have hj : z ∈ Joined.interval := ⟨by linarith only [lo],hb.le⟩
-  have ep : Prefix.event ≤ z := by linarith only [lo,Prefix.event_spec.1.2]
   have hu : z ≤ 119/500 := by linarith only [hb]
   intro xs A hn he hmin m _ hl pt hc hmem hF _ hT hcuts
-  have h := refined_mark_support lo hu A hc hmem hF hT
   have hz : z ∈ Ioo (0:ℝ) 1 := ⟨by linarith only [lo],by linarith only [hu]⟩
+  have h := refined_mark_support_of_mem hz A hc hmem hF hT
   have hf : Set.Finite {y | y ∈ xs} := List.finite_toSet xs
   have hne : Set.Nonempty {y | y ∈ xs} := ⟨pt (original 0),(h.point 0).1⟩
   let φ := A.angle-frameAngle z
@@ -40,5 +40,10 @@ theorem direct {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ Continue25.Contact.thre
   have h' := hm l
   change xs.idxOf (pt (original l)) ≤ n ↔ _ at h'
   cases flip <;> cases rev <;> simp [oriented] at h' ⊢ <;> omega
+
+theorem direct {z : ℝ} (lo : 21/100 ≤ z) (hi : z ≤ Continue25.Contact.threshold)
+    (g : ℕ) (hg : g ∈ [8,9,10,11]) :
+    Refined.DirectAt z (Joined.mass z) g :=
+  direct_from_event (by linarith only [lo,Prefix.event_spec.1.2]) hi g hg
 
 end Bellman.RightPilot.Arc24.Tail

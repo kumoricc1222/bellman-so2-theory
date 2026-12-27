@@ -52,7 +52,7 @@ def check_rebuild():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--upper', action='store_true', help='Include S26–S28 if the upper interval extension is installed')
-    parser.add_argument('--s26', action='store_true', help='Check the solution from the terminal force threshold c through 1/2 and the S25 certificates')
+    parser.add_argument('--s26', action='store_true', help='Check the SO(2) solution from the S24 prefix event through 1/2')
     parser.add_argument('--detail', action='store_true',
                         help='Also run #print axioms for each named S25/S26 audit entry')
     args = parser.parse_args()
@@ -77,10 +77,12 @@ def main():
                               ('continuation-fixed', 'continue25_fixed.py'),
                               ('continuation-price', 'continue25_price.py'),
                               ('continuation-mass', 'continue25_mass.py'),
-                              ('continuation-sweep', 'continue25_large/generate.py')]:
+                              ('continuation-sweep', 'continue25_large/generate.py'),
+                              ('low-fixed', 'arc24_low_fixed/generate.py'),
+                              ('low-sweep', 'arc24_low_sweep/generate.py')]:
             print(run('arc25-' + label, sys.executable, '-B', '-E', '-X', 'utf8',
                       'rightpilot/' + script, '--check').strip())
-        targets += ['Bellman.RightPilot.Arc24.Exact', 'Bellman.RightPilot.Arc24.LeftPrice',
+        targets += ['Bellman.RightPilot.Arc24.ExactLow',
                     'Bellman.RightPilot.Arc24.PrefixEvent',
                     'Bellman.RightPilot.Arc24.NormalDisk',
                     'Bellman.RightPilot.Arc24.OtherDisk',
@@ -181,6 +183,13 @@ def main():
             'Arc24.Tail.phase_between', 'Arc24.Tail.movingAngle_phase_sorted', 'Arc24.Tail.angleAt_mono',
             'Arc24.Tail.geometric_visits', 'Arc24.Tail.direct',
         ))
+        required.update((
+            'solution_from_prefix', 'Arc24.Joined.optimal_from_event', 'Arc24.Joined.optimal_low_of_certificates',
+            'Arc24.Joined.flat_low', 'Arc24.Tail.direct_from_event', 'Arc25.Gap.refined_mark_support_of_mem',
+            'Arc24.LowFixed.fixed_all', 'Arc24.LowSweep.sweep_valid',
+        ))
+        required.update(f'Arc24.LowFixed.group{i}' for i in range(8))
+        required.update(f'Arc24.LowSweep.good{i}' for i in range(5))
         required.update('Arc24.' + n for n in (
             'MassCap.term_eval', 'MassCap.term_upper', 'MassCap.left_checked',
             'MassCap.right_checked', 'MassCap.joint_check', 'MassCap.joint_bound',
@@ -242,7 +251,7 @@ def main():
     if args.s26:
         named = re.findall(r'^    ``(Bellman[.\w]+),?$', src, re.M)
         seen = re.findall(r'^NAMED\|(.+)$', text, re.M)
-        if len(named) < 365 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
+        if len(named) < 386 or len(set(named)) != len(named) or sorted(named) != sorted(seen):
             raise SystemExit('incomplete named dependency audit')
         if args.detail:
             detail = OUT / 'AuditDetail.lean'
@@ -272,13 +281,15 @@ def main():
                       terminal_contact_bracket=['2130149/10000000', '21301505/100000000'],
                       arc24_force_interval=['207/1000', '1707/8000'],
                       arc24_geometric_interval=['207/1000', 'Continue25.Contact.threshold'],
-                      arc24_fixed_and_moving_interval=['21/100', 'Continue25.Contact.threshold'],
+                      arc24_fixed_and_moving_interval=['207269/1000000', 'Continue25.Contact.threshold'],
+                      arc24_low_fixed_groups=8, arc24_low_moving_rectangles=5,
+                      arc24_low_mass_cap='2126747/1000000',
                       arc24_direct_groups=[8, 9, 10, 11],
-                      arc24_optimal_interval=['21/100', 'Continue25.Contact.threshold'],
+                      arc24_optimal_interval=['Arc24.Prefix.event', 'Continue25.Contact.threshold'],
                       arc24_root_subcells=12, arc24_angular_tests_per_cell=12,
                       arc24_prefix_event_bracket=['207269/1000000', '207270/1000000'],
                       arc24_zero_length_event='Continue25.Contact.threshold',
-                      solution_interval=['21/100', '1/2'])
+                      solution_interval=['Arc24.Prefix.event', '1/2'])
     print(json.dumps(result, indent=2))
     (OUT / (mode + '.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
 

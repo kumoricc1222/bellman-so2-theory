@@ -1,4 +1,9 @@
 'Bellman.RightPilot.solution_from_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.solution_from_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Joined.optimal_from_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.Tail.direct_from_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.LowFixed.fixed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.RightPilot.Arc24.LowSweep.sweep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.solution_from_21_100' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.Joined.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc24.Tail.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -33,6 +38,27 @@
 'Bellman.RightPilot.Arc25.both_at_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.value_not_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bellman.RightPilot.Arc25.Gap.wide_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+NAMED|Bellman.RightPilot.solution_from_prefix
+NAMED|Bellman.RightPilot.Arc24.Joined.optimal_from_event
+NAMED|Bellman.RightPilot.Arc24.Joined.optimal_low_of_certificates
+NAMED|Bellman.RightPilot.Arc24.Joined.flat_low
+NAMED|Bellman.RightPilot.Arc24.Tail.direct_from_event
+NAMED|Bellman.RightPilot.Arc25.Gap.refined_mark_support_of_mem
+NAMED|Bellman.RightPilot.Arc24.LowFixed.fixed_all
+NAMED|Bellman.RightPilot.Arc24.LowSweep.sweep_valid
+NAMED|Bellman.RightPilot.Arc24.LowFixed.group0
+NAMED|Bellman.RightPilot.Arc24.LowFixed.group1
+NAMED|Bellman.RightPilot.Arc24.LowFixed.group2
+NAMED|Bellman.RightPilot.Arc24.LowFixed.group3
+NAMED|Bellman.RightPilot.Arc24.LowFixed.group4
+NAMED|Bellman.RightPilot.Arc24.LowFixed.group5
+NAMED|Bellman.RightPilot.Arc24.LowFixed.group6
+NAMED|Bellman.RightPilot.Arc24.LowFixed.group7
+NAMED|Bellman.RightPilot.Arc24.LowSweep.good0
+NAMED|Bellman.RightPilot.Arc24.LowSweep.good1
+NAMED|Bellman.RightPilot.Arc24.LowSweep.good2
+NAMED|Bellman.RightPilot.Arc24.LowSweep.good3
+NAMED|Bellman.RightPilot.Arc24.LowSweep.good4
 NAMED|Bellman.RightPilot.solution_from_21_100
 NAMED|Bellman.RightPilot.Arc24.Joined.optimal
 NAMED|Bellman.RightPilot.Arc24.MassCap.left_price_of_bound
@@ -398,5 +424,5 @@ NAMED|Bellman.RightPilot.Arc25.value_not_differentiable
 NAMED|Bellman.RightPilot.solution_from_237_1000
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_of_refined
 NAMED|Bellman.RightPilot.Arc25.Gap.wide_chord
-NAMED_UNION|365|#[propext, Quot.sound, Classical.choice]
-TOTAL|55566|#[propext, Quot.sound, Classical.choice]
+NAMED_UNION|386|#[propext, Quot.sound, Classical.choice]
+TOTAL|55648|#[propext, Quot.sound, Classical.choice]
